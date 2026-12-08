@@ -25,8 +25,10 @@
     $$('[data-mare]').forEach(function (el) { vis.observe(el); });
   } else $$('[data-mare]').forEach(function (el) { el.classList.add('visto'); });
 
-  // paginas 2 e 3: a frase da exclusividade se acende palavra por palavra; o arco, a linha da costa e as faixas de foto entram ao aparecer
-  $$('.exclu-frase span').forEach(function (s, k) { s.style.setProperty('--k', k); });
+  // pagina 2 (voo de drone): palavras da frase, pontos e marcadores, acionados pelo progresso da pagina em quadro()
+  var exclu = $('.exclu'), exPal = $$('.exclu-frase span'), exPontos = $$('.exclu-pontos li'), exPassos = $$('.exclu-passos i');
+  if (calmo) { exPal.forEach(function (s) { s.classList.add('acesa'); }); exPontos.forEach(function (li) { li.classList.add('agora'); }); exclu = null; }
+  // pagina 3: a linha da costa e as faixas de foto entram ao aparecer
   // as praias ficam em cima da linha da costa: o ponto de cada uma vem do proprio desenho (data-f = fracao do comprimento)
   var linha = $('.costa-linha'), svgCosta = linha && linha.ownerSVGElement;
   function posicionaPraias() {
@@ -39,7 +41,7 @@
     });
   }
   posicionaPraias();
-  var entram = $$('.exclu-foto, .exclu-frase, .costa-mapa, .costa-fotos');
+  var entram = $$('.costa-mapa, .costa-fotos');
   if ('IntersectionObserver' in window && !calmo) {
     var ve = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains('exclu-frase') ? 'acesa' : 'visto'); ve.unobserve(e.target); } });
@@ -75,9 +77,20 @@
       var rc = capa.getBoundingClientRect(), pc = Math.max(0, Math.min(1, -rc.top / Math.max(1, capa.offsetHeight - H)));
       var lim = function (v) { return Math.max(0, Math.min(1, v)); }, suave = function (x) { return x * x * (3 - 2 * x); };
       capa.style.setProperty('--p', pc.toFixed(4));
-      capa.style.setProperty('--m1', suave(lim(pc * 1.5)).toFixed(4));
-      capa.style.setProperty('--m2', suave(lim(pc * 1.5 - 0.12)).toFixed(4));
-      capa.style.setProperty('--m3', suave(lim(pc * 1.5 - 0.24)).toFixed(4));
+      // a mare para no meio da tela: a ultima cena da capa e mar em cima e areia embaixo; depois a capa sobe e revela a pagina 2
+      capa.style.setProperty('--m1', (suave(lim(pc * 1.45)) * 0.62).toFixed(4));
+      capa.style.setProperty('--m2', (suave(lim(pc * 1.25 - 0.08)) * 0.56).toFixed(4));
+      capa.style.setProperty('--m3', (suave(lim(pc * 1.1 - 0.1)) * 0.5).toFixed(4));
+    }
+    // pagina 2: progresso do voo; frase de .06 a .34, um ponto a cada .14 de .36 em diante
+    if (exclu) {
+      var re = exclu.getBoundingClientRect(), q = Math.max(0, Math.min(1, -re.top / Math.max(1, exclu.offsetHeight - H)));
+      exclu.style.setProperty('--q', q.toFixed(4));
+      var nPal = Math.round(Math.max(0, Math.min(1, (q - 0.06) / 0.28)) * exPal.length);
+      exPal.forEach(function (s, k) { s.classList.toggle('acesa', k < nPal); });
+      var atual = Math.max(0, Math.min(exPontos.length - 1, Math.floor((q - 0.36) / 0.14)));
+      exPontos.forEach(function (li, k) { li.classList.toggle('agora', k === atual); li.classList.toggle('passou', k < atual); });
+      exPassos.forEach(function (i, k) { i.classList.toggle('feito', k <= atual && q >= 0.36 || k === 0); });
     }
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;

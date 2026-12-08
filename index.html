@@ -58,27 +58,34 @@
       <div class="mare-camada seca"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 74 C 260 110 520 34 780 70 S 1240 108 1440 66 V140 H0z"/></svg></div>
     </div>
    </div>
+    <!-- pe da capa em onda: a capa sobe e revela a pagina 2 por baixo -->
+    <svg class="capa-onda" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="o2" d="M0 0 H1440 V70 C 1260 110 1080 40 900 78 S 540 118 360 72 S 120 40 0 82 Z"/><path class="o1" d="M0 0 H1440 V52 C 1240 90 1040 24 840 60 S 480 96 300 54 S 100 30 0 62 Z"/></svg>
   </section>
 
-  <!-- 2. exclusividade: foto aerea num arco que enche de baixo para cima, frase que se acende e trilha de 4 pontos -->
+  <!-- 2. exclusividade: voo de drone. A foto aerea fica presa em tela cheia e desce/aproxima com a rolagem;
+       nuvens fazem sombra, o sol brilha na agua, a frase se acende e os 4 pontos entram um de cada vez (book.js escreve --q) -->
   <section class="exclu" id="exclusividade" aria-labelledby="titulo-exclu">
-    <div class="cont exclu-grade">
-      <figure class="exclu-foto">
-        <div class="exclu-arco"><img src="/fotos/praia-pedras-900.webp" srcset="/fotos/praia-pedras-900.webp 900w, /fotos/praia-pedras.webp 1920w" sizes="(max-width: 899px) 92vw, 44vw" alt="Vista aérea de praia de areia clara entre pedras e Mata Atlântica" loading="lazy"></div>
-        <figcaption>Imagem ilustrativa · a definir com a foto oficial da Praia de Santiago</figcaption>
-      </figure>
-      <div class="exclu-txt">
-        <p class="rotulo" data-mare>A praia</p>
-        <h2 id="titulo-exclu" class="exclu-titulo" data-mare>Exclusividade</h2>
-        <blockquote class="exclu-frase"><p><span>“Entre</span> <span>o</span> <span>mar</span> <span>e</span> <span>a</span> <span>Mata</span> <span>Atlântica,</span> <span>Santiago</span> <span>preserva</span> <span>a</span> <span>privacidade</span> <span>e</span> <span>a</span> <span>atmosfera</span> <span>de</span> <span>um</span> <span>verdadeiro</span> <span>refúgio”</span></p></blockquote>
-        <ol class="trilha">
-          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V13M16 13C9 13 6 8 6 3c5 0 8 3 10 6 2-3 5-6 10-6 0 5-3 10-10 10z"/></svg><span>Praia de pequena extensão, emoldurada pela Mata Atlântica.</span></li>
-          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14c3 0 3-2 6.5-2S13 14 16 14s3-2 6.5-2 3.5 2 6.5 2M3 20c3 0 3-2 6.5-2S13 20 16 20s3-2 6.5-2 3.5 2 6.5 2M3 26c3 0 3-2 6.5-2S13 26 16 26s3-2 6.5-2 3.5 2 6.5 2"/></svg><span>Mar transparente, areia clara e ocupação de baixa densidade.</span></li>
-          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24M7 27V15l9-7 9 7v12M13 27v-6h6v6M20 7c2-2 5-2 7 0"/></svg><span>Construções discretamente integradas à paisagem.</span></li>
-          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M20.5 11.5 14 14l-2.5 6.5L18 18z"/></svg><span>Próxima a Maresias, sem perder seu caráter reservado.</span></li>
-        </ol>
-        <p class="exclu-assina" data-mare><small>Desenvolvimento</small><b>CABE Arquitetos</b></p>
+    <div class="exclu-fixo">
+      <div class="exclu-cena" aria-hidden="true">
+        <img src="/fotos/praia-pedras.webp" srcset="/fotos/praia-pedras-900.webp 900w, /fotos/praia-pedras.webp 1920w" sizes="100vw" alt="">
+        <span class="exclu-brilho"></span>
+        <span class="exclu-nuvem n1"></span><span class="exclu-nuvem n2"></span><span class="exclu-nuvem n3"></span>
       </div>
+      <div class="exclu-veu" aria-hidden="true"></div>
+      <div class="cont exclu-txt">
+        <p class="rotulo exclu-rot">A praia</p>
+        <h2 id="titulo-exclu" class="exclu-titulo">Exclusividade</h2>
+        <blockquote class="exclu-frase"><p><span>“Entre</span> <span>o</span> <span>mar</span> <span>e</span> <span>a</span> <span>Mata</span> <span>Atlântica,</span> <span>Santiago</span> <span>preserva</span> <span>a</span> <span>privacidade</span> <span>e</span> <span>a</span> <span>atmosfera</span> <span>de</span> <span>um</span> <span>verdadeiro</span> <span>refúgio”</span></p></blockquote>
+        <ol class="exclu-pontos">
+          <li class="agora"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V13M16 13C9 13 6 8 6 3c5 0 8 3 10 6 2-3 5-6 10-6 0 5-3 10-10 10z"/></svg><span><b>Praia de pequena extensão,</b> emoldurada pela Mata Atlântica.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14c3 0 3-2 6.5-2S13 14 16 14s3-2 6.5-2 3.5 2 6.5 2M3 20c3 0 3-2 6.5-2S13 20 16 20s3-2 6.5-2 3.5 2 6.5 2M3 26c3 0 3-2 6.5-2S13 26 16 26s3-2 6.5-2 3.5 2 6.5 2"/></svg><span><b>Mar transparente, areia clara</b> e ocupação de baixa densidade.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24M7 27V15l9-7 9 7v12M13 27v-6h6v6"/></svg><span><b>Construções discretamente</b> integradas à paisagem.</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M20.5 11.5 14 14l-2.5 6.5L18 18z"/></svg><span><b>Próxima a Maresias,</b> sem perder seu caráter reservado.</span></li>
+        </ol>
+        <div class="exclu-passos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="exclu-assina"><small>Desenvolvimento</small><b>CABE Arquitetos</b></p>
+      <p class="exclu-credito">Imagem ilustrativa · a definir com a foto oficial da Praia de Santiago</p>
     </div>
     <p class="exclu-legal cont">O projeto e o conteúdo apresentados têm caráter confidencial e estão protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998). A divulgação deste material a terceiros, sem o expresso consentimento da CABE Arquitetos, bem como sua utilização para fins diversos, sujeitará o responsável às penalidades previstas em lei.</p>
   </section>
