@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanic Design Collection · Praia de Santiago</title>
+<meta name="description" content="Book digital do Botanic Design Collection, na Praia de Santiago: residências entre o jardim tropical e o mar. Material de pré-lançamento, com informações e imagens ilustrativas.">
+<meta property="og:title" content="Botanic Design Collection · Praia de Santiago">
+<meta property="og:description" content="Onde o jardim encontra o mar. Book digital de pré-lançamento.">
+<meta property="og:image" content="/fotos/praia-turquesa.webp">
+<meta name="theme-color" content="#E6F7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23E6F7F2'/%3E%3Cpath d='M16 23V13M16 13c-4 0-6-3-6-7 3 0 4.5 1.4 6 3 1.5-1.6 3-3 6-3 0 4-2 7-6 7zM16 19c-2.5-2.5-5-3-7-2.5M16 19c2.5-2.5 5-3 7-2.5' fill='none' stroke='%231E2A28' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&family=Noto+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+<script src="/book.js" defer></script>
+</head>
+<body>
+
+<!-- a marca, igual a imagem dela: "Botanic [tulipa] Design", collection e Praia de Santiago -->
+<template id="marca">
+  <span class="marca-linha"><span>Botanic</span><svg class="tulipa" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26V14"/><path d="M16 14c-4.2 0-6.4-3.2-6.4-7.4 2.9.2 4.6 1.5 6.4 3.4 1.8-1.9 3.5-3.2 6.4-3.4 0 4.2-2.2 7.4-6.4 7.4z"/><path d="M16 14c-1.6-1.4-2.2-3.4-2.1-6.1M16 14c1.6-1.4 2.2-3.4 2.1-6.1"/><path d="M16 21.5c-2.6-2.6-5.2-3.1-7.4-2.6 1 2.6 3.7 3.6 7.4 2.6zM16 21.5c2.6-2.6 5.2-3.1 7.4-2.6-1 2.6-3.7 3.6-7.4 2.6z"/></svg><span>Design</span></span>
+  <span class="marca-col">collection</span>
+</template>
+
+<header class="topo">
+  <a class="topo-marca" href="#capa" aria-label="Botanic Design Collection, voltar ao início"></a>
+  <nav class="topo-nav" aria-label="Capítulos">
+    <a href="#lugar">O lugar</a><a href="#projeto">O projeto</a><a href="#lazer">Lazer</a><a href="#plantas">Plantas</a><a href="#ficha">Ficha</a>
+  </nav>
+  <span class="topo-aviso">Pré-lançamento · ilustrativo</span>
+</header>
+<div class="progresso" aria-hidden="true"><span></span></div>
+
+<main>
+
+  <!-- 1. capa: a agua turquesa vista de cima, faixas de luz creme e o reflexo do sol que dança -->
+  <section class="capa" id="capa" aria-labelledby="titulo-capa">
+    <div class="capa-agua" aria-hidden="true">
+      <img src="/fotos/praia-turquesa.webp" srcset="/fotos/praia-turquesa-900.webp 900w, /fotos/praia-turquesa.webp 1920w" sizes="100vw" alt="">
+      <span class="capa-brilho"></span>
+      <span class="capa-faixa f1"></span><span class="capa-faixa f2"></span><span class="capa-faixa f3"></span>
+      <span class="capa-areia"></span>
+    </div>
+    <div class="capa-txt">
+      <p class="rotulo capa-rot">Book digital</p>
+      <h1 id="titulo-capa" class="marca" data-marca></h1>
+      <p class="capa-lugar">Praia de Santiago</p>
+      <p class="capa-frase">Onde o jardim encontra o mar.</p>
+    </div>
+    <a class="capa-rolar" href="#manifesto"><span>Role para entrar</span><i aria-hidden="true"></i></a>
+    <svg class="onda onda-baixo" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="onda-a" d="M0 60 C 240 20 480 100 720 60 S 1200 20 1440 60 V120 H0z"/><path class="onda-b" d="M0 80 C 260 50 520 110 780 78 S 1220 46 1440 80 V120 H0z"/></svg>
+  </section>
+
+  <!-- 2. manifesto -->
+  <section class="manifesto" id="manifesto">
+    <svg class="folha-sombra" viewBox="0 0 400 520" aria-hidden="true"><path d="M200 510 C 196 380 190 250 200 20"/><path d="M199 440 C 140 420 80 380 30 330 M199 380 C 130 350 70 300 40 240 M199 320 C 140 290 90 240 70 170 M200 260 C 160 230 120 180 110 110 M200 200 C 180 170 160 120 160 70 M201 440 C 260 420 320 380 370 330 M201 380 C 270 350 330 300 360 240 M201 320 C 260 290 310 240 330 170 M200 260 C 240 230 280 180 290 110 M200 200 C 220 170 240 120 240 70"/></svg>
+    <div class="cont estreito">
+      <p class="rotulo" data-mare>Manifesto</p>
+      <h2 class="titulo-grande" data-mare>Um refúgio <em>botânico</em> a poucos passos da areia.</h2>
+      <p class="texto" data-mare>O Botanic Design Collection nasce de um gesto simples: deixar a natureza entrar. Jardins tropicais desenhados como galerias a céu aberto, arquitetura leve em madeira, pedra e vidro, e a luz do Litoral Norte atravessando cada ambiente. Uma coleção de residências para viver devagar, com o som do mar como trilha.</p>
+    </div>
+  </section>
+
+  <!-- 3. o lugar -->
+  <section class="lugar" id="lugar" aria-labelledby="titulo-lugar">
+    <div class="cont lugar-grade">
+      <div class="lugar-txt">
+        <p class="rotulo" data-mare>O lugar</p>
+        <h2 id="titulo-lugar" class="titulo-grande" data-mare>Praia de Santiago, <em>São Sebastião</em></h2>
+        <p class="texto" data-mare>Uma das enseadas mais tranquilas da costa sul de São Sebastião, no Litoral Norte de São Paulo: mar de águas calmas e cristalinas, faixa de areia clara emoldurada pela Mata Atlântica e o ritmo de uma vila de praia.</p>
+        <ul class="distancias" data-mare>
+          <li><b>3 min</b><span>a pé até a areia</span></li>
+          <li><b>15 min</b><span>de Maresias</span></li>
+          <li><b>25 min</b><span>do centro de São Sebastião</span></li>
+          <li><b>2h30</b><span>da capital paulista</span></li>
+        </ul>
+        <p class="nota">Distâncias e tempos aproximados e ilustrativos, a confirmar.</p>
+      </div>
+      <figure class="lugar-mapa" data-mare aria-label="Mapa ilustrativo da Praia de Santiago">
+        <svg viewBox="0 0 520 560" role="img" aria-label="Mapa ilustrativo: a enseada, a areia, a mata e o empreendimento">
+          <defs><linearGradient id="g-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9E8DF"/><stop offset="1" stop-color="#2FC5BD"/></linearGradient></defs>
+          <rect width="520" height="560" fill="url(#g-mar)"/>
+          <path class="mapa-onda" d="M0 400 Q 65 390 130 400 T 260 400 T 390 400 T 520 400"/>
+          <path class="mapa-onda m2" d="M0 450 Q 65 440 130 450 T 260 450 T 390 450 T 520 450"/>
+          <path class="mapa-onda m3" d="M0 500 Q 65 490 130 500 T 260 500 T 390 500 T 520 500"/>
+          <path d="M0 0 H520 V250 C 440 300 380 330 300 335 C 220 340 140 320 60 290 C 30 280 10 270 0 262 Z" fill="#F4E3C1"/>
+          <path d="M0 0 H520 V205 C 440 250 380 280 300 286 C 220 290 140 270 60 242 C 30 232 10 222 0 214 Z" fill="#C9D8CC"/>
+          <path d="M0 0 H520 V150 C 430 190 360 210 290 214 C 210 218 130 200 60 176 C 30 166 10 156 0 150 Z" fill="#8FAE90"/>
+          <g class="mapa-arv"><circle cx="70" cy="120" r="26"/><circle cx="130" cy="90" r="30"/><circle cx="420" cy="100" r="32"/><circle cx="470" cy="140" r="24"/><circle cx="350" cy="70" r="28"/><circle cx="210" cy="70" r="24"/></g>
+          <g class="mapa-ponto"><circle cx="270" cy="236" r="26" class="pulso"/><circle cx="270" cy="236" r="9"/></g>
+          <text x="270" y="200" text-anchor="middle" class="mapa-txt">Botanic Design</text>
+          <text x="260" y="378" text-anchor="middle" class="mapa-txt claro">Praia de Santiago</text>
+          <text x="440" y="540" text-anchor="middle" class="mapa-txt claro peq">Oceano Atlântico</text>
+        </svg>
+        <figcaption>Mapa ilustrativo, fora de escala.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. o projeto em numeros -->
+  <section class="projeto" id="projeto" aria-labelledby="titulo-projeto">
+    <svg class="onda onda-cima" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="onda-a" d="M0 60 C 240 20 480 100 720 60 S 1200 20 1440 60 V0 H0z"/></svg>
+    <div class="cont">
+      <div class="projeto-cab">
+        <p class="rotulo" data-mare>O projeto</p>
+        <h2 id="titulo-projeto" class="titulo-grande" data-mare>Uma coleção de <em>32 residências</em> entre jardins.</h2>
+      </div>
+      <ul class="numeros">
+        <li data-mare><b data-conta="32">32</b><span>residências, em 3 pavimentos</span></li>
+        <li data-mare><b data-conta="45" data-suf="%">45%</b><span>do terreno em jardins tropicais</span></li>
+        <li data-mare><b data-conta="80" data-suf=" m">80 m</b><span>da faixa de areia</span></li>
+        <li data-mare><b data-conta="3">3</b><span>tipologias, de 2 suítes ao garden</span></li>
+      </ul>
+      <div class="faixa-fotos" data-mare>
+        <figure class="f-alta"><img src="/fotos/fachada-vilas-900.webp" srcset="/fotos/fachada-vilas-900.webp 900w, /fotos/fachada-vilas.webp 1920w" sizes="(max-width: 899px) 90vw, 46vw" alt="Fachada com piscina entre palmeiras" loading="lazy"><figcaption>Fachada</figcaption></figure>
+        <figure><img src="/fotos/fachada-palmeiras-900.webp" alt="Volume de madeira entre palmeiras" loading="lazy"><figcaption>Arquitetura em madeira</figcaption></figure>
+        <figure><img src="/fotos/folha-palmeira-900.webp" alt="Folha de palmeira" loading="lazy"><figcaption>Jardim tropical</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. galeria horizontal: rola de lado com a rolagem -->
+  <section class="galeria" id="galeria" aria-label="Galeria">
+    <div class="galeria-fixa">
+      <p class="rotulo galeria-rot">A vida aqui</p>
+      <div class="galeria-trilho">
+        <figure><img src="/fotos/piscina-infinita-900.webp" srcset="/fotos/piscina-infinita-900.webp 900w, /fotos/piscina-infinita.webp 1920w" sizes="70vw" alt="Piscina de borda infinita sobre o mar" loading="lazy"><figcaption><b>Piscina de borda infinita</b><span>Deck com vista para a enseada</span></figcaption></figure>
+        <figure><img src="/fotos/praia-areia-900.webp" srcset="/fotos/praia-areia-900.webp 900w, /fotos/praia-areia.webp 1920w" sizes="70vw" alt="Areia clara e mar verde-água vistos de cima" loading="lazy"><figcaption><b>A areia a 80 metros</b><span>Praia de Santiago</span></figcaption></figure>
+        <figure><img src="/fotos/piscina-folhas-900.webp" srcset="/fotos/piscina-folhas-900.webp 900w, /fotos/piscina-folhas.webp 1920w" sizes="70vw" alt="Piscina emoldurada por folhagens" loading="lazy"><figcaption><b>Jardim e água</b><span>Paisagismo tropical</span></figcaption></figure>
+        <figure><img src="/fotos/fachada-praia-900.webp" srcset="/fotos/fachada-praia-900.webp 900w, /fotos/fachada-praia.webp 1920w" sizes="70vw" alt="Residências brancas entre coqueiros" loading="lazy"><figcaption><b>Arquitetura leve</b><span>Varandas abertas para o mar</span></figcaption></figure>
+        <figure><img src="/fotos/piscina-por-do-sol-900.webp" srcset="/fotos/piscina-por-do-sol-900.webp 900w, /fotos/piscina-por-do-sol.webp 1920w" sizes="70vw" alt="Piscina ao pôr do sol" loading="lazy"><figcaption><b>Fim de tarde</b><span>Lounge com fire pit</span></figcaption></figure>
+        <figure><img src="/fotos/praia-ondas-900.webp" srcset="/fotos/praia-ondas-900.webp 900w, /fotos/praia-ondas.webp 1920w" sizes="70vw" alt="Ondas sobre a areia vistas de cima" loading="lazy"><figcaption><b>O mar como trilha</b><span>Litoral Norte de São Paulo</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. lazer -->
+  <section class="lazer" id="lazer" aria-labelledby="titulo-lazer">
+    <div class="cont">
+      <p class="rotulo" data-mare>Lazer</p>
+      <h2 id="titulo-lazer" class="titulo-grande" data-mare>Dias de <em>resort</em>, todos os dias.</h2>
+      <ul class="lazer-lista">
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20c3 0 3-2 6.5-2S13 20 16 20s3-2 6.5-2 3.5 2 6.5 2M3 25c3 0 3-2 6.5-2S13 25 16 25s3-2 6.5-2 3.5 2 6.5 2M10 17V6a2.5 2.5 0 0 1 5 0M17 17V6a2.5 2.5 0 0 1 5 0M10 10h7M10 14h7"/></svg><b>Piscina de borda infinita</b><span>Com deck molhado e solarium</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V13M16 13C9 13 6 8 6 3c5 0 8 3 10 6 2-3 5-6 10-6 0 5-3 10-10 10zM16 22c-3-3-6-4-9-3M16 22c3-3 6-4 9-3"/></svg><b>Jardim botânico</b><span>Trilhas entre espécies nativas</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 27h18M9 27l2-10h10l2 10M16 17c-3-3-3-7 0-11 3 4 3 8 0 11z"/></svg><b>Lounge com fire pit</b><span>Para o fim de tarde</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14h22v4a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8zM11 14V8M16 14V5M21 14V8"/></svg><b>Espaço gourmet</b><span>Cozinha aberta e forno a lenha</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 26c-3-4-3-10 0-14M16 28c-3-6-3-14 0-22M23 26c3-4 3-10 0-14"/></svg><b>Spa e sauna</b><span>Com ducha e descanso</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 5 14 3 26h-6C11 17 12 9 16 3zM16 10v14"/></svg><b>Prancharia</b><span>Pranchas, caiaques e ducha de areia</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="22" r="5"/><circle cx="24" cy="22" r="5"/><path d="M8 22l5-10h7l4 10M13 12h-3M17 12l-3 10h-6"/></svg><b>Bicicletário</b><span>Para ir à praia pedalando</span></li>
+        <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M7 26V15l9-7 9 7v11M13 26v-6h6v6"/></svg><b>Coworking</b><span>Com vista para o jardim</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. plantas -->
+  <section class="plantas" id="plantas" aria-labelledby="titulo-plantas">
+    <div class="cont">
+      <p class="rotulo" data-mare>Plantas</p>
+      <h2 id="titulo-plantas" class="titulo-grande" data-mare>Três formas de <em>morar no verde</em>.</h2>
+      <div class="abas" role="tablist" aria-label="Tipologias" data-mare>
+        <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Residência 78 m²</button>
+        <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Residência 112 m²</button>
+        <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Garden 158 m²</button>
+      </div>
+      <div class="planta" id="p1" role="tabpanel" aria-labelledby="t1">
+        <svg class="planta-svg" viewBox="0 0 600 400" role="img" aria-label="Planta ilustrativa da residência de 78 metros quadrados">
+          <rect class="p-ext" x="20" y="20" width="560" height="360"/>
+          <rect class="p-varanda" x="20" y="300" width="560" height="80"/><text x="300" y="346" class="p-txt">Varanda gourmet</text>
+          <rect class="p-amb" x="20" y="20" width="300" height="280"/><text x="170" y="165" class="p-txt">Living e jantar</text>
+          <rect class="p-amb" x="320" y="20" width="260" height="150"/><text x="450" y="100" class="p-txt">Suíte 1</text>
+          <rect class="p-amb" x="320" y="170" width="260" height="130"/><text x="450" y="240" class="p-txt">Suíte 2</text>
+          <rect class="p-mol" x="230" y="20" width="90" height="100"/><text x="275" y="75" class="p-txt peq">Cozinha</text>
+          <path class="p-porta" d="M320 120 a 30 30 0 0 1 30 30M320 250 a 30 30 0 0 1 30 -30"/>
+        </svg>
+        <dl class="planta-dados"><div><dt>Área privativa</dt><dd>78 m²</dd></div><div><dt>Suítes</dt><dd>2</dd></div><div><dt>Vagas</dt><dd>1</dd></div><div><dt>Destaque</dt><dd>Varanda gourmet integrada</dd></div></dl>
+      </div>
+      <div class="planta" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+        <svg class="planta-svg" viewBox="0 0 600 400" role="img" aria-label="Planta ilustrativa da residência de 112 metros quadrados">
+          <rect class="p-ext" x="20" y="20" width="560" height="360"/>
+          <rect class="p-varanda" x="20" y="300" width="380" height="80"/><text x="210" y="346" class="p-txt">Varanda com vista</text>
+          <rect class="p-amb" x="20" y="20" width="250" height="280"/><text x="145" y="165" class="p-txt">Living</text>
+          <rect class="p-amb" x="270" y="20" width="130" height="140"/><text x="335" y="95" class="p-txt peq">Cozinha</text>
+          <rect class="p-amb" x="270" y="160" width="130" height="140"/><text x="335" y="235" class="p-txt peq">Jantar</text>
+          <rect class="p-amb" x="400" y="20" width="180" height="120"/><text x="490" y="85" class="p-txt">Suíte 1</text>
+          <rect class="p-amb" x="400" y="140" width="180" height="120"/><text x="490" y="205" class="p-txt">Suíte 2</text>
+          <rect class="p-amb" x="400" y="260" width="180" height="120"/><text x="490" y="325" class="p-txt">Suíte 3</text>
+        </svg>
+        <dl class="planta-dados"><div><dt>Área privativa</dt><dd>112 m²</dd></div><div><dt>Suítes</dt><dd>3</dd></div><div><dt>Vagas</dt><dd>2</dd></div><div><dt>Destaque</dt><dd>Living com pé-direito duplo</dd></div></dl>
+      </div>
+      <div class="planta" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+        <svg class="planta-svg" viewBox="0 0 600 400" role="img" aria-label="Planta ilustrativa do garden de 158 metros quadrados">
+          <rect class="p-ext" x="20" y="20" width="560" height="360"/>
+          <rect class="p-jardim" x="20" y="260" width="560" height="120"/><text x="230" y="326" class="p-txt">Jardim privativo</text>
+          <rect class="p-piscina" x="410" y="280" width="150" height="80" rx="6"/><text x="485" y="325" class="p-txt peq claro">Piscina</text>
+          <rect class="p-amb" x="20" y="20" width="280" height="240"/><text x="160" y="145" class="p-txt">Living e jantar</text>
+          <rect class="p-amb" x="300" y="20" width="120" height="120"/><text x="360" y="85" class="p-txt peq">Cozinha</text>
+          <rect class="p-amb" x="300" y="140" width="120" height="120"/><text x="360" y="205" class="p-txt peq">Lavabo</text>
+          <rect class="p-amb" x="420" y="20" width="160" height="120"/><text x="500" y="85" class="p-txt">Suíte 1</text>
+          <rect class="p-amb" x="420" y="140" width="160" height="120"/><text x="500" y="205" class="p-txt">Suíte 2</text>
+        </svg>
+        <dl class="planta-dados"><div><dt>Área privativa</dt><dd>158 m²</dd></div><div><dt>Suítes</dt><dd>3</dd></div><div><dt>Vagas</dt><dd>2</dd></div><div><dt>Destaque</dt><dd>Jardim privativo com piscina</dd></div></dl>
+      </div>
+      <p class="nota">Plantas ilustrativas, sem escala, apenas para apresentação. Metragens a confirmar.</p>
+    </div>
+  </section>
+
+  <!-- 8. interiores: mosaico -->
+  <section class="interiores" id="interiores" aria-labelledby="titulo-interiores">
+    <div class="cont">
+      <p class="rotulo" data-mare>Interiores</p>
+      <h2 id="titulo-interiores" class="titulo-grande" data-mare>Linho, madeira e <em>luz de praia</em>.</h2>
+      <div class="mosaico">
+        <figure class="m-a" data-mare><img src="/fotos/living-amplo-900.webp" srcset="/fotos/living-amplo-900.webp 900w, /fotos/living-amplo.webp 1920w" sizes="(max-width: 899px) 92vw, 58vw" alt="Living amplo aberto para a varanda" loading="lazy"><figcaption>Living integrado</figcaption></figure>
+        <figure class="m-b" data-mare><img src="/fotos/suite-chapeu-900.webp" alt="Cama com chapéu de palha e almofadas" loading="lazy"><figcaption>Suíte</figcaption></figure>
+        <figure class="m-c" data-mare><img src="/fotos/jantar-900.webp" alt="Mesa de jantar clara" loading="lazy"><figcaption>Jantar</figcaption></figure>
+        <figure class="m-d" data-mare><img src="/fotos/living-mar-900.webp" srcset="/fotos/living-mar-900.webp 900w, /fotos/living-mar.webp 1920w" sizes="(max-width: 899px) 92vw, 40vw" alt="Sala com vista para o mar" loading="lazy"><figcaption>Vista para o mar</figcaption></figure>
+        <figure class="m-e" data-mare><img src="/fotos/suite-boutique-900.webp" alt="Suíte com cabeceira de palhinha" loading="lazy"><figcaption>Suíte principal</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ficha tecnica e contato -->
+  <section class="ficha" id="ficha" aria-labelledby="titulo-ficha">
+    <svg class="onda onda-cima" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="onda-a" d="M0 60 C 240 20 480 100 720 60 S 1200 20 1440 60 V0 H0z"/></svg>
+    <div class="cont ficha-grade">
+      <div>
+        <p class="rotulo" data-mare>Ficha técnica</p>
+        <h2 id="titulo-ficha" class="titulo-grande" data-mare>Os detalhes da <em>coleção</em>.</h2>
+        <dl class="ficha-lista" data-mare>
+          <div><dt>Empreendimento</dt><dd>Botanic Design Collection</dd></div>
+          <div><dt>Endereço</dt><dd>Praia de Santiago, São Sebastião, SP</dd></div>
+          <div><dt>Unidades</dt><dd>32 residências em 3 pavimentos</dd></div>
+          <div><dt>Tipologias</dt><dd>78 m², 112 m² e garden de 158 m²</dd></div>
+          <div><dt>Área verde</dt><dd>45% do terreno</dd></div>
+          <div><dt>Arquitetura</dt><dd>A definir</dd></div>
+          <div><dt>Paisagismo</dt><dd>A definir</dd></div>
+          <div><dt>Previsão de entrega</dt><dd>A definir</dd></div>
+        </dl>
+      </div>
+      <div class="ficha-cartao" data-mare>
+        <div class="marca marca-peq" data-marca></div>
+        <p class="capa-lugar">Praia de Santiago</p>
+        <p class="texto">Material de pré-lançamento. Em breve, tabela, condições e agendamento de visita ao decorado.</p>
+        <span class="botao" aria-disabled="true">Canal de vendas em breve</span>
+      </div>
+    </div>
+    <p class="aviso-legal cont">Informações, plantas, metragens, distâncias e imagens são ilustrativas e provisórias, sujeitas a alteração. Fotos de banco de imagens (Pexels) usadas só até a chegada das perspectivas oficiais. Este material não constitui oferta.</p>
+  </section>
+
+</main>
+</body>
+</html>

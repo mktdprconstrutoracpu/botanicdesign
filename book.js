@@ -1,0 +1,84 @@
+/* Botanic Design Collection: marca nos lugares marcados, topo que aparece ao rolar, barra de progresso,
+   textos que sobem como a mare, numeros que contam, galeria que anda de lado e abas das plantas. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // a marca (mesmo desenho na capa, no topo e no cartao final)
+  var modelo = $('#marca');
+  $$('[data-marca], .topo-marca').forEach(function (el) {
+    var alvo = el.classList.contains('topo-marca') ? (function () { var d = document.createElement('span'); d.className = 'marca'; el.appendChild(d); return d; })() : el;
+    alvo.appendChild(modelo.content.cloneNode(true));
+  });
+  var capaMarca = $('#titulo-capa'); if (capaMarca) capaMarca.setAttribute('aria-label', 'Botanic Design Collection');
+
+  // mare: cada bloco sobe ao entrar na tela, os irmaos em sequencia
+  $$('[data-mare]').forEach(function (el) {
+    var irmaos = $$('[data-mare]', el.parentNode).filter(function (x) { return x.parentNode === el.parentNode; });
+    el.style.setProperty('--d', (irmaos.indexOf(el) * 0.08).toFixed(2) + 's');
+  });
+  if ('IntersectionObserver' in window && !calmo) {
+    var vis = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); vis.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    $$('[data-mare]').forEach(function (el) { vis.observe(el); });
+  } else $$('[data-mare]').forEach(function (el) { el.classList.add('visto'); });
+
+  // numeros que contam ao aparecer
+  var contados = new WeakSet();
+  function conta(b) {
+    if (contados.has(b)) return; contados.add(b);
+    var alvo = Number(b.getAttribute('data-conta')), suf = b.getAttribute('data-suf') || '', t0 = null;
+    if (calmo) return;
+    function passo(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(alvo * e) + suf; if (k < 1) requestAnimationFrame(passo); }
+    requestAnimationFrame(passo);
+  }
+  if ('IntersectionObserver' in window) {
+    var vn = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) conta(e.target); }); }, { threshold: 0.6 });
+    $$('[data-conta]').forEach(function (b) { vn.observe(b); });
+  }
+
+  // topo, progresso e galeria lateral
+  var topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
+  function quadro() {
+    pedido = false;
+    var y = window.scrollY, H = window.innerHeight, total = document.documentElement.scrollHeight - H;
+    barra.style.setProperty('--p', total > 0 ? (y / total).toFixed(4) : 0);
+    topo.classList.toggle('fundo', y > H * 0.6);
+    topo.classList.toggle('fora', y > ultimoY && y > H && !document.activeElement.closest('.topo'));
+    ultimoY = y;
+    if (gal && trilho && !calmo) {
+      var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
+      var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));
+      var falta = trilho.scrollWidth - window.innerWidth;
+      trilho.style.setProperty('--gx', (-p * Math.max(0, falta)).toFixed(1) + 'px');
+    }
+  }
+  window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
+  window.addEventListener('resize', quadro);
+  quadro();
+
+  // abas das plantas (setas do teclado tambem)
+  var abas = $$('.abas [role="tab"]');
+  function escolhe(aba, foco) {
+    abas.forEach(function (a) {
+      var sim = a === aba, painel = document.getElementById(a.getAttribute('aria-controls'));
+      a.setAttribute('aria-selected', sim ? 'true' : 'false'); a.tabIndex = sim ? 0 : -1;
+      painel.hidden = !sim;
+      if (sim) { painel.classList.remove('entra'); void painel.offsetWidth; painel.classList.add('entra'); }
+    });
+    if (foco) aba.focus();
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { escolhe(a); });
+    a.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') escolhe(abas[(i + 1) % abas.length], true);
+      if (e.key === 'ArrowLeft') escolhe(abas[(i - 1 + abas.length) % abas.length], true);
+    });
+  });
+  if (abas[0] && !calmo && 'IntersectionObserver' in window) {
+    var vp = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { escolhe(abas.filter(function (a) { return a.getAttribute('aria-selected') === 'true'; })[0]); vp.disconnect(); } }); }, { threshold: 0.3 });
+    vp.observe($('.plantas'));
+  }
+})();
