@@ -25,6 +25,28 @@
     $$('[data-mare]').forEach(function (el) { vis.observe(el); });
   } else $$('[data-mare]').forEach(function (el) { el.classList.add('visto'); });
 
+  // paginas 2 e 3: a frase da exclusividade se acende palavra por palavra; o arco, a linha da costa e as faixas de foto entram ao aparecer
+  $$('.exclu-frase span').forEach(function (s, k) { s.style.setProperty('--k', k); });
+  // as praias ficam em cima da linha da costa: o ponto de cada uma vem do proprio desenho (data-f = fracao do comprimento)
+  var linha = $('.costa-linha'), svgCosta = linha && linha.ownerSVGElement;
+  function posicionaPraias() {
+    if (!linha) return;
+    var total = linha.getTotalLength(), vb = svgCosta.viewBox.baseVal;
+    $$('.costa-praias li').forEach(function (li) {
+      var pt = linha.getPointAtLength(total * Number(li.getAttribute('data-f')));
+      li.style.setProperty('--x', (pt.x / vb.width).toFixed(4));
+      li.style.setProperty('--y', (pt.y / vb.height).toFixed(4));
+    });
+  }
+  posicionaPraias();
+  var entram = $$('.exclu-foto, .exclu-frase, .costa-mapa, .costa-fotos');
+  if ('IntersectionObserver' in window && !calmo) {
+    var ve = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains('exclu-frase') ? 'acesa' : 'visto'); ve.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    entram.forEach(function (el) { ve.observe(el); });
+  } else entram.forEach(function (el) { el.classList.add('visto', 'acesa'); });
+
   // numeros que contam ao aparecer
   var contados = new WeakSet();
   function conta(b) {
@@ -40,7 +62,7 @@
   }
 
   // topo, progresso e galeria lateral
-  var topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
+  var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
     pedido = false;
     var y = window.scrollY, H = window.innerHeight, total = document.documentElement.scrollHeight - H;
@@ -48,6 +70,15 @@
     topo.classList.toggle('fundo', y > H * 0.6);
     topo.classList.toggle('fora', y > ultimoY && y > H && !document.activeElement.closest('.topo'));
     ultimoY = y;
+    // a mare da capa: progresso da capa presa; cada camada um pouco atras da outra (espuma, molhada, seca)
+    if (capa) {
+      var rc = capa.getBoundingClientRect(), pc = Math.max(0, Math.min(1, -rc.top / Math.max(1, capa.offsetHeight - H)));
+      var lim = function (v) { return Math.max(0, Math.min(1, v)); }, suave = function (x) { return x * x * (3 - 2 * x); };
+      capa.style.setProperty('--p', pc.toFixed(4));
+      capa.style.setProperty('--m1', suave(lim(pc * 1.5)).toFixed(4));
+      capa.style.setProperty('--m2', suave(lim(pc * 1.5 - 0.12)).toFixed(4));
+      capa.style.setProperty('--m3', suave(lim(pc * 1.5 - 0.24)).toFixed(4));
+    }
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));

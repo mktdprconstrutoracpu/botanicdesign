@@ -57,7 +57,28 @@ a { color: inherit; }
 .progresso span { display: block; height: 100%; background: var(--mar); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
 /* ---------- 1. capa ---------- */
-.capa { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; background: var(--espuma); }
+/* a capa fica presa enquanto a mare sobe (230vh de rolagem); --p e o progresso da capa (book.js) */
+.capa { position: relative; height: 185vh; height: 185svh; text-align: center; background: var(--areia); }
+.capa-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; background: var(--espuma); }
+.capa-txt { opacity: calc(1 - var(--p, 0) * 1.9); transform: translateY(calc(var(--p, 0) * -60px)) scale(calc(1 - var(--p, 0) * .06)); }
+.capa-rolar { opacity: calc(1 - var(--p, 0) * 6); }
+/* mare: tres camadas (espuma, areia molhada, areia) com borda em onda, cada uma um pouco atras da outra */
+.mare { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mare-camada { position: absolute; left: -6%; width: 112%; top: 0; height: calc(100vh + 160px); height: calc(100svh + 160px);
+  transform: translate3d(0, calc((1 - var(--m, 0)) * (100svh - var(--base)) - var(--m, 0) * 150px), 0);
+  background: linear-gradient(var(--cor), var(--cor)) no-repeat 0 118px / 100% 100%; will-change: transform; }
+.mare-camada svg { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 140px; transform-origin: 50% 100%; animation: vaivem 6s ease-in-out infinite alternate; }
+.mare-camada path { fill: var(--cor); }
+.mare-camada.espuma { --cor: rgba(255, 255, 255, .82); --base: 150px; --m: var(--m1); }
+.mare-camada.espuma .bolhas { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; animation: espumar 2.4s ease-in-out infinite alternate; }
+.mare-camada.molhada { --cor: #EEDCB4; --base: 118px; --m: var(--m2); }
+.mare-camada.molhada svg { animation-duration: 7.5s; animation-direction: alternate-reverse; }
+.mare-camada.seca { --cor: var(--areia); --base: 86px; --m: var(--m3); }
+/* grao de areia bem leve na areia seca e na molhada */
+.mare-camada.seca::after, .mare-camada.molhada::after { content: ''; position: absolute; inset: 130px 0 0; opacity: .5; background-image: radial-gradient(rgba(176, 140, 84, .28) 1px, transparent 1.4px), radial-gradient(rgba(255, 255, 255, .6) 1px, transparent 1.4px); background-size: 7px 7px, 11px 11px; background-position: 0 0, 3px 5px; }
+.mare-camada.seca svg { animation-duration: 9s; }
+@keyframes vaivem { from { transform: translateX(-2.5%) scaleY(.85); } to { transform: translateX(2.5%) scaleY(1.12); } }
+@keyframes espumar { from { opacity: .3; transform: translateX(-6px); } to { opacity: 1; transform: translateX(6px); } }
 .capa-agua { position: absolute; inset: 0; }
 .capa-agua img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); animation: respira 22s ease-in-out infinite alternate; filter: saturate(.9) brightness(1.08); }
 @keyframes respira { from { transform: scale(1.12) translate3d(0, 0, 0); } to { transform: scale(1.18) translate3d(-1.5%, 1.5%, 0); } }
@@ -240,7 +261,86 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-mare] { opacity: 1; transform: none; clip-path: none; }
+  .capa { height: auto; }
+  .capa-fixo { position: relative; }
+  .mare { display: none; }
   .galeria { height: auto; }
   .galeria-fixa { position: relative; height: auto; padding: 80px 0; }
   .galeria-trilho { overflow-x: auto; transform: none; }
+}
+
+/* ---------- 2. exclusividade (fundo caqui-salvia da referencia) ---------- */
+.exclu { --caqui: #D6D3B8; position: relative; padding: clamp(90px, 12vw, 160px) 0 50px; background: var(--caqui); overflow: hidden; }
+.exclu-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.exclu-foto { margin: 0; }
+/* o arco enche de baixo para cima como a agua subindo; a foto aproxima devagar */
+.exclu-arco { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 8px 8px; overflow: hidden; clip-path: inset(100% 0 0 0 round 999px 999px 8px 8px); transition: clip-path 1.8s var(--mole); box-shadow: 0 50px 80px -50px rgba(30, 42, 40, .55); }
+.exclu-foto.visto .exclu-arco { clip-path: inset(0 0 0 0 round 999px 999px 8px 8px); }
+.exclu-arco img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 3.2s var(--mole); animation: respira 18s ease-in-out infinite alternate; }
+.exclu-foto.visto .exclu-arco img { transform: scale(1.04); }
+.exclu-foto figcaption { margin-top: 12px; color: var(--tinta-2); letter-spacing: .14em; text-transform: none; font-size: 11px; }
+.exclu-titulo { margin: 16px 0 0; font: italic 400 clamp(58px, 7.4vw, 108px)/1 var(--serif); letter-spacing: -.01em; }
+.exclu-frase { margin: 26px 0 0; padding: 0; }
+.exclu-frase p { margin: 0; font: italic 400 clamp(22px, 2.2vw, 30px)/1.35 var(--serif); color: var(--tinta-2); max-width: 30ch; }
+.exclu-frase span { color: rgba(30, 42, 40, .22); transition: color .7s ease; transition-delay: calc(var(--k, 0) * 70ms); }
+.exclu-frase.acesa span { color: var(--tinta); }
+/* trilha: pontilhado que desce do mato ao mar ligando os 4 pontos */
+.trilha { position: relative; list-style: none; margin: 38px 0 0; padding: 0 0 0 4px; display: grid; gap: 22px; }
+.trilha::before { content: ''; position: absolute; left: 23px; top: 26px; bottom: 26px; width: 0; border-left: 2px dotted rgba(30, 42, 40, .35); }
+.trilha li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: center; }
+.trilha svg { width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--areia); fill: none; stroke: var(--mar-fundo); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 0 0 6px var(--caqui); }
+.trilha span { font-style: italic; font-size: 16px; color: var(--tinta); }
+.exclu-assina { margin: 40px 0 0; display: grid; justify-items: end; gap: 2px; }
+.exclu-assina small { font: 400 10px/1 var(--rotulo); letter-spacing: .3em; text-transform: lowercase; color: var(--tinta-2); }
+.exclu-assina b { font: 500 22px/1.1 var(--rotulo); letter-spacing: .04em; color: #5f625c; }
+.exclu-legal { margin-top: 50px; font-size: 10.5px; line-height: 1.6; color: var(--tinta-2); opacity: .85; }
+
+/* ---------- 3. costa sul ---------- */
+.costa { position: relative; padding: clamp(90px, 12vw, 150px) 0 clamp(70px, 10vw, 130px); background: linear-gradient(180deg, var(--caqui, #D6D3B8), var(--espuma) 46%); overflow: hidden; }
+.costa-cab { text-align: center; display: grid; justify-items: center; }
+.costa-sub { margin: 14px 0 0; font: 400 13px/1 var(--rotulo); letter-spacing: .2em; color: var(--tinta-2); }
+.costa-mapa { position: relative; margin: 50px 0 0; height: clamp(170px, 18vw, 240px); }
+.costa-mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.costa-mar { fill: rgba(47, 197, 189, .22); opacity: 0; transition: opacity 1.6s ease .8s; }
+.costa-linha { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-dasharray: 1600; stroke-dashoffset: 1600; transition: stroke-dashoffset 2.6s var(--mole); vector-effect: non-scaling-stroke; }
+.costa-mapa.visto .costa-linha { stroke-dashoffset: 0; }
+.costa-mapa.visto .costa-mar { opacity: 1; }
+.costa-praias { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.costa-praias li { position: absolute; left: calc(var(--x, 0) * 100%); top: calc(var(--y, 0) * 100%); transform: translate(-50%, -50%); display: grid; justify-items: center; opacity: 0; transition: opacity .6s ease, transform .8s var(--mole); transition-delay: calc(.9s + var(--i) * .16s); }
+.costa-mapa.visto .costa-praias li { opacity: 1; }
+.costa-praias i { width: 9px; height: 9px; border-radius: 50%; background: var(--tinta); box-shadow: 0 0 0 4px var(--areia); }
+.costa-praias span { position: absolute; bottom: 18px; white-space: nowrap; font: 400 11px/1 var(--rotulo); letter-spacing: .14em; color: var(--tinta-2); }
+.costa-praias li:nth-child(even) span { bottom: auto; top: 18px; }
+.costa-praias li.aqui i { width: 16px; height: 16px; background: var(--mar-fundo); box-shadow: 0 0 0 5px var(--areia), 0 0 0 6px var(--mar-fundo); }
+.costa-praias li.aqui i::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--mar-fundo); animation: pulsar 2.4s ease-out infinite; }
+.costa-praias li.aqui span { font: italic 400 26px/1 var(--serif); letter-spacing: 0; color: var(--tinta); bottom: 26px; }
+@keyframes pulsar { from { transform: scale(1); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
+.costa-mapa figcaption { position: absolute; right: 16px; bottom: -6px; font-size: 10px; letter-spacing: .14em; text-transform: none; color: var(--tinta-2); }
+.costa-fotos { margin-top: 70px; display: grid; grid-template-columns: .8fr 1.1fr 1.1fr 1.2fr; gap: 14px; }
+.costa-fotos figure { position: relative; margin: 0; height: clamp(320px, 34vw, 480px); overflow: hidden; border-radius: 4px; transform: translateY(90px); opacity: 0; transition: transform 1.4s var(--mole), opacity 1s ease; transition-delay: calc(var(--i) * .14s); }
+.costa-fotos.visto figure { transform: none; opacity: 1; }
+.costa-fotos figure:nth-child(even) { margin-top: 40px; }
+.costa-fotos img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--mole); }
+.costa-fotos figure:hover img { transform: scale(1.06); }
+.costa-fotos figcaption { position: absolute; left: 14px; bottom: 14px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .4); }
+.costa-dist { margin-top: 56px; grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 899px) {
+  .exclu-grade { grid-template-columns: 1fr; }
+  .exclu-arco { aspect-ratio: 4 / 4.6; }
+  .exclu-assina { justify-items: start; }
+  .costa-mapa { height: 210px; margin-left: -24px; margin-right: -24px; }
+  .costa-praias span { font-size: 9px; letter-spacing: .06em; }
+  .costa-praias li:not(.aqui):not(:nth-child(5)) span { display: none; }
+  .costa-praias li.aqui span { font-size: 22px; }
+  .costa-fotos { grid-template-columns: 1fr 1fr; }
+  .costa-fotos figure { height: 56vw; }
+  .costa-fotos figure:nth-child(even) { margin-top: 24px; }
+  .costa-dist { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exclu-arco { clip-path: none; }
+  .exclu-frase span { color: var(--tinta); }
+  .costa-linha { stroke-dashoffset: 0; }
+  .costa-mar, .costa-praias li, .costa-fotos figure { opacity: 1; transform: none; }
 }

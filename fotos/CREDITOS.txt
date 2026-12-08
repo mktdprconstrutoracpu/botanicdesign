@@ -27,3 +27,9 @@ folha-palmeira: pexels.com/photo/close-up-of-palm-tree-leaf-11996460
 folha-verde: pexels.com/photo/close-up-of-lush-green-palm-leaves-38792612
 folha-leque: pexels.com/photo/green-plant-1102214
 folha-sombra: pexels.com/photo/green-palm-leaves-in-close-up-photography-8087894
+costa-surf: pexels.com/photo/man-surfing-waves-4774495
+costa-mata: pexels.com/photo/green-mountains-near-a-beach-15263660
+costa-enseada: pexels.com/photo/exotic-beach-with-palm-trees-15734458
+costa-canoa: pexels.com/photo/brown-wooden-boat-on-sea-shore-9870339
+praia-pedras: copia da praia-enseada (provisoria)
+praia-pedras: pexels.com/photo/aerial-view-of-tropical-beach-and-rocky-shoreline-28869444

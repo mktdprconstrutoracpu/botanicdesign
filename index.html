@@ -27,7 +27,7 @@
 <header class="topo">
   <a class="topo-marca" href="#capa" aria-label="Botanic Design Collection, voltar ao início"></a>
   <nav class="topo-nav" aria-label="Capítulos">
-    <a href="#lugar">O lugar</a><a href="#projeto">O projeto</a><a href="#lazer">Lazer</a><a href="#plantas">Plantas</a><a href="#ficha">Ficha</a>
+    <a href="#exclusividade">A praia</a><a href="#costa">Costa Sul</a><a href="#projeto">O projeto</a><a href="#lazer">Lazer</a><a href="#plantas">Plantas</a><a href="#ficha">Ficha</a>
   </nav>
   <span class="topo-aviso">Pré-lançamento · ilustrativo</span>
 </header>
@@ -37,6 +37,7 @@
 
   <!-- 1. capa: a agua turquesa vista de cima, faixas de luz creme e o reflexo do sol que dança -->
   <section class="capa" id="capa" aria-labelledby="titulo-capa">
+   <div class="capa-fixo">
     <div class="capa-agua" aria-hidden="true">
       <img src="/fotos/praia-turquesa.webp" srcset="/fotos/praia-turquesa-900.webp 900w, /fotos/praia-turquesa.webp 1920w" sizes="100vw" alt="">
       <span class="capa-brilho"></span>
@@ -50,7 +51,79 @@
       <p class="capa-frase">Onde o jardim encontra o mar.</p>
     </div>
     <a class="capa-rolar" href="#manifesto"><span>Role para entrar</span><i aria-hidden="true"></i></a>
-    <svg class="onda onda-baixo" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="onda-a" d="M0 60 C 240 20 480 100 720 60 S 1200 20 1440 60 V120 H0z"/><path class="onda-b" d="M0 80 C 260 50 520 110 780 78 S 1220 46 1440 80 V120 H0z"/></svg>
+    <!-- a mare: ao rolar, a espuma, a areia molhada e a areia sobem em camadas e cobrem o mar (book.js escreve --m) -->
+    <div class="mare" aria-hidden="true">
+      <div class="mare-camada espuma"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 70 C 180 20 360 110 540 70 S 900 20 1080 70 S 1320 110 1440 70 V140 H0z"/><path class="bolhas" d="M60 78 h6 M210 60 h4 M400 92 h7 M610 66 h5 M820 84 h6 M1010 58 h4 M1230 90 h6 M1380 72 h4"/></svg></div>
+      <div class="mare-camada molhada"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 80 C 220 40 420 120 700 76 S 1180 36 1440 82 V140 H0z"/></svg></div>
+      <div class="mare-camada seca"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 74 C 260 110 520 34 780 70 S 1240 108 1440 66 V140 H0z"/></svg></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 2. exclusividade: foto aerea num arco que enche de baixo para cima, frase que se acende e trilha de 4 pontos -->
+  <section class="exclu" id="exclusividade" aria-labelledby="titulo-exclu">
+    <div class="cont exclu-grade">
+      <figure class="exclu-foto">
+        <div class="exclu-arco"><img src="/fotos/praia-pedras-900.webp" srcset="/fotos/praia-pedras-900.webp 900w, /fotos/praia-pedras.webp 1920w" sizes="(max-width: 899px) 92vw, 44vw" alt="Vista aérea de praia de areia clara entre pedras e Mata Atlântica" loading="lazy"></div>
+        <figcaption>Imagem ilustrativa · a definir com a foto oficial da Praia de Santiago</figcaption>
+      </figure>
+      <div class="exclu-txt">
+        <p class="rotulo" data-mare>A praia</p>
+        <h2 id="titulo-exclu" class="exclu-titulo" data-mare>Exclusividade</h2>
+        <blockquote class="exclu-frase"><p><span>“Entre</span> <span>o</span> <span>mar</span> <span>e</span> <span>a</span> <span>Mata</span> <span>Atlântica,</span> <span>Santiago</span> <span>preserva</span> <span>a</span> <span>privacidade</span> <span>e</span> <span>a</span> <span>atmosfera</span> <span>de</span> <span>um</span> <span>verdadeiro</span> <span>refúgio”</span></p></blockquote>
+        <ol class="trilha">
+          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V13M16 13C9 13 6 8 6 3c5 0 8 3 10 6 2-3 5-6 10-6 0 5-3 10-10 10z"/></svg><span>Praia de pequena extensão, emoldurada pela Mata Atlântica.</span></li>
+          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14c3 0 3-2 6.5-2S13 14 16 14s3-2 6.5-2 3.5 2 6.5 2M3 20c3 0 3-2 6.5-2S13 20 16 20s3-2 6.5-2 3.5 2 6.5 2M3 26c3 0 3-2 6.5-2S13 26 16 26s3-2 6.5-2 3.5 2 6.5 2"/></svg><span>Mar transparente, areia clara e ocupação de baixa densidade.</span></li>
+          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27h24M7 27V15l9-7 9 7v12M13 27v-6h6v6M20 7c2-2 5-2 7 0"/></svg><span>Construções discretamente integradas à paisagem.</span></li>
+          <li data-mare><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M20.5 11.5 14 14l-2.5 6.5L18 18z"/></svg><span>Próxima a Maresias, sem perder seu caráter reservado.</span></li>
+        </ol>
+        <p class="exclu-assina" data-mare><small>Desenvolvimento</small><b>CABE Arquitetos</b></p>
+      </div>
+    </div>
+    <p class="exclu-legal cont">O projeto e o conteúdo apresentados têm caráter confidencial e estão protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998). A divulgação deste material a terceiros, sem o expresso consentimento da CABE Arquitetos, bem como sua utilização para fins diversos, sujeitará o responsável às penalidades previstas em lei.</p>
+  </section>
+
+  <!-- 3. costa sul: a linha da costa se desenha, as praias vizinhas aparecem em ordem e Santiago pulsa; 4 faixas de foto sobem -->
+  <section class="costa" id="costa" aria-labelledby="titulo-costa">
+    <div class="cont costa-cab">
+      <p class="rotulo" data-mare>Costa Sul</p>
+      <h2 id="titulo-costa" class="titulo-grande" data-mare>Santiago, entre <em>destinos consagrados</em> da Costa Sul</h2>
+      <p class="costa-sub" data-mare>São Sebastião, Litoral Norte de São Paulo</p>
+    </div>
+    <figure class="costa-mapa" aria-label="Linha da costa de Juquehy a Guaecá, com Santiago em destaque">
+      <svg viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+        <path class="costa-mar" d="M0 130 C 100 70 160 160 260 120 S 420 70 520 130 S 680 180 780 120 S 960 70 1060 130 S 1160 160 1200 120 V220 H0z"/>
+        <path class="costa-linha" d="M0 130 C 100 70 160 160 260 120 S 420 70 520 130 S 680 180 780 120 S 960 70 1060 130 S 1160 160 1200 120"/>
+      </svg>
+      <ol class="costa-praias">
+        <li style="--i:0" data-f="0.05"><i aria-hidden="true"></i><span>Juquehy</span></li>
+        <li style="--i:1" data-f="0.15"><i aria-hidden="true"></i><span>Barra do Sahy</span></li>
+        <li style="--i:2" data-f="0.25"><i aria-hidden="true"></i><span>Camburi</span></li>
+        <li style="--i:3" data-f="0.35"><i aria-hidden="true"></i><span>Boiçucanga</span></li>
+        <li style="--i:4" data-f="0.45"><i aria-hidden="true"></i><span>Maresias</span></li>
+        <li style="--i:5" data-f="0.55"><i aria-hidden="true"></i><span>Paúba</span></li>
+        <li class="aqui" style="--i:6" data-f="0.65"><i aria-hidden="true"></i><span>Santiago</span></li>
+        <li style="--i:7" data-f="0.75"><i aria-hidden="true"></i><span>Toque-Toque Pequeno</span></li>
+        <li style="--i:8" data-f="0.85"><i aria-hidden="true"></i><span>Toque-Toque Grande</span></li>
+        <li style="--i:9" data-f="0.95"><i aria-hidden="true"></i><span>Guaecá</span></li>
+      </ol>
+      <figcaption>Ordem das praias de oeste para leste, fora de escala.</figcaption>
+    </figure>
+    <div class="cont costa-fotos">
+      <figure style="--i:0"><img src="/fotos/costa-surf-900.webp" alt="Surfista dentro de um tubo" loading="lazy"><figcaption>As ondas de Maresias</figcaption></figure>
+      <figure style="--i:1"><img src="/fotos/costa-mata-900.webp" alt="Praia com a mata chegando até a areia" loading="lazy"><figcaption>A mata até a areia</figcaption></figure>
+      <figure style="--i:2"><img src="/fotos/costa-canoa-900.webp" alt="Canoa de madeira na areia" loading="lazy"><figcaption>Vila de pescadores</figcaption></figure>
+      <figure style="--i:3"><img src="/fotos/costa-enseada-900.webp" alt="Enseada de águas calmas entre montanhas" loading="lazy"><figcaption>Enseadas tranquilas</figcaption></figure>
+    </div>
+    <div class="cont">
+      <ul class="distancias costa-dist" data-mare>
+        <li><b>3 min</b><span>a pé até a areia</span></li>
+        <li><b>15 min</b><span>de Maresias</span></li>
+        <li><b>25 min</b><span>do centro de São Sebastião</span></li>
+        <li><b>2h30</b><span>da capital paulista</span></li>
+      </ul>
+      <p class="nota">Imagens ilustrativas da região. Distâncias e tempos aproximados, a confirmar.</p>
+    </div>
   </section>
 
   <!-- 2. manifesto -->
@@ -60,42 +133,6 @@
       <p class="rotulo" data-mare>Manifesto</p>
       <h2 class="titulo-grande" data-mare>Um refúgio <em>botânico</em> a poucos passos da areia.</h2>
       <p class="texto" data-mare>O Botanic Design Collection nasce de um gesto simples: deixar a natureza entrar. Jardins tropicais desenhados como galerias a céu aberto, arquitetura leve em madeira, pedra e vidro, e a luz do Litoral Norte atravessando cada ambiente. Uma coleção de residências para viver devagar, com o som do mar como trilha.</p>
-    </div>
-  </section>
-
-  <!-- 3. o lugar -->
-  <section class="lugar" id="lugar" aria-labelledby="titulo-lugar">
-    <div class="cont lugar-grade">
-      <div class="lugar-txt">
-        <p class="rotulo" data-mare>O lugar</p>
-        <h2 id="titulo-lugar" class="titulo-grande" data-mare>Praia de Santiago, <em>São Sebastião</em></h2>
-        <p class="texto" data-mare>Uma das enseadas mais tranquilas da costa sul de São Sebastião, no Litoral Norte de São Paulo: mar de águas calmas e cristalinas, faixa de areia clara emoldurada pela Mata Atlântica e o ritmo de uma vila de praia.</p>
-        <ul class="distancias" data-mare>
-          <li><b>3 min</b><span>a pé até a areia</span></li>
-          <li><b>15 min</b><span>de Maresias</span></li>
-          <li><b>25 min</b><span>do centro de São Sebastião</span></li>
-          <li><b>2h30</b><span>da capital paulista</span></li>
-        </ul>
-        <p class="nota">Distâncias e tempos aproximados e ilustrativos, a confirmar.</p>
-      </div>
-      <figure class="lugar-mapa" data-mare aria-label="Mapa ilustrativo da Praia de Santiago">
-        <svg viewBox="0 0 520 560" role="img" aria-label="Mapa ilustrativo: a enseada, a areia, a mata e o empreendimento">
-          <defs><linearGradient id="g-mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9E8DF"/><stop offset="1" stop-color="#2FC5BD"/></linearGradient></defs>
-          <rect width="520" height="560" fill="url(#g-mar)"/>
-          <path class="mapa-onda" d="M0 400 Q 65 390 130 400 T 260 400 T 390 400 T 520 400"/>
-          <path class="mapa-onda m2" d="M0 450 Q 65 440 130 450 T 260 450 T 390 450 T 520 450"/>
-          <path class="mapa-onda m3" d="M0 500 Q 65 490 130 500 T 260 500 T 390 500 T 520 500"/>
-          <path d="M0 0 H520 V250 C 440 300 380 330 300 335 C 220 340 140 320 60 290 C 30 280 10 270 0 262 Z" fill="#F4E3C1"/>
-          <path d="M0 0 H520 V205 C 440 250 380 280 300 286 C 220 290 140 270 60 242 C 30 232 10 222 0 214 Z" fill="#C9D8CC"/>
-          <path d="M0 0 H520 V150 C 430 190 360 210 290 214 C 210 218 130 200 60 176 C 30 166 10 156 0 150 Z" fill="#8FAE90"/>
-          <g class="mapa-arv"><circle cx="70" cy="120" r="26"/><circle cx="130" cy="90" r="30"/><circle cx="420" cy="100" r="32"/><circle cx="470" cy="140" r="24"/><circle cx="350" cy="70" r="28"/><circle cx="210" cy="70" r="24"/></g>
-          <g class="mapa-ponto"><circle cx="270" cy="236" r="26" class="pulso"/><circle cx="270" cy="236" r="9"/></g>
-          <text x="270" y="200" text-anchor="middle" class="mapa-txt">Botanic Design</text>
-          <text x="260" y="378" text-anchor="middle" class="mapa-txt claro">Praia de Santiago</text>
-          <text x="440" y="540" text-anchor="middle" class="mapa-txt claro peq">Oceano Atlântico</text>
-        </svg>
-        <figcaption>Mapa ilustrativo, fora de escala.</figcaption>
-      </figure>
     </div>
   </section>
 
