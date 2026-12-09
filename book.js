@@ -177,6 +177,30 @@
     vooAlvo = q; if (!vooPedido) { vooPedido = true; requestAnimationFrame(vooLaco); }
   }
 
+  // (09/12) galeria em 3D: a camera anda em z conforme a rolagem; cada foto e posicionada em px (fracao da tela), some
+  // de leve ao longe e ao passar rente a camera; a legenda acende quando a foto esta perto; o mouse inclina o espaco
+  var g3d = calmo ? null : $('.g3d'), g3dItens = g3d ? $$('.g3d-item', g3d).map(function (el) {
+    return { el: el, x: +el.getAttribute('data-x'), y: +el.getAttribute('data-y'), z: +el.getAttribute('data-z'), w: +el.getAttribute('data-w'), fim: el.classList.contains('g3d-fim') };
+  }) : [];
+  function g3dQuadro(H) {
+    var r = g3d.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+    var q = Math.max(0, Math.min(1, -r.top / Math.max(1, g3d.offsetHeight - H))), W = window.innerWidth, cel = W < 900;
+    var ultimo = g3dItens[g3dItens.length - 1], cam = q * (ultimo.z - (cel ? 380 : 320));
+    g3d.style.setProperty('--q', q.toFixed(4));
+    g3dItens.forEach(function (it) {
+      var d = it.z - cam, larg = (it.fim ? (cel ? 0.95 : 0.92) : cel ? it.w * 3 : it.w * 1.25) * W, x = (it.fim ? 0 : cel ? it.x * 0.55 : it.x * 1.3) * W, y = it.y * H * (cel ? 0.8 : 1.15);
+      var op = d < 40 ? 0 : d < 240 ? (d - 40) / 200 : d > 2500 ? 0 : d > 1700 ? (2500 - d) / 800 : 1;
+      it.el.style.width = larg.toFixed(0) + 'px';
+      var alt = it.el.offsetHeight || larg * 1.25; it.el.style.transform = 'translate3d(' + (x - larg / 2).toFixed(1) + 'px,' + (y - alt / 2).toFixed(1) + 'px,' + (-d).toFixed(1) + 'px)';
+      it.el.style.opacity = op.toFixed(3);
+      it.el.style.setProperty('--c', Math.max(0, Math.min(1, it.fim ? (900 - d) / 350 : (1150 - d) / 350)).toFixed(3));
+    });
+  }
+  if (g3d && window.matchMedia('(pointer: fine)').matches) {
+    var g3dMundo = $('.g3d-mundo', g3d);
+    g3d.addEventListener('pointermove', function (e) { g3dMundo.style.setProperty('--ry', ((e.clientX / window.innerWidth - 0.5) * 5).toFixed(2) + 'deg'); g3dMundo.style.setProperty('--rx', ((0.5 - e.clientY / window.innerHeight) * 3).toFixed(2) + 'deg'); });
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -217,6 +241,7 @@
     }
     if (viagem) cenasViagem(H);
     if (voo) vooQuadro(H);
+    if (g3d) g3dQuadro(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));

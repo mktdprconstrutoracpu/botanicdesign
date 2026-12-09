@@ -629,3 +629,47 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   background: linear-gradient(0deg, rgba(47, 197, 189, .75) 0%, rgba(47, 197, 189, .4) 22%, rgba(47, 197, 189, 0) 48%); opacity: calc(var(--q, 0) * 2 - 1.1); }
 .placa { background: rgba(10, 46, 44, .26); }
 .voo-veu { background: linear-gradient(180deg, rgba(10, 46, 44, .30) 0%, rgba(10, 46, 44, 0) 26%, rgba(10, 46, 44, 0) 70%, rgba(10, 46, 44, .22) 100%); }
+
+/* ---------- (09/12) Costa Sul: galeria em 3D (substitui o voo de drone) ---------- */
+.g3d { position: relative; height: 620vh; height: 620svh; margin-top: 40px; }
+.g3d-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1100px; perspective-origin: 50% 46%;
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, #FBF6EC 0%, #F4EAD6 55%, #E9F3EE 100%); }
+/* chao: linhas finas de fuga, como o piso de uma galeria */
+.g3d-fixo::before { content: ""; position: absolute; left: -50%; right: -50%; bottom: -10%; height: 60%; transform: rotateX(78deg); transform-origin: 50% 100%; opacity: .5; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(78, 100, 97, .14) 0 1px, transparent 1px 120px), linear-gradient(180deg, transparent, rgba(143, 174, 144, .14)); }
+.g3d-mundo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--mole); }
+.g3d-item { position: absolute; left: 0; top: 0; margin: 0; will-change: transform, opacity; transform-origin: 50% 50%; }
+.g3d-item img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; max-width: none; border-radius: 2px; box-shadow: 0 40px 80px -30px rgba(30, 42, 40, .45), 0 8px 24px rgba(30, 42, 40, .12); }
+.g3d-item.enfeite img { aspect-ratio: 3 / 4; opacity: .92; }
+.g3d-fim img { aspect-ratio: 16 / 10; }
+.g3d-item figcaption { display: grid; gap: 2px; margin-top: 18px; color: var(--tinta); opacity: var(--c, 0); transform: translateY(calc((1 - var(--c, 0)) * 14px)); }
+.g3d-lugar { font: 400 11px/1.2 var(--rotulo); letter-spacing: .28em; text-transform: lowercase; color: var(--mar-fundo); }
+.g3d-item figcaption b { font: italic 400 clamp(40px, 3.6vw, 60px)/1 var(--serif); margin-top: 6px; }
+.g3d-txt { font: 300 15px/1.4 var(--texto); color: var(--tinta-2); }
+.g3d-fim figcaption { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; justify-items: center; color: #FBF6EC; margin: 0; }
+.g3d-fim .rotulo { color: #E6F7F2; }
+.g3d-santiago { font: italic 400 clamp(56px, 8vw, 128px)/1 var(--serif); text-shadow: 0 4px 40px rgba(10, 46, 44, .45); }
+.g3d-dica { position: absolute; left: 0; right: 0; bottom: 64px; margin: 0; text-align: center; font: 400 11px/1 var(--rotulo); letter-spacing: .32em; color: var(--tinta-2); opacity: calc(1 - var(--q, 0) * 12); }
+.g3d-nota { position: absolute; left: clamp(20px, 6vw, 96px); bottom: 16px; margin: 0; font: italic 300 12px/1.4 var(--texto); color: var(--tinta-2); opacity: .8; }
+@media (max-width: 899px) { .g3d-nota { right: 20px; font-size: 11px; } .g3d-txt { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  .g3d { height: auto; }
+  .g3d-fixo { position: relative; height: auto; perspective: none; padding: 60px 20px 80px; }
+  .g3d-mundo { position: static; width: auto; height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; transform: none; }
+  .g3d-item { position: static; transform: none !important; opacity: 1 !important; width: auto !important; }
+  .g3d-item.enfeite, .g3d-dica, .g3d-fixo::before { display: none; }
+  .g3d-item figcaption { opacity: 1; transform: none; }
+  .g3d-fim figcaption { position: static; color: var(--tinta); }
+  .g3d-nota { position: static; }
+}
+
+/* (09/12) legendas da galeria 3D em caixa normal (nao herdam as minusculas das legendas antigas) */
+.g3d-item figcaption { text-transform: none; letter-spacing: normal; font-size: inherit; padding: 0; }
+.g3d-item figcaption .g3d-lugar { text-transform: lowercase; letter-spacing: .28em; }
+.g3d-fim figcaption { bottom: 10%; }
+
+@media (max-width: 899px) { .g3d-item.enfeite { display: none; } }
+.g3d-fim figcaption { bottom: 12%; }
+
+/* (09/12) no celular a foto final de Santiago e vertical, para ocupar a tela em pe */
+@media (max-width: 899px) { .g3d-fim img { aspect-ratio: 4 / 5; } }

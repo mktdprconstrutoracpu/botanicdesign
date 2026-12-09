@@ -110,26 +110,43 @@
       </ol>
       <figcaption>Ordem das praias de oeste para leste, fora de escala.</figcaption>
     </figure>
-    <!-- (09/12) voo pela costa: a rolagem pilota um voo de drone real (120 quadros em canvas, book.js); as distancias aparecem
-         como placas de vidro presas a paisagem, uma por vez, e no fim se juntam numa faixa -->
-    <div class="voo" aria-label="Sobrevoo ilustrativo do litoral, com as distâncias de Santiago">
-      <div class="voo-fixo">
-        <picture class="voo-poster" aria-hidden="true"><source media="(max-width: 899px)" srcset="/video/voo-capa-cel.webp"><img src="/video/voo-capa.webp" alt=""></picture>
-        <video class="voo-tela" muted playsinline preload="none" data-pc="/video/voo-1280.mp4" data-cel="/video/voo-720.mp4" aria-hidden="true"></video>
-        <span class="voo-tinta" aria-hidden="true"></span>
-        <div class="voo-veu" aria-hidden="true"></div>
-        <div class="voo-abre">
-          <p class="rotulo">Costa Sul</p>
-          <p class="voo-titulo">Role para <em>sobrevoar</em></p>
+    <!-- (09/12) galeria em 3D: as fotos ficam suspensas em profundidade e a rolagem leva a camera por dentro (book.js);
+         cada foto tem data-x/-y (fracao da tela), data-z (profundidade) e data-w (largura) -->
+    <div class="g3d" aria-label="A região em fotos, com as distâncias de Santiago">
+      <div class="g3d-fixo">
+        <div class="g3d-mundo">
+          <figure class="g3d-item com-txt" data-x="-0.27" data-y="0.02" data-z="700" data-w="0.26">
+            <img src="/fotos/costa-mata.webp" srcset="/fotos/costa-mata-900.webp 900w, /fotos/costa-mata.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="Praia com a mata chegando até a areia" loading="lazy">
+            <figcaption><span class="g3d-lugar">A mata até a areia</span><b>3 min</b><span class="g3d-txt">a pé até a areia</span></figcaption>
+          </figure>
+          <figure class="g3d-item enfeite" data-x="0.44" data-y="-0.24" data-z="1250" data-w="0.13" aria-hidden="true">
+            <img src="/fotos/folha-palmeira.webp" srcset="/fotos/folha-palmeira-900.webp 900w, /fotos/folha-palmeira.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="" loading="lazy">
+          </figure>
+          <figure class="g3d-item com-txt" data-x="0.27" data-y="0.04" data-z="1750" data-w="0.26">
+            <img src="/fotos/costa-surf.webp" srcset="/fotos/costa-surf-900.webp 900w, /fotos/costa-surf.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="Surfista dentro de um tubo" loading="lazy">
+            <figcaption><span class="g3d-lugar">As ondas de Maresias</span><b>15 min</b><span class="g3d-txt">de Maresias</span></figcaption>
+          </figure>
+          <figure class="g3d-item enfeite" data-x="-0.44" data-y="-0.24" data-z="2300" data-w="0.14" aria-hidden="true">
+            <img src="/fotos/praia-areia.webp" srcset="/fotos/praia-areia-900.webp 900w, /fotos/praia-areia.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="" loading="lazy">
+          </figure>
+          <figure class="g3d-item com-txt" data-x="-0.27" data-y="0.03" data-z="2850" data-w="0.26">
+            <img src="/fotos/costa-canoa.webp" srcset="/fotos/costa-canoa-900.webp 900w, /fotos/costa-canoa.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="Canoa de madeira na areia ao entardecer" loading="lazy">
+            <figcaption><span class="g3d-lugar">A vila de pescadores</span><b>25 min</b><span class="g3d-txt">do centro de São Sebastião</span></figcaption>
+          </figure>
+          <figure class="g3d-item enfeite" data-x="0.44" data-y="0.24" data-z="3350" data-w="0.13" aria-hidden="true">
+            <img src="/fotos/folha-leque.webp" srcset="/fotos/folha-leque-900.webp 900w, /fotos/folha-leque.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="" loading="lazy">
+          </figure>
+          <figure class="g3d-item com-txt" data-x="0.27" data-y="0" data-z="3900" data-w="0.26">
+            <img src="/fotos/costa-enseada.webp" srcset="/fotos/costa-enseada-900.webp 900w, /fotos/costa-enseada.webp 1920w" sizes="(max-width: 899px) 62vw, 26vw" alt="Enseada de águas calmas entre a mata" loading="lazy">
+            <figcaption><span class="g3d-lugar">Enseadas tranquilas</span><b>2h30</b><span class="g3d-txt">da capital paulista</span></figcaption>
+          </figure>
+          <figure class="g3d-item g3d-fim" data-x="0" data-y="-0.02" data-z="5000" data-w="0.46">
+            <img src="/fotos/praia-turquesa.webp" srcset="/fotos/praia-turquesa-900.webp 900w, /fotos/praia-turquesa.webp 1920w" sizes="(max-width: 899px) 90vw, 46vw" alt="Praia de água turquesa vista de cima" loading="lazy">
+            <figcaption><span class="rotulo">Você chegou</span><span class="g3d-santiago">Santiago</span></figcaption>
+          </figure>
         </div>
-        <ul class="voo-placas">
-          <li class="placa p1"><i aria-hidden="true"></i><b>3 min</b><span>a pé até a areia</span></li>
-          <li class="placa p2"><i aria-hidden="true"></i><b>15 min</b><span>de Maresias</span></li>
-          <li class="placa p3"><i aria-hidden="true"></i><b>25 min</b><span>do centro de São Sebastião</span></li>
-          <li class="placa p4"><i aria-hidden="true"></i><b>2h30</b><span>da capital paulista</span></li>
-        </ul>
-        <div class="voo-altura" aria-hidden="true"><span></span></div>
-        <p class="voo-nota">Voo ilustrativo (Pexels, David). Distâncias e tempos aproximados, a confirmar.</p>
+        <p class="g3d-dica" aria-hidden="true">role para entrar</p>
+        <p class="g3d-nota">Imagens ilustrativas da região. Distâncias e tempos aproximados, a confirmar.</p>
       </div>
     </div>
   </section>
