@@ -839,3 +839,11 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 /* (09/12) legenda das pranchas em caixa normal (nao herda as minusculas espacadas das legendas antigas) */
 .tv-prancha figcaption { text-transform: none; letter-spacing: normal; padding: 0; }
 .tv-prancha figcaption .tv-abrir { text-transform: lowercase; letter-spacing: .2em; }
+
+/* (09/12) pranchas recoloridas na paleta do book, com fundo transparente: soltas na pagina, sem moldura de papel */
+.tv-papel { padding: 0; background: none; border: 0; box-shadow: none; }
+.tv-prancha { margin-top: clamp(36px, 5vw, 64px); }
+.tv-prancha figcaption { padding-top: 14px; border-top: 1px solid rgba(30, 42, 40, .14); }
+
+/* (09/12) as pranchas sao opacas com o fundo #F8F1E4: a secao usa exatamente essa cor (sem degrade) para a prancha parecer solta */
+.tv { background: #F8F1E4; }
