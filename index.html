@@ -35,12 +35,12 @@
 
 <main>
 
-  <!-- 1. capa: a agua turquesa vista de cima, faixas de luz creme e o reflexo do sol que dança -->
+  <!-- 1. capa: video real das ondas quebrando na areia, visto de cima (Pexels, Lucius), com as faixas de luz creme da referencia -->
   <section class="capa" id="capa" aria-labelledby="titulo-capa">
    <div class="capa-fixo">
     <div class="capa-agua" aria-hidden="true">
-      <img src="/fotos/praia-turquesa.webp" srcset="/fotos/praia-turquesa-900.webp 900w, /fotos/praia-turquesa.webp 1920w" sizes="100vw" alt="">
-      <span class="capa-brilho"></span>
+      <video class="capa-video" muted loop playsinline preload="auto" poster="/video/ondas-capa.jpg" data-pc="/video/ondas-1920.mp4" data-cel="/video/ondas-960.mp4"></video>
+      <span class="capa-luz"></span>
       <span class="capa-faixa f1"></span><span class="capa-faixa f2"></span><span class="capa-faixa f3"></span>
       <span class="capa-areia"></span>
     </div>
@@ -51,15 +51,7 @@
       <p class="capa-frase">Onde o jardim encontra o mar.</p>
     </div>
     <a class="capa-rolar" href="#manifesto"><span>Role para entrar</span><i aria-hidden="true"></i></a>
-    <!-- a mare: ao rolar, a espuma, a areia molhada e a areia sobem em camadas e cobrem o mar (book.js escreve --m) -->
-    <div class="mare" aria-hidden="true">
-      <div class="mare-camada espuma"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 70 C 180 20 360 110 540 70 S 900 20 1080 70 S 1320 110 1440 70 V140 H0z"/><path class="bolhas" d="M60 78 h6 M210 60 h4 M400 92 h7 M610 66 h5 M820 84 h6 M1010 58 h4 M1230 90 h6 M1380 72 h4"/></svg></div>
-      <div class="mare-camada molhada"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 80 C 220 40 420 120 700 76 S 1180 36 1440 82 V140 H0z"/></svg></div>
-      <div class="mare-camada seca"><svg viewBox="0 0 1440 140" preserveAspectRatio="none"><path d="M0 74 C 260 110 520 34 780 70 S 1240 108 1440 66 V140 H0z"/></svg></div>
-    </div>
    </div>
-    <!-- pe da capa em onda: a capa sobe e revela a pagina 2 por baixo -->
-    <svg class="capa-onda" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="o2" d="M0 0 H1440 V70 C 1260 110 1080 40 900 78 S 540 118 360 72 S 120 40 0 82 Z"/><path class="o1" d="M0 0 H1440 V52 C 1240 90 1040 24 840 60 S 480 96 300 54 S 100 30 0 62 Z"/></svg>
   </section>
 
   <!-- 2. exclusividade: voo de drone. A foto aerea fica presa em tela cheia e desce/aproxima com a rolagem;

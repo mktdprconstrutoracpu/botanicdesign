@@ -296,26 +296,27 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 .exclu-rot { opacity: calc(var(--q, 0) * 10); }
 .exclu-titulo { margin: 14px 0 0; font: italic 400 clamp(60px, 7.6vw, 116px)/1 var(--serif); letter-spacing: -.01em; color: var(--tinta);
   opacity: calc(var(--q, 0) * 8); transform: translateY(calc((1 - min(1, var(--q, 0) * 8)) * 40px)); }
-.exclu-frase { margin: 22px 0 0; padding: 0; }
+.exclu-frase { margin: 22px 0 0; padding: 0; opacity: calc(var(--q, 0) * 14); }
 .exclu-frase p { margin: 0; font: italic 400 clamp(21px, 2vw, 28px)/1.38 var(--serif); max-width: 30ch; }
 .exclu-frase span { color: rgba(30, 42, 40, .18); transition: color .5s ease; }
 .exclu-frase span.acesa { color: var(--tinta); }
 /* os 4 pontos ficam empilhados: um de cada vez, grande */
-.exclu-pontos { list-style: none; margin: 34px 0 0; padding: 0; display: grid; min-height: 120px; }
+.exclu-pontos { list-style: none; margin: 34px 0 0; padding: 0; display: grid; min-height: 120px; opacity: calc((var(--q, 0) - .3) * 12); }
 .exclu-pontos li { grid-area: 1 / 1; display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: center; opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .7s ease, transform .9s var(--mole), filter .7s ease; }
 .exclu-pontos li.agora { opacity: 1; transform: none; filter: none; }
 .exclu-pontos li.passou { opacity: 0; transform: translateY(-26px); }
 .exclu-pontos svg { width: 52px; height: 52px; padding: 11px; border-radius: 50%; background: var(--areia); fill: none; stroke: var(--mar-fundo); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; box-shadow: 0 10px 24px -12px rgba(30, 42, 40, .5); }
 .exclu-pontos span { font: italic 400 clamp(22px, 2.1vw, 30px)/1.25 var(--serif); color: var(--tinta-2); max-width: 22ch; }
 .exclu-pontos b { font-weight: 400; color: var(--tinta); }
-.exclu-passos { margin-top: 26px; display: flex; gap: 10px; }
+.exclu-passos { margin-top: 26px; display: flex; gap: 10px; opacity: calc((var(--q, 0) - .3) * 12); }
 .exclu-passos i { width: 28px; height: 2px; background: rgba(30, 42, 40, .2); transition: background .4s; }
 .exclu-passos i.feito { background: var(--tinta); }
 .exclu-assina { position: absolute; z-index: 2; right: clamp(16px, 5vw, 70px); bottom: 34px; margin: 0; display: grid; justify-items: end; gap: 2px; opacity: calc((var(--q, 0) - .85) * 8); }
 .exclu-assina small { font: 400 10px/1 var(--rotulo); letter-spacing: .3em; text-transform: lowercase; color: var(--tinta-2); }
 .exclu-assina b { font: 500 22px/1.1 var(--rotulo); letter-spacing: .04em; color: #5f625c; }
 .exclu-credito { position: absolute; z-index: 2; left: clamp(16px, 4vw, 48px); bottom: 20px; margin: 0; font: 400 10px/1 var(--rotulo); letter-spacing: .14em; color: rgba(255, 255, 255, .85); text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
-.exclu-legal { position: relative; margin: 0 auto; padding: 22px 0; font-size: 10.5px; line-height: 1.6; color: var(--tinta-2); opacity: .85; }
+.exclu { padding-bottom: 90px; }
+.exclu-legal { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0 auto; font-size: 10.5px; line-height: 1.6; color: var(--tinta-2); opacity: .85; }
 
 /* ---------- 3. costa sul ---------- */
 .costa { position: relative; padding: clamp(90px, 12vw, 150px) 0 clamp(70px, 10vw, 130px); background: linear-gradient(180deg, var(--caqui, #D6D3B8), var(--espuma) 46%); overflow: hidden; }
@@ -377,3 +378,15 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .costa-linha { stroke-dashoffset: 0; }
   .costa-mar, .costa-praias li, .costa-fotos figure { opacity: 1; transform: none; }
 }
+
+/* ---------- capa em video (09/12): ondas reais quebrando na areia ---------- */
+.capa-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none;
+  filter: saturate(1.05) brightness(1.1) hue-rotate(-8deg);
+  transform: scale(calc(1.06 + var(--p, 0) * .24)) translate3d(0, calc(var(--p, 0) * -7%), 0); transform-origin: 50% 70%; }
+/* veu claro para a marca ler sobre a agua, mais forte no centro */
+.capa-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 42% at 50% 48%, rgba(251, 242, 220, .62), rgba(251, 242, 220, .18) 70%, rgba(251, 242, 220, 0)); }
+.capa-areia { background: linear-gradient(180deg, rgba(230, 247, 242, .22) 0%, rgba(230, 247, 242, 0) 30%, rgba(251, 242, 220, 0) 70%, rgba(214, 211, 184, .35) 100%); }
+.capa-faixa { opacity: .6; }
+/* o pe da capa se dissolve na foto do drone que esta por baixo (agua com agua) */
+.capa-fixo { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - var(--p, 0) * 22%), transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - var(--p, 0) * 22%), transparent 100%); }
+.mare, .capa-onda { display: none; }

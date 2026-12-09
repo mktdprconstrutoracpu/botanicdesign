@@ -33,3 +33,4 @@ costa-enseada: pexels.com/photo/exotic-beach-with-palm-trees-15734458
 costa-canoa: pexels.com/photo/brown-wooden-boat-on-sea-shore-9870339
 praia-pedras: copia da praia-enseada (provisoria)
 praia-pedras: pexels.com/photo/aerial-view-of-tropical-beach-and-rocky-shoreline-28869444
+video/ondas-*.mp4 e ondas-capa.jpg: pexels.com/video/top-view-of-breaking-waves-on-a-beach-10650850 (Lucius)
