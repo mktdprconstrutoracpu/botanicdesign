@@ -394,3 +394,22 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 /* o pe da capa se dissolve na foto do drone que esta por baixo (agua com agua) */
 .capa-fixo { -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - var(--p, 0) * 22%), transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - var(--p, 0) * 22%), transparent 100%); }
 .mare, .capa-onda { display: none; }
+
+/* (09/12) sem as faixas de luz: moldura fina de capa de livro + luz de sol que atravessa a agua */
+.capa-faixa { display: none; }
+.capa-sol { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light; opacity: .9;
+  background: radial-gradient(ellipse 38% 30% at 30% 30%, rgba(255, 238, 205, .9), rgba(255, 238, 205, 0) 70%),
+              radial-gradient(ellipse 30% 22% at 75% 60%, rgba(255, 250, 235, .55), rgba(255, 250, 235, 0) 70%);
+  animation: sol 16s ease-in-out infinite alternate; }
+@keyframes sol { from { transform: translate3d(-4%, -2%, 0) scale(1); } to { transform: translate3d(5%, 3%, 0) scale(1.08); } }
+/* moldura: a linha se desenha na entrada (cada lado cresce do canto) e se abre ao rolar */
+.capa-moldura { --folga: clamp(14px, 2.6vw, 38px); position: absolute; z-index: 1; inset: calc(var(--folga) + 56px) var(--folga) var(--folga); pointer-events: none;
+  transform: scale(calc(1 + var(--p, 0) * .12)); opacity: calc(1 - var(--p, 0) * 2.2); }
+.capa-moldura i { position: absolute; background: rgba(251, 242, 220, .85); box-shadow: 0 0 12px rgba(255, 255, 255, .25); }
+.capa-moldura i:nth-child(1) { top: 0; left: 0; right: 0; height: 1px; transform-origin: left; animation: traco-x 1.6s var(--mole) .3s backwards; }
+.capa-moldura i:nth-child(2) { top: 0; bottom: 0; right: 0; width: 1px; transform-origin: top; animation: traco-y 1.6s var(--mole) .6s backwards; }
+.capa-moldura i:nth-child(3) { bottom: 0; left: 0; right: 0; height: 1px; transform-origin: right; animation: traco-x 1.6s var(--mole) .9s backwards; }
+.capa-moldura i:nth-child(4) { top: 0; bottom: 0; left: 0; width: 1px; transform-origin: bottom; animation: traco-y 1.6s var(--mole) 1.2s backwards; }
+@keyframes traco-x { from { transform: scaleX(0); } }
+@keyframes traco-y { from { transform: scaleY(0); } }
+@media (max-width: 899px) { .capa-moldura { inset: calc(var(--folga) + 48px) var(--folga) var(--folga); } }
