@@ -149,29 +149,22 @@
     }
   }
 
-  // (09/12) voo pela costa: 120 quadros (pc 1280 / celular 720) baixados quando a secao se aproxima, primeiro 1 a cada 8 e
-  // depois o resto; a rolagem escolhe o quadro e o desenho persegue o alvo suavemente (sem tranco)
-  var voo = calmo ? null : $('.voo'), vooTela = voo && $('.voo-tela', voo), vooCtx = vooTela && vooTela.getContext('2d'), vooPlacas = voo ? $$('.placa', voo) : [];
-  var VOO_N = 120, vooImgs = [], vooAlvo = 0, vooAtual = 0, vooDesenhado = -1, vooCarregou = false, vooAnda = false;
-  function vooPasta() { return window.innerWidth < 900 ? '/video/voo-cel/' : '/video/voo-pc/'; }
+  // (09/12) voo pela costa: a rolagem pilota um video recodificado com quadro-chave a cada 4 quadros; o tempo do video
+  // persegue o alvo aos poucos e so pede um novo salto quando o anterior terminou (sem tranco)
+  var voo = calmo ? null : $('.voo'), vooVid = voo && $('.voo-tela', voo), vooPlacas = voo ? $$('.placa', voo) : [], vooAlvo = 0, vooPedido = false, vooCarregou = false;
   function vooCarrega() {
-    if (vooCarregou) return; vooCarregou = true; var pasta = vooPasta(), ordem = [];
-    for (var s = 0; s < VOO_N; s += 8) ordem.push(s); for (var k = 0; k < VOO_N; k++) if (k % 8) ordem.push(k);
-    var i = 0; function proximo() { if (i >= ordem.length) return; var n = ordem[i++], im = new Image(); im.onload = function () { vooImgs[n] = im; if (Math.abs(n - Math.round(vooAtual)) < 9) vooDesenhado = -1; proximo(); }; im.onerror = proximo; im.src = pasta + 'q-' + String(n).padStart(3, '0') + '.webp'; }
-    for (var p = 0; p < 4; p++) proximo();
-  }
-  function vooDesenha() {
-    var n = Math.round(vooAtual), im = vooImgs[n];
-    if (!im) { for (var d = 1; d < VOO_N && !im; d++) im = vooImgs[n - d] || vooImgs[n + d]; }
-    if (!im || (n === vooDesenhado && im.complete)) return; vooDesenhado = n;
-    var W = vooTela.clientWidth, H = vooTela.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (vooTela.width !== Math.round(W * dpr)) { vooTela.width = Math.round(W * dpr); vooTela.height = Math.round(H * dpr); }
-    var s = Math.max(vooTela.width / im.naturalWidth, vooTela.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-    vooCtx.drawImage(im, (vooTela.width - w) / 2, (vooTela.height - h) / 2, w, h);
+    if (vooCarregou) return; vooCarregou = true;
+    vooVid.src = window.innerWidth < 900 ? vooVid.getAttribute('data-cel') : vooVid.getAttribute('data-pc');
+    vooVid.addEventListener('loadeddata', function () {
+      var pr = vooVid.play(); if (pr && pr.then) pr.then(function () { vooVid.pause(); vooLaco(); }).catch(function () {});
+      voo.classList.add('pronto'); vooLaco();
+    });
+    vooVid.load();
   }
   function vooLaco() {
-    vooAtual += (vooAlvo - vooAtual) * 0.2; if (Math.abs(vooAlvo - vooAtual) < 0.05) vooAtual = vooAlvo;
-    vooDesenha(); if (vooAtual !== vooAlvo) requestAnimationFrame(vooLaco); else vooAnda = false;
+    vooPedido = false; if (!vooVid.duration || vooVid.readyState < 1) return;
+    var alvo = vooAlvo * vooVid.duration * 0.92, dif = alvo - vooVid.currentTime;
+    if (Math.abs(dif) > 0.02) { if (!vooVid.seeking) vooVid.currentTime = vooVid.currentTime + dif * 0.35; vooPedido = true; requestAnimationFrame(vooLaco); }
   }
   function vooQuadro(H) {
     var rv = voo.getBoundingClientRect(); if (rv.top < H * 2.5 && rv.bottom > -H) vooCarrega(); if (rv.bottom < 0 || rv.top > H) return;
@@ -181,9 +174,8 @@
     var janelas = [[0.14, 0.34], [0.33, 0.53], [0.52, 0.72], [0.71, 0.88]];
     vooPlacas.forEach(function (pl, i) { var a = janelas[i][0], b = janelas[i][1]; pl.style.setProperty('--o', Math.min(lim((q - a) / 0.05), lim((b - q) / 0.05)).toFixed(3)); });
     voo.classList.toggle('junta', q > 0.9);
-    vooAlvo = q * (VOO_N - 1); if (!vooAnda) { vooAnda = true; requestAnimationFrame(vooLaco); }
+    vooAlvo = q; if (!vooPedido) { vooPedido = true; requestAnimationFrame(vooLaco); }
   }
-  window.addEventListener('resize', function () { vooDesenhado = -1; });
 
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;

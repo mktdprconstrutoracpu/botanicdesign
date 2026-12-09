@@ -618,3 +618,14 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .voo-tela, .voo-altura, .voo-abre { display: none; }
   .placa { opacity: 1; transform: none; }
 }
+
+/* (09/12) voo em video: a capa fica ate o video ter o primeiro quadro */
+.voo-poster img { width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+.voo .voo-tela { opacity: 0; transition: opacity .5s ease; }
+.voo.pronto .voo-tela { opacity: 1; }
+
+/* (09/12) o fim do voo tem agua funda escura embaixo: clareamento turquesa (screen) que cresce no fim; placas com vidro mais fundo para ler na agua clara */
+.voo-tinta { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(0deg, rgba(47, 197, 189, .75) 0%, rgba(47, 197, 189, .4) 22%, rgba(47, 197, 189, 0) 48%); opacity: calc(var(--q, 0) * 2 - 1.1); }
+.placa { background: rgba(10, 46, 44, .26); }
+.voo-veu { background: linear-gradient(180deg, rgba(10, 46, 44, .30) 0%, rgba(10, 46, 44, 0) 26%, rgba(10, 46, 44, 0) 70%, rgba(10, 46, 44, .22) 100%); }
