@@ -381,9 +381,13 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 
 /* ---------- capa em video (09/12): ondas reais quebrando na areia ---------- */
 .capa-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none;
-  filter: saturate(1.05) brightness(1.1) hue-rotate(-8deg);
+  filter: saturate(1.1) brightness(1.12);
   transform: scale(calc(1.06 + var(--p, 0) * .24)) translate3d(0, calc(var(--p, 0) * -7%), 0); transform-origin: 50% 70%; }
 /* veu claro para a marca ler sobre a agua, mais forte no centro */
+/* tinge so o mar de turquesa (a areia fica de fora pela mascara); acompanha a camera que desce */
+.capa-tinta { position: absolute; inset: 0; background: #16C8D2; mix-blend-mode: color; opacity: .85; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(44% - var(--p, 0) * 30%), transparent calc(66% - var(--p, 0) * 30%)); mask-image: linear-gradient(180deg, #000 0%, #000 calc(44% - var(--p, 0) * 30%), transparent calc(66% - var(--p, 0) * 30%)); }
+/* clareia a agua para o turquesa claro das fotos anteriores */
+.capa-clara { position: absolute; inset: 0; background: #7FE3DC; mix-blend-mode: screen; opacity: .55; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(44% - var(--p, 0) * 30%), transparent calc(66% - var(--p, 0) * 30%)); mask-image: linear-gradient(180deg, #000 0%, #000 calc(44% - var(--p, 0) * 30%), transparent calc(66% - var(--p, 0) * 30%)); }
 .capa-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 42% at 50% 48%, rgba(251, 242, 220, .62), rgba(251, 242, 220, .18) 70%, rgba(251, 242, 220, 0)); }
 .capa-areia { background: linear-gradient(180deg, rgba(230, 247, 242, .22) 0%, rgba(230, 247, 242, 0) 30%, rgba(251, 242, 220, 0) 70%, rgba(214, 211, 184, .35) 100%); }
 .capa-faixa { opacity: .6; }
