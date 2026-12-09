@@ -35,3 +35,4 @@ praia-pedras: copia da praia-enseada (provisoria)
 praia-pedras: pexels.com/photo/aerial-view-of-tropical-beach-and-rocky-shoreline-28869444
 video/ondas-*.mp4 e ondas-capa.jpg: pexels.com/video/top-view-of-breaking-waves-on-a-beach-10650850 (Lucius)
 video/espuma-*.mp4: pexels.com/video/view-form-above-on-waves-hitting-shore-10109128 (Fernando Sanchez)
+video/voo-pc e video/voo-cel (120 quadros cada, Costa Sul): Pexels, video 28112409, de Luz (Drone footage on a beautiful nature reserve beach in Brazil). Licenca Pexels.

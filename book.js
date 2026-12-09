@@ -149,6 +149,42 @@
     }
   }
 
+  // (09/12) voo pela costa: 120 quadros (pc 1280 / celular 720) baixados quando a secao se aproxima, primeiro 1 a cada 8 e
+  // depois o resto; a rolagem escolhe o quadro e o desenho persegue o alvo suavemente (sem tranco)
+  var voo = calmo ? null : $('.voo'), vooTela = voo && $('.voo-tela', voo), vooCtx = vooTela && vooTela.getContext('2d'), vooPlacas = voo ? $$('.placa', voo) : [];
+  var VOO_N = 120, vooImgs = [], vooAlvo = 0, vooAtual = 0, vooDesenhado = -1, vooCarregou = false, vooAnda = false;
+  function vooPasta() { return window.innerWidth < 900 ? '/video/voo-cel/' : '/video/voo-pc/'; }
+  function vooCarrega() {
+    if (vooCarregou) return; vooCarregou = true; var pasta = vooPasta(), ordem = [];
+    for (var s = 0; s < VOO_N; s += 8) ordem.push(s); for (var k = 0; k < VOO_N; k++) if (k % 8) ordem.push(k);
+    var i = 0; function proximo() { if (i >= ordem.length) return; var n = ordem[i++], im = new Image(); im.onload = function () { vooImgs[n] = im; if (Math.abs(n - Math.round(vooAtual)) < 9) vooDesenhado = -1; proximo(); }; im.onerror = proximo; im.src = pasta + 'q-' + String(n).padStart(3, '0') + '.webp'; }
+    for (var p = 0; p < 4; p++) proximo();
+  }
+  function vooDesenha() {
+    var n = Math.round(vooAtual), im = vooImgs[n];
+    if (!im) { for (var d = 1; d < VOO_N && !im; d++) im = vooImgs[n - d] || vooImgs[n + d]; }
+    if (!im || (n === vooDesenhado && im.complete)) return; vooDesenhado = n;
+    var W = vooTela.clientWidth, H = vooTela.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (vooTela.width !== Math.round(W * dpr)) { vooTela.width = Math.round(W * dpr); vooTela.height = Math.round(H * dpr); }
+    var s = Math.max(vooTela.width / im.naturalWidth, vooTela.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    vooCtx.drawImage(im, (vooTela.width - w) / 2, (vooTela.height - h) / 2, w, h);
+  }
+  function vooLaco() {
+    vooAtual += (vooAlvo - vooAtual) * 0.2; if (Math.abs(vooAlvo - vooAtual) < 0.05) vooAtual = vooAlvo;
+    vooDesenha(); if (vooAtual !== vooAlvo) requestAnimationFrame(vooLaco); else vooAnda = false;
+  }
+  function vooQuadro(H) {
+    var rv = voo.getBoundingClientRect(); if (rv.top < H * 2.5 && rv.bottom > -H) vooCarrega(); if (rv.bottom < 0 || rv.top > H) return;
+    var q = Math.max(0, Math.min(1, -rv.top / Math.max(1, voo.offsetHeight - H))), lim = function (v) { return Math.max(0, Math.min(1, v)); };
+    voo.style.setProperty('--q', q.toFixed(4)); voo.style.setProperty('--va', lim(q / 0.12).toFixed(4));
+    // cada placa: entra, fica e sai; de .9 em diante as quatro se juntam numa faixa
+    var janelas = [[0.14, 0.34], [0.33, 0.53], [0.52, 0.72], [0.71, 0.88]];
+    vooPlacas.forEach(function (pl, i) { var a = janelas[i][0], b = janelas[i][1]; pl.style.setProperty('--o', Math.min(lim((q - a) / 0.05), lim((b - q) / 0.05)).toFixed(3)); });
+    voo.classList.toggle('junta', q > 0.9);
+    vooAlvo = q * (VOO_N - 1); if (!vooAnda) { vooAnda = true; requestAnimationFrame(vooLaco); }
+  }
+  window.addEventListener('resize', function () { vooDesenhado = -1; });
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -188,6 +224,7 @@
       exPassos.forEach(function (i, k) { i.classList.toggle('feito', k <= atual && q >= 0.36 || k === 0); });
     }
     if (viagem) cenasViagem(H);
+    if (voo) vooQuadro(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));

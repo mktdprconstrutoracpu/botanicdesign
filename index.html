@@ -110,49 +110,25 @@
       </ol>
       <figcaption>Ordem das praias de oeste para leste, fora de escala.</figcaption>
     </figure>
-    <!-- (09/12) viagem pela costa: presa na tela; 4 cenas em tela cheia, cada uma com a sua distancia; a seguinte entra em ripas
-         verticais, como um painel de madeira se abrindo (book.js escreve o recorte de cada cena e marca a cena atual) -->
-    <div class="viagem">
-      <div class="viagem-fixo">
-        <figure class="cena agora">
-          <img src="/fotos/costa-mata.webp" srcset="/fotos/costa-mata-900.webp 900w, /fotos/costa-mata.webp 1920w" sizes="100vw" alt="Praia com a mata chegando até a areia" loading="lazy">
-          <figcaption class="cena-txt">
-            <span class="rotulo cena-rot">Parada 1 de 4</span>
-            <span class="cena-titulo">A mata até a <em>areia</em></span>
-            <span class="cena-dist"><b>3 min</b> a pé até a areia</span>
-          </figcaption>
-        </figure>
-        <figure class="cena">
-          <img src="/fotos/costa-surf.webp" srcset="/fotos/costa-surf-900.webp 900w, /fotos/costa-surf.webp 1920w" sizes="100vw" alt="Surfista dentro de um tubo" loading="lazy">
-          <figcaption class="cena-txt">
-            <span class="rotulo cena-rot">Parada 2 de 4</span>
-            <span class="cena-titulo">As ondas de <em>Maresias</em></span>
-            <span class="cena-dist"><b>15 min</b> de Maresias</span>
-          </figcaption>
-        </figure>
-        <figure class="cena">
-          <img src="/fotos/costa-canoa.webp" srcset="/fotos/costa-canoa-900.webp 900w, /fotos/costa-canoa.webp 1920w" sizes="100vw" alt="Canoa de madeira na areia ao entardecer" loading="lazy">
-          <figcaption class="cena-txt">
-            <span class="rotulo cena-rot">Parada 3 de 4</span>
-            <span class="cena-titulo">A vila de <em>pescadores</em></span>
-            <span class="cena-dist"><b>25 min</b> do centro de São Sebastião</span>
-          </figcaption>
-        </figure>
-        <figure class="cena">
-          <img src="/fotos/costa-enseada.webp" srcset="/fotos/costa-enseada-900.webp 900w, /fotos/costa-enseada.webp 1920w" sizes="100vw" alt="Enseada de águas calmas entre a mata" loading="lazy">
-          <figcaption class="cena-txt">
-            <span class="rotulo cena-rot">Parada 4 de 4</span>
-            <span class="cena-titulo">Enseadas <em>tranquilas</em></span>
-            <span class="cena-dist"><b>2h30</b> da capital paulista</span>
-          </figcaption>
-        </figure>
-        <ol class="viagem-trilha" aria-hidden="true">
-          <li class="agora"><i></i><span>3 min</span></li>
-          <li><i></i><span>15 min</span></li>
-          <li><i></i><span>25 min</span></li>
-          <li><i></i><span>2h30</span></li>
-        </ol>
-        <p class="viagem-nota">Imagens ilustrativas da região. Distâncias e tempos aproximados, a confirmar.</p>
+    <!-- (09/12) voo pela costa: a rolagem pilota um voo de drone real (120 quadros em canvas, book.js); as distancias aparecem
+         como placas de vidro presas a paisagem, uma por vez, e no fim se juntam numa faixa -->
+    <div class="voo" aria-label="Sobrevoo ilustrativo do litoral, com as distâncias de Santiago">
+      <div class="voo-fixo">
+        <img class="voo-poster" src="/video/voo-pc/q-000.webp" alt="" aria-hidden="true">
+        <canvas class="voo-tela" aria-hidden="true"></canvas>
+        <div class="voo-veu" aria-hidden="true"></div>
+        <div class="voo-abre">
+          <p class="rotulo">Costa Sul</p>
+          <p class="voo-titulo">Role para <em>sobrevoar</em></p>
+        </div>
+        <ul class="voo-placas">
+          <li class="placa p1"><i aria-hidden="true"></i><b>3 min</b><span>a pé até a areia</span></li>
+          <li class="placa p2"><i aria-hidden="true"></i><b>15 min</b><span>de Maresias</span></li>
+          <li class="placa p3"><i aria-hidden="true"></i><b>25 min</b><span>do centro de São Sebastião</span></li>
+          <li class="placa p4"><i aria-hidden="true"></i><b>2h30</b><span>da capital paulista</span></li>
+        </ul>
+        <div class="voo-altura" aria-hidden="true"><span></span></div>
+        <p class="voo-nota">Voo ilustrativo no litoral brasileiro (Pexels, Luz). Distâncias e tempos aproximados, a confirmar.</p>
       </div>
     </div>
   </section>
