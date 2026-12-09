@@ -847,3 +847,32 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 
 /* (09/12) as pranchas sao opacas com o fundo #F8F1E4: a secao usa exatamente essa cor (sem degrade) para a prancha parecer solta */
 .tv { background: #F8F1E4; }
+
+/* ---------- (09/12) O terreno sobre a foto da praia: fundo aereo desfocado + vidro fosco nas pranchas; textos em creme ---------- */
+.tv { background: #1F6F6B; isolation: isolate; overflow: hidden; color: #FBF6EC; }
+.tv::before { content: ""; position: absolute; inset: -40px; z-index: -2; background: url(/fotos/praia-turquesa.webp) center / cover no-repeat; filter: blur(16px) saturate(1.1); transform: scale(1.06); }
+.tv::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(12, 58, 56, .55) 0%, rgba(12, 58, 56, .32) 30%, rgba(12, 58, 56, .38) 70%, rgba(12, 58, 56, .58) 100%); }
+.tv .rotulo { color: #CDEFE8; }
+.tv .titulo-grande { color: #FBF6EC; }
+.tv .titulo-grande em { color: #CDEFE8; }
+.tv-numeros { border-top-color: rgba(251, 246, 236, .35); }
+.tv-numeros > div, .tv-numeros > div:nth-child(even) { border-color: rgba(251, 246, 236, .22) !important; }
+.tv-numeros dt { color: #CDEFE8; }
+.tv-numeros dd, .tv-numeros dd b, .tv-numeros dd.tv-texto { color: #FBF6EC; }
+.tv-numeros dd small { color: #F1D9A8; }
+/* o vidro: as pranchas (transparentes) ficam sobre um painel creme translucido com desfoque */
+.tv-papel { padding: clamp(14px, 2vw, 30px); border-radius: 6px; border: 1px solid rgba(255, 255, 255, .55);
+  background: rgba(248, 241, 228, .86); -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: 0 40px 90px -40px rgba(6, 34, 33, .6), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.tv-prancha figcaption { color: rgba(251, 246, 236, .85); border-top-color: rgba(251, 246, 236, .3); }
+.tv-prancha figcaption b { color: #FBF6EC; }
+.tv-abrir { color: #CDEFE8 !important; }
+.tv-frase p { color: #FBF6EC; text-shadow: 0 2px 30px rgba(6, 34, 33, .35); }
+.tv-frase u { color: #F1D9A8; border-bottom-color: #F1D9A8; }
+.tv-cabe { color: rgba(251, 246, 236, .8); }
+@media (max-width: 899px) { .tv-papel { padding: 10px; } }
+
+/* (09/12) o vidro na mesma cor das pranchas (opacas, fundo #F8F1E4) para os textos finos nao ganharem contorno */
+.tv-papel { background: rgba(248, 241, 228, .97); }
+.tv-papel { background: #F8F1E4; }
