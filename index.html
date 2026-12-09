@@ -52,6 +52,14 @@
       <p class="capa-lugar">Praia de Santiago</p>
       <p class="capa-frase">Onde o jardim encontra o mar.</p>
     </div>
+    <!-- (09/12) passagem pelas letras: tela de areia com "Santiago" vazado; pela letra aparece a foto aerea, e a palavra cresce ate a foto encher a tela -->
+    <div class="capa-passe" aria-hidden="true">
+      <img src="/fotos/praia-pedras.webp" srcset="/fotos/praia-pedras-900.webp 900w, /fotos/praia-pedras.webp 1920w" sizes="100vw" alt="">
+      <svg class="capa-recorte" preserveAspectRatio="none">
+        <defs><mask id="vazado" maskUnits="userSpaceOnUse"><rect class="r-tudo" fill="#fff"/><text class="r-txt" fill="#000" text-anchor="middle" dominant-baseline="central">Santiago</text></mask></defs>
+        <rect class="r-areia" mask="url(#vazado)"/>
+      </svg>
+    </div>
     <a class="capa-rolar" href="#manifesto"><span>Role para entrar</span><i aria-hidden="true"></i></a>
    </div>
   </section>
