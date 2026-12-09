@@ -14,12 +14,13 @@
   var capaMarca = $('#titulo-capa'); if (capaMarca) capaMarca.setAttribute('aria-label', 'Botanic Design Collection');
 
   // capa em video: 1920 no computador, 960 no celular; com movimento reduzido fica so a imagem parada (poster)
-  var video = $('.capa-video');
-  if (video && !calmo) {
+  // (09/12) a espuma da passagem tambem e video: mesma regra
+  $$('.capa-video, .capa-espuma').forEach(function (video) {
+    if (calmo) return;
     video.src = window.innerWidth < 900 ? video.getAttribute('data-cel') : video.getAttribute('data-pc');
     var toca = function () { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); };
     toca(); document.addEventListener('visibilitychange', function () { if (!document.hidden) toca(); });
-  }
+  });
 
   // mare: cada bloco sobe ao entrar na tela, os irmaos em sequencia
   $$('[data-mare]').forEach(function (el) {
