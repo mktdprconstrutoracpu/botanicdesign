@@ -119,6 +119,36 @@
     }
   }
 
+  // (09/12) viagem pela costa: cada cena (da 2a em diante) entra em ripas verticais; o recorte e um poligono em pente,
+  // cada ripa descendo do topo com um pequeno atraso da esquerda para a direita
+  var viagem = calmo ? null : $('.viagem'), vCenas = viagem ? $$('.cena', viagem) : [], vTrilha = viagem ? $$('.viagem-trilha li', viagem) : [], vAtual = 0;
+  function ripas(t, n) {
+    if (t <= 0) return 'polygon(0 0, 0 0, 0 0)'; if (t >= 1) return 'none';
+    var atraso = 0.55, pts = ['0% 0%', '100% 0%'];
+    for (var r = n - 1; r >= 0; r--) {
+      var hr = Math.max(0, Math.min(1, t * (1 + atraso) - atraso * r / (n - 1)));
+      hr = hr * hr * (3 - 2 * hr);
+      pts.push(((r + 1) / n * 100).toFixed(3) + '% ' + (hr * 100).toFixed(2) + '%', (r / n * 100).toFixed(3) + '% ' + (hr * 100).toFixed(2) + '%');
+    }
+    return 'polygon(' + pts.join(', ') + ')';
+  }
+  function cenasViagem(H) {
+    var rv = viagem.getBoundingClientRect(); if (rv.bottom < 0 || rv.top > H) return;
+    var qv = Math.max(0, Math.min(1, -rv.top / Math.max(1, viagem.offsetHeight - H))), n = vCenas.length, pos = qv * (n - 1), nr = window.innerWidth < 900 ? 5 : 7, atual = 0;
+    vCenas.forEach(function (c, i) {
+      c.style.setProperty('--k', Math.max(0, Math.min(1, (pos - i + 1) / 2)).toFixed(4));
+      if (!i) return;
+      var t = Math.max(0, Math.min(1, (pos - (i - 1) - 0.3) / 0.62));
+      c.style.clipPath = ripas(t, nr); c.style.webkitClipPath = c.style.clipPath;
+      if (t > 0.55) atual = i;
+    });
+    if (atual !== vAtual) {
+      vAtual = atual;
+      vCenas.forEach(function (c, i) { c.classList.toggle('agora', i === atual); });
+      vTrilha.forEach(function (li, i) { li.classList.toggle('agora', i === atual); li.classList.toggle('passou', i < atual); });
+    }
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -157,6 +187,7 @@
       exPontos.forEach(function (li, k) { li.classList.toggle('agora', k === atual); li.classList.toggle('passou', k < atual); });
       exPassos.forEach(function (i, k) { i.classList.toggle('feito', k <= atual && q >= 0.36 || k === 0); });
     }
+    if (viagem) cenasViagem(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));
