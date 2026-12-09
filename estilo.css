@@ -802,3 +802,40 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .terreno-prancha figcaption { display: none; }
   .terreno-fixo { padding-top: 70px; gap: 10px; }
 }
+
+/* ---------- (09/12) 4a. o terreno, versao estatica: as pranchas da CABE como vieram, em moldura de papel ---------- */
+.tv { --ouro: #B08B4F; position: relative; padding: clamp(90px, 11vw, 150px) 0 clamp(80px, 10vw, 140px); background: linear-gradient(180deg, #FBF6EC, #F6EEDD); }
+.tv-cab { display: grid; gap: 4px; max-width: 760px; }
+.tv-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(40px, 5vw, 64px) 0 0; border-top: 1px solid rgba(30, 42, 40, .18); }
+.tv-numeros > div { padding: 22px 22px 0 0; border-right: 1px solid rgba(30, 42, 40, .1); }
+.tv-numeros > div + div { padding-left: 22px; }
+.tv-numeros > div:last-child { border-right: 0; }
+.tv-numeros dt { font: 400 11px/1.3 var(--rotulo); letter-spacing: .24em; text-transform: lowercase; color: var(--mar-fundo); }
+.tv-numeros dd { margin: 12px 0 0; font: 300 16px/1.3 var(--texto); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tv-numeros dd b { font: italic 400 clamp(36px, 3.4vw, 52px)/1 var(--serif); color: var(--tinta); }
+.tv-numeros dd small { display: block; margin-top: 6px; font: 500 13px/1 var(--rotulo); letter-spacing: .12em; color: var(--ouro); }
+.tv-numeros dd.tv-texto { font: italic 400 clamp(20px, 1.8vw, 26px)/1.25 var(--serif); color: var(--tinta); }
+.tv-prancha { margin: clamp(48px, 6vw, 80px) 0 0; }
+.tv-papel { display: block; padding: clamp(10px, 1.6vw, 22px); background: #fff; border: 1px solid rgba(30, 42, 40, .08); border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(30, 42, 40, .04), 0 30px 60px -34px rgba(30, 42, 40, .35); cursor: zoom-in; }
+.tv-papel img { display: block; width: 100%; height: auto; max-width: none; }
+.tv-papel:focus-visible { outline: 2px solid var(--mar-fundo); outline-offset: 4px; }
+.tv-prancha figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 16px; font: 300 14px/1.4 var(--texto); color: var(--tinta-2); }
+.tv-prancha figcaption b { font: italic 400 20px/1.2 var(--serif); color: var(--tinta); }
+.tv-abrir { display: none; }
+.tv-frase { margin: clamp(56px, 7vw, 96px) auto 0; max-width: 900px; text-align: center; }
+.tv-frase p { margin: 0; font: italic 400 clamp(26px, 2.8vw, 40px)/1.35 var(--serif); color: var(--ouro); text-wrap: balance; }
+.tv-frase u { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; color: #8E6E3A; }
+.tv-cabe { margin: 40px 0 0; font: 400 11px/1 var(--rotulo); letter-spacing: .28em; text-transform: lowercase; color: var(--tinta-2); text-align: right; }
+@media (max-width: 899px) {
+  .tv-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-numeros > div { padding: 20px 14px 20px 0; border-right: 0; border-bottom: 1px solid rgba(30, 42, 40, .1); }
+  .tv-numeros > div + div { padding-left: 0; }
+  .tv-numeros > div:nth-child(even) { padding-left: 14px; border-left: 1px solid rgba(30, 42, 40, .1); }
+  .tv-abrir { display: inline; font: 400 11px/1 var(--rotulo); letter-spacing: .2em; text-transform: lowercase; color: var(--mar-fundo); }
+  .tv-papel { padding: 8px; }
+}
+
+/* (09/12) legenda das pranchas em caixa normal (nao herda as minusculas espacadas das legendas antigas) */
+.tv-prancha figcaption { text-transform: none; letter-spacing: normal; padding: 0; }
+.tv-prancha figcaption .tv-abrir { text-transform: lowercase; letter-spacing: .2em; }
