@@ -72,32 +72,51 @@
     $$('[data-conta]').forEach(function (b) { vn.observe(b); });
   }
 
-  // (09/12) passagem pelas letras: a mascara do SVG tem o tamanho da tela; a palavra ocupa ~84% da largura;
-  // o zoom parte do ponto mais grosso do traco (medido num canvas com a mesma fonte), para a camera atravessar a letra
-  var passe = $('.capa-passe'), pSvg = passe && $('.capa-recorte', passe), pTxt = passe && $('.r-txt', passe), pAreia = passe && $('.r-areia', passe), pOx = 0, pOy = 0;
-  function medePasse() {
-    if (!passe) return;
-    var W = window.innerWidth, H = window.innerHeight;
-    pSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    $$('rect', pSvg).forEach(function (r) { r.setAttribute('width', W); r.setAttribute('height', H); });
-    pTxt.setAttribute('x', W / 2); pTxt.setAttribute('y', H / 2);
-    var t = 100; pTxt.style.setProperty('--t', t + 'px');
-    var larg = pTxt.getComputedTextLength() || 330; t = Math.min(W * (W < 700 ? 0.88 : 0.76) / larg * 100, H * 0.42); pTxt.style.setProperty('--t', t.toFixed(1) + 'px');
-    // canvas: desenha a palavra igual e procura o ponto do traco mais longe da borda; centra pela tinta (a italica pende para a direita)
-    var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var cx = cv.getContext('2d');
-    cx.font = 'italic 400 ' + t + 'px "Instrument Serif", serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    var mt = cx.measureText('Santiago'), xc = W / 2 - ((mt.actualBoundingBoxRight || 0) - (mt.actualBoundingBoxLeft || 0)) / 2;
-    pTxt.setAttribute('x', xc.toFixed(1)); cx.fillText('Santiago', xc, H / 2);
-    var d = cx.getImageData(0, 0, W, H).data, dentro = function (x, y) { return x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 128; };
-    var melhor = -1; pOx = W / 2; pOy = H / 2;
-    for (var y = Math.round(H / 2 - t * 0.6); y < H / 2 + t * 0.6; y += 3) for (var x = Math.round(W * 0.06); x < W * 0.94; x += 3) {
-      if (!dentro(x, y)) continue;
-      var r = 1; while (r < 80 && dentro(x + r, y) && dentro(x - r, y) && dentro(x, y + r) && dentro(x, y - r) && dentro(x + r * .7 | 0, y + r * .7 | 0) && dentro(x - r * .7 | 0, y - r * .7 | 0)) r++;
-      if (r > melhor) { melhor = r; pOx = x; pOy = y; }
+  // (09/12) implantacao: paradas da camera no masterplan (x, y = fracao da imagem 1719x915; z = zoom sobre "cobrir a tela");
+  // a primeira e a ultima sao a vista inteira (z = 0)
+  var impl = calmo ? null : $('.implanta'), iCam = impl && $('.implanta-camera', impl), iCartao = impl && $('.implanta-cartao', impl), iPassos = impl ? $$('.implanta-passos i', impl) : [], iAtual = -1;
+  var PARADAS = [
+    { x: .50, y: .50, z: 0 },
+    { x: .20, y: .38, z: 1.7, n: '01', t: 'Casa Manacá I', m: '346,48 m²', d: 'A primeira casa da rua, com piscina e jardim em volta.' },
+    { x: .20, y: .62, z: 1.7, n: '02', t: 'Casa Manacá II', m: '346,48 m²', d: 'Espelha a Manacá I, do outro lado da rua.' },
+    { x: .42, y: .50, z: 1.35, t: 'Parque Botânico', d: 'Áreas de lazer e convivência, academia ao ar livre, espaços de contemplação, paisagismo nativo, trilhas e percursos integrados à natureza.' },
+    { x: .65, y: .63, z: 1.7, n: '03', t: 'Casa Cambucí I', m: '284,36 m²', d: 'Voltada para o jardim, junto ao retorno da rua.' },
+    { x: .68, y: .38, z: 1.55, n: '04 · 05', t: 'Casas Cambucí II e III', m: '284,36 m²', d: 'Duas casas lado a lado, cada uma com sua piscina.' },
+    { x: .77, y: .62, z: 1.7, t: 'Sede Social', d: 'Academia, marketplace de conveniência e lounge social.' },
+    { x: .85, y: .52, z: 1.5, n: '06 · 07', t: 'Casas Araçá I e II', m: '293,50 m² e 320,00 m²', d: 'As últimas da rua, as mais perto do caminho para o mar.' },
+    { x: .92, y: .70, z: 1.6, t: 'Acesso à Praia de Santiago', d: 'Do fim da rua, o caminho segue direto para a areia.' },
+    { x: .50, y: .50, z: 0 }
+  ];
+  function camera(q) {
+    var W = window.innerWidth, H = window.innerHeight, IW = 1719, IH = 915, cel = W < 900;
+    var cobre = Math.max(W / IW, H / IH), cabe = Math.min(W / IW, H / IH) * (cel ? 1 : 0.94);
+    var esc = function (p) { return p.z ? cobre * p.z * (cel ? 0.62 : 1) : cabe; };
+    // trajeto de .2 a .94; em cada trecho a camera fica parada 40% do tempo
+    var k = Math.max(0, Math.min(1, (q - 0.2) / 0.74)) * (PARADAS.length - 1), i = Math.min(PARADAS.length - 2, Math.floor(k)), t = k - i;
+    t = Math.max(0, Math.min(1, (t - 0.4) / 0.6)); t = t * t * (3 - 2 * t);
+    var A = PARADAS[i], B = PARADAS[i + 1], sA = esc(A), sB = esc(B), s = Math.exp(Math.log(sA) + (Math.log(sB) - Math.log(sA)) * t);
+    var x = A.x + (B.x - A.x) * t, y = A.y + (B.y - A.y) * t;
+    var tx = W / 2 - x * IW * s, ty = H / 2 - y * IH * s;
+    // sem sobrar borda: se a imagem cobre a tela, prende nas bordas; se nao cobre, centra
+    tx = IW * s >= W ? Math.min(0, Math.max(W - IW * s, tx)) : (W - IW * s) / 2;
+    ty = IH * s >= H ? Math.min(0, Math.max(H - IH * s, ty)) : (H - IH * s) / 2;
+    impl.style.setProperty('--cx', tx.toFixed(1) + 'px'); impl.style.setProperty('--cy', ty.toFixed(1) + 'px'); impl.style.setProperty('--cs', s.toFixed(4));
+    var j = t < 0.5 ? i : i + 1; if (!PARADAS[j] || !PARADAS[j].t) j = -1;
+    impl.style.setProperty('--co', j >= 0 ? 1 : 0); impl.style.setProperty('--ao', j >= 0 && t < 0.05 || j >= 0 && t > 0.95 ? 1 : 0);
+    if (j !== iAtual) {
+      iAtual = j;
+      if (j >= 0) {
+        var P = PARADAS[j]; impl.style.setProperty('--ax', (P.x * 100) + '%'); impl.style.setProperty('--ay', (P.y * 100) + '%');
+        iCartao.classList.add('troca');
+        setTimeout(function () {
+          if (iAtual !== j) return;
+          $('.ic-num', iCartao).textContent = P.n || ''; $('.ic-nome', iCartao).textContent = P.t; $('.ic-area', iCartao).textContent = P.m || ''; $('.ic-txt', iCartao).textContent = P.d;
+          iCartao.classList.remove('troca');
+        }, 260);
+      }
+      iPassos.forEach(function (el, n) { el.classList.toggle('agora', n === j - 1); el.classList.toggle('feito', n < j - 1); });
     }
-    quadro();
   }
-  if (passe && !calmo) { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(medePasse); window.addEventListener('resize', medePasse); }
 
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
@@ -117,13 +136,19 @@
       capa.style.setProperty('--m1', (suave(lim(pc * 1.45)) * 0.62).toFixed(4));
       capa.style.setProperty('--m2', (suave(lim(pc * 1.25 - 0.08)) * 0.56).toFixed(4));
       capa.style.setProperty('--m3', (suave(lim(pc * 1.1 - 0.1)) * 0.5).toFixed(4));
-      // passagem pelas letras: a areia com a palavra vazada aparece (.22 a .38), a palavra cresce ate atravessar a letra (.42 a .9)
-      if (passe) {
-        passe.style.setProperty('--pv', suave(lim((pc - 0.22) / 0.16)).toFixed(4));
-        var kz = lim((pc - 0.42) / 0.48), s = Math.pow(140, kz * kz * (3 - 2 * kz) * 0.6 + kz * 0.4);
-        pTxt.setAttribute('transform', 'translate(' + pOx + ' ' + pOy + ') scale(' + s.toFixed(3) + ') translate(' + (-pOx) + ' ' + (-pOy) + ')');
-        pAreia.style.opacity = (1 - lim((pc - 0.84) / 0.08)).toFixed(3);
-      }
+      // passagem pela copa: os galhos fecham (.15 a .6), a foto aerea entra por tras (.45 a .65) e os galhos se abrem (.62 a .97)
+      capa.style.setProperty('--f', suave(lim((pc - 0.15) / 0.45)).toFixed(4));
+      capa.style.setProperty('--fo', suave(lim((pc - 0.5) / 0.12)).toFixed(4));
+      capa.style.setProperty('--a', suave(lim((pc - 0.62) / 0.35)).toFixed(4));
+    }
+    // implantacao: comeca fechada nos galhos; abrem de .03 a .18 (ficam na beira, balancando) e o veu e o titulo saem
+    if (impl) {
+      var ri = impl.getBoundingClientRect(), qi = Math.max(0, Math.min(1, -ri.top / Math.max(1, impl.offsetHeight - H)));
+      var li2 = function (v) { return Math.max(0, Math.min(1, v)); }, su2 = function (x) { return x * x * (3 - 2 * x); };
+      var ab = su2(li2((qi - 0.03) / 0.15));
+      impl.style.setProperty('--f', 1); impl.style.setProperty('--a', (ab * 0.82).toFixed(4));
+      impl.style.setProperty('--iv', (1 - ab).toFixed(4)); impl.style.setProperty('--ta', (1 - su2(li2((qi - 0.06) / 0.1))).toFixed(4));
+      if (ri.top < H && ri.bottom > 0) camera(qi);
     }
     // pagina 2: progresso do voo; frase de .06 a .34, um ponto a cada .14 de .36 em diante
     if (exclu) {

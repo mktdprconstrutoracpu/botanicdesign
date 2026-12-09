@@ -442,3 +442,76 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 
 /* (09/12) o logo da capa sai antes da palavra entrar (nao se misturam) */
 .capa-txt { opacity: calc(1 - var(--p, 0) * 4.6); }
+
+/* ---------- (09/12) galhos: as folhas dela (PNG sem fundo) presas nos 4 cantos; --f fecha (entram do canto para o centro),
+   --a abre (saem para fora, crescem e desfocam, como se passassem pela camera). Cada galho balanca devagar. ---------- */
+.galho { --gw: 80vw; position: absolute; width: var(--gw); aspect-ratio: 3 / 2; pointer-events: none;
+  opacity: clamp(0, calc(var(--f, 0) * 3), 1);
+  transform: translate(calc(var(--dx) * ((1 - var(--f, 0)) * 38% + var(--a, 0) * 72%)), calc(var(--dy) * ((1 - var(--f, 0)) * 38% + var(--a, 0) * 72%))) scale(calc(.86 + var(--f, 0) * .44 + var(--a, 0) * .9));
+  filter: blur(calc(var(--a, 0) * 5px)); }
+.galho img { width: 100%; height: 100%; max-width: none; object-fit: contain; animation: balanca 7s ease-in-out infinite alternate; }
+.g-ne { top: 0; right: 0; transform-origin: 100% 0; --dx: 1; --dy: -1; }
+.g-no { top: 0; left: 0; transform-origin: 0 0; --dx: -1; --dy: -1; }
+.g-no img { scale: -1 1; animation-delay: -2.5s; }
+.g-se { bottom: 0; right: 0; transform-origin: 100% 100%; --dx: 1; --dy: 1; }
+.g-se img { scale: 1 -1; animation-delay: -4s; }
+.g-so { bottom: 0; left: 0; transform-origin: 0 100%; --dx: -1; --dy: 1; }
+.g-so img { scale: -1 -1; animation-delay: -1.2s; }
+/* o espelho e o balanco giram pelo centro da imagem (pelo canto, o galho saia da tela) */
+@keyframes balanca { from { rotate: -1.6deg; } to { rotate: 1.4deg; } }
+@media (max-width: 899px) { .galho { --gw: 150vw; } }
+
+/* capa: as letras sairam (ela achou grotesco); a copa entra no lugar */
+.capa-passe { display: none; }
+.capa-copa { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.copa-foto { position: absolute; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; transform: scale(1.3); transform-origin: 55% 45%; filter: saturate(1.05) brightness(1.06); opacity: var(--fo, 0); }
+
+/* ---------- (09/12) implantacao proposta: presa na tela; book.js escreve a camera (--cx --cy --cs), o alvo (--ax --ay),
+   os galhos (--f --a), o veu (--iv), o titulo (--ta) e o cartao (--co) ---------- */
+.implanta { --papel: #E0D6CA; position: relative; height: 640vh; height: 640svh; background: var(--papel); }
+.implanta-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.implanta-camera { position: absolute; left: 0; top: 0; width: 1719px; height: 915px; transform-origin: 0 0; transform: translate(var(--cx, 0px), var(--cy, 0px)) scale(var(--cs, .5)); will-change: transform; }
+.implanta-plano { width: 1719px; height: 915px; max-width: none; }
+.implanta-alvo { position: absolute; left: var(--ax, 50%); top: var(--ay, 50%); width: 0; height: 0; opacity: var(--ao, 0); transition: left .9s var(--mole), top .9s var(--mole), opacity .4s; }
+.implanta-alvo::before, .implanta-alvo::after { content: ""; position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #FBF2DC; box-shadow: 0 0 0 1px rgba(30, 42, 40, .18), 0 6px 24px rgba(30, 42, 40, .25); transform: scale(calc(1 / var(--cs, 1))); }
+.implanta-alvo::after { box-shadow: none; animation: pulsa 2.4s ease-out infinite; }
+@keyframes pulsa { from { opacity: .9; transform: scale(calc(1 / var(--cs, 1))); } to { opacity: 0; transform: scale(calc(2.2 / var(--cs, 1))); } }
+.implanta-veu { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(251, 242, 220, .96), rgba(244, 236, 216, .9)); opacity: var(--iv, 1); pointer-events: none; }
+.implanta-galhos { position: absolute; inset: 0; pointer-events: none; }
+.implanta-abre { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 24px; opacity: var(--ta, 1); transform: translateY(calc((1 - var(--ta, 1)) * -40px)); pointer-events: none; }
+.implanta-abre .titulo-grande { max-width: 13ch; }
+.implanta-sub { margin: 18px 0 0; font: italic 400 clamp(18px, 2vw, 24px)/1.4 var(--texto); color: var(--tinta-2); }
+.implanta-cartao { position: absolute; left: clamp(16px, 4vw, 56px); bottom: clamp(24px, 6vh, 64px); width: min(400px, 100% - 32px); padding: 22px 26px 24px; border-radius: 4px;
+  background: rgba(251, 246, 236, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 18px 50px rgba(30, 42, 40, .18);
+  opacity: var(--co, 0); transform: translateY(calc((1 - var(--co, 0)) * 24px)); }
+.implanta-cartao > * { transition: opacity .35s, transform .45s var(--mole); }
+.implanta-cartao.troca > * { opacity: 0; transform: translateY(8px); }
+.ic-num { font: 400 12px/1 var(--rotulo); letter-spacing: .3em; color: var(--mar-fundo); }
+.ic-num:empty { display: none; }
+.ic-nome { margin: 8px 0 0; font: italic 400 clamp(30px, 3vw, 40px)/1.05 var(--serif); color: var(--tinta); }
+.ic-area { margin: 6px 0 0; font: 400 14px/1.3 var(--rotulo); letter-spacing: .08em; color: var(--tinta-2); }
+.ic-area:empty { display: none; }
+.ic-txt { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--tinta-2); }
+.implanta-passos { position: absolute; right: clamp(16px, 4vw, 56px); bottom: clamp(30px, 6vh, 70px); display: flex; gap: 8px; opacity: var(--co, 0); }
+.implanta-passos i { width: 7px; height: 7px; border-radius: 50%; background: rgba(30, 42, 40, .22); transition: background .3s, transform .3s; }
+.implanta-passos i.feito { background: var(--tinta); }
+.implanta-passos i.agora { transform: scale(1.5); background: var(--mar-fundo); }
+.implanta-nota { position: absolute; left: clamp(16px, 4vw, 56px); top: 84px; margin: 0; font: 400 11px/1 var(--rotulo); letter-spacing: .2em; text-transform: lowercase; color: var(--tinta-2); opacity: var(--co, 0); }
+.implanta-lista { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .implanta-cartao { left: 16px; right: 16px; width: auto; bottom: 46px; padding: 18px 20px 20px; }
+  .implanta-passos { left: 0; right: 0; bottom: 20px; justify-content: center; }
+  .implanta-nota { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .implanta { height: auto; padding: 90px 0; }
+  .implanta-fixo { position: relative; height: auto; }
+  .implanta-camera { position: relative; width: 100%; height: auto; transform: none; }
+  .implanta-plano { width: 100%; height: auto; }
+  .implanta-veu, .implanta-galhos, .implanta-abre, .implanta-cartao, .implanta-passos, .implanta-alvo, .capa-copa { display: none; }
+  .implanta-nota { position: static; opacity: 1; padding: 12px 32px 0; }
+  .implanta-lista { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin-top: 30px; }
+}
+
+/* a propria imagem ja traz o titulo, 'sem escala' e a CABE: a nota so aparece com movimento reduzido */
+@media (prefers-reduced-motion: no-preference) { .implanta-nota { display: none; } }

@@ -27,7 +27,7 @@
 <header class="topo">
   <a class="topo-marca" href="#capa" aria-label="Botanic Design Collection, voltar ao início"></a>
   <nav class="topo-nav" aria-label="Capítulos">
-    <a href="#exclusividade">A praia</a><a href="#costa">Costa Sul</a><a href="#projeto">O projeto</a><a href="#lazer">Lazer</a><a href="#plantas">Plantas</a><a href="#ficha">Ficha</a>
+    <a href="#exclusividade">A praia</a><a href="#costa">Costa Sul</a><a href="#projeto">O projeto</a><a href="#implantacao">Implantação</a><a href="#lazer">Lazer</a><a href="#plantas">Plantas</a><a href="#ficha">Ficha</a>
   </nav>
   <span class="topo-aviso">Pré-lançamento · ilustrativo</span>
 </header>
@@ -52,13 +52,11 @@
       <p class="capa-lugar">Praia de Santiago</p>
       <p class="capa-frase">Onde o jardim encontra o mar.</p>
     </div>
-    <!-- (09/12) passagem pelas letras: tela de areia com "Santiago" vazado; pela letra aparece a foto aerea, e a palavra cresce ate a foto encher a tela -->
-    <div class="capa-passe" aria-hidden="true">
-      <img src="/fotos/praia-pedras.webp" srcset="/fotos/praia-pedras-900.webp 900w, /fotos/praia-pedras.webp 1920w" sizes="100vw" alt="">
-      <svg class="capa-recorte" preserveAspectRatio="none">
-        <defs><mask id="vazado" maskUnits="userSpaceOnUse"><rect class="r-tudo" fill="#fff"/><text class="r-txt" fill="#000" text-anchor="middle" dominant-baseline="central">Santiago</text></mask></defs>
-        <rect class="r-areia" mask="url(#vazado)"/>
-      </svg>
+    <!-- (09/12) passagem pela copa: ao rolar, os galhos entram pelos 4 cantos sobre o mar (a camera desce pela copa), a foto aerea
+         aparece por tras e os galhos se abrem para os lados, entregando a pagina 2 (book.js escreve --f fechar e --a abrir) -->
+    <div class="capa-copa" aria-hidden="true">
+      <img class="copa-foto" src="/fotos/praia-pedras.webp" srcset="/fotos/praia-pedras-900.webp 900w, /fotos/praia-pedras.webp 1920w" sizes="100vw" alt="">
+      <span class="galho g-ne"><img src="/fotos/galho-b.webp" srcset="/fotos/galho-b-800.webp 800w, /fotos/galho-b.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span><span class="galho g-no"><img src="/fotos/galho-a.webp" srcset="/fotos/galho-a-800.webp 800w, /fotos/galho-a.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span><span class="galho g-se"><img src="/fotos/galho-a.webp" srcset="/fotos/galho-a-800.webp 800w, /fotos/galho-a.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span><span class="galho g-so"><img src="/fotos/galho-b.webp" srcset="/fotos/galho-b-800.webp 800w, /fotos/galho-b.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span>
     </div>
     <a class="capa-rolar" href="#manifesto"><span>Role para entrar</span><i aria-hidden="true"></i></a>
    </div>
@@ -164,6 +162,41 @@
         <figure><img src="/fotos/fachada-palmeiras-900.webp" alt="Volume de madeira entre palmeiras" loading="lazy"><figcaption>Arquitetura em madeira</figcaption></figure>
         <figure><img src="/fotos/folha-palmeira-900.webp" alt="Folha de palmeira" loading="lazy"><figcaption>Jardim tropical</figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <!-- 4b. implantacao proposta (masterplan da CABE, 09/12): a pagina comeca coberta de galhos que se abrem; depois a camera
+       passeia pelo masterplan parada por parada (as paradas, com ponto e zoom, ficam no book.js; o texto do cartao vem da lista); com movimento
+       reduzido fica a imagem inteira e a lista -->
+  <section class="implanta" id="implantacao" aria-labelledby="titulo-implanta">
+    <div class="implanta-fixo">
+      <div class="implanta-camera">
+        <img class="implanta-plano" src="/fotos/implantacao.webp" width="1719" height="915" alt="Masterplan síntese, sem escala: a rua central com as casas Manacá I e II na entrada, o Parque Botânico atravessado por um riacho, as casas Cambucí I, II e III, a Sede Social junto ao retorno, as casas Araçá I e II no fim e o acesso à Praia de Santiago.">
+        <span class="implanta-alvo" aria-hidden="true"></span>
+      </div>
+      <div class="implanta-veu" aria-hidden="true"></div>
+      <div class="implanta-galhos" aria-hidden="true"><span class="galho g-ne"><img src="/fotos/galho-b.webp" srcset="/fotos/galho-b-800.webp 800w, /fotos/galho-b.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span><span class="galho g-no"><img src="/fotos/galho-a.webp" srcset="/fotos/galho-a-800.webp 800w, /fotos/galho-a.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span><span class="galho g-se"><img src="/fotos/galho-a.webp" srcset="/fotos/galho-a-800.webp 800w, /fotos/galho-a.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span><span class="galho g-so"><img src="/fotos/galho-b.webp" srcset="/fotos/galho-b-800.webp 800w, /fotos/galho-b.webp 1536w" sizes="(max-width: 899px) 160vw, 80vw" alt=""></span></div>
+      <div class="implanta-abre">
+        <p class="rotulo">Implantação</p>
+        <h2 id="titulo-implanta" class="titulo-grande">Uma rua dentro de um <em>jardim</em></h2>
+        <p class="implanta-sub">Sete casas, um parque botânico e o caminho até o mar.</p>
+      </div>
+      <div class="implanta-cartao" aria-hidden="true"><span class="ic-num"></span><h3 class="ic-nome"></h3><p class="ic-area"></p><p class="ic-txt"></p></div>
+      <div class="implanta-passos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="implanta-nota">Masterplan síntese, sem escala · CABE Arquitetos</p>
+    </div>
+    <div class="cont implanta-lista">
+      <h3>Implantação proposta</h3>
+      <ol>
+          <li><b>01 · Casa Manacá I</b> · 346,48 m². A primeira casa da rua, com piscina e jardim em volta.</li>
+          <li><b>02 · Casa Manacá II</b> · 346,48 m². Espelha a Manacá I do outro lado da rua.</li>
+          <li><b>Parque Botânico</b>. Áreas de lazer e convivência, academia ao ar livre, espaços de contemplação, paisagismo nativo, trilhas e percursos integrados à natureza.</li>
+          <li><b>03 · Casa Cambucí I</b> · 284,36 m². Voltada para o jardim, junto ao retorno da rua.</li>
+          <li><b>04 · 05 · Casas Cambucí II e III</b> · 284,36 m². Duas casas lado a lado, cada uma com sua piscina.</li>
+          <li><b>Sede Social</b>. Academia, marketplace de conveniência e lounge social.</li>
+          <li><b>06 · 07 · Casas Araçá I e II</b> · 293,50 m² e 320,00 m². As últimas da rua, as mais perto do caminho para o mar.</li>
+          <li><b>Acesso à Praia de Santiago</b>. Do fim da rua, o caminho segue direto para a areia.</li>
+      </ol>
     </div>
   </section>
 
