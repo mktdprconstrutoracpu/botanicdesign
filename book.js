@@ -268,6 +268,35 @@
     if (idx !== aguaIdx) { aguaIdx = idx; aguaDist.forEach(function (li, i) { li.classList.toggle('agora', i === idx); }); aguaPassos.forEach(function (p, i) { p.classList.toggle('agora', i === idx); }); }
   }
 
+  // (09/12) o terreno: 6 passos pela rolagem; cada passo tem a sua faixa de progresso (--t1..--t6) e o texto troca no passo
+  var terreno = calmo ? null : $('.terreno'), terPassos = terreno ? $$('.terreno-passos li', terreno) : [], terMarcas = terreno ? $$('.terreno-marcas i', terreno) : [];
+  var terMasc = terreno && $('.app-mascara', terreno), terCam = terreno && $('.t-caminho', terreno), terAnd = terreno && $('.t-andante', terreno), terAtual = -1;
+  var TER_FAIXAS = [[0.02, 0.15], [0.17, 0.28], [0.32, 0.46], [0.49, 0.6], [0.63, 0.77], [0.8, 0.94]];
+  function terNum(v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function terQuadro(H) {
+    var r = terreno.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+    var q = Math.max(0, Math.min(1, -r.top / Math.max(1, terreno.offsetHeight - H))), passo = 0;
+    TER_FAIXAS.forEach(function (f, i) { var t = Math.max(0, Math.min(1, (q - f[0]) / (f[1] - f[0]))); terreno.style.setProperty('--t' + (i + 1), t.toFixed(4)); if (q >= f[0] - 0.015) passo = i; });
+    var t3 = +terreno.style.getPropertyValue('--t3'), t5 = +terreno.style.getPropertyValue('--t5');
+    terMasc.setAttribute('x', (300 - t3 * 260).toFixed(1)); terMasc.setAttribute('width', (t3 * 520).toFixed(1));
+    if (terCam.getTotalLength) { var L = terCam.getTotalLength(), pt = terCam.getPointAtLength(L * t5); terAnd.setAttribute('cx', pt.x.toFixed(1)); terAnd.setAttribute('cy', pt.y.toFixed(1)); }
+    for (var k = 1; k <= 6; k++) terreno.classList.toggle('tp' + k, passo + 1 >= k);
+    if (passo !== terAtual) {
+      terAtual = passo;
+      terPassos.forEach(function (li, i) { li.classList.toggle('agora', i === passo); });
+      terMarcas.forEach(function (m, i) { m.classList.toggle('agora', i === passo); m.classList.toggle('feito', i < passo); });
+      // no celular a prancha aproxima e desliza ate o assunto de cada passo (x do centro no desenho, zoom)
+      var foco = [[420, 1], [306, 1.9], [318, 1.6], [420, 1], [730, 1.9], [318, 1.6]][passo];
+      terreno.style.setProperty('--zm', foco[1]); terreno.style.setProperty('--px', ((420 - foco[0]) / 840 * 100).toFixed(2) + '%');
+      // numeros contam quando o passo aparece
+      $$('[data-conta-t]', terPassos[passo]).forEach(function (b) {
+        var alvo = +b.getAttribute('data-conta-t'), t0 = null;
+        function anda(ts) { if (!t0) t0 = ts; var k2 = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - k2, 3); b.textContent = terNum(alvo * e); if (k2 < 1) requestAnimationFrame(anda); }
+        requestAnimationFrame(anda);
+      });
+    }
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -310,6 +339,7 @@
     if (voo) vooQuadro(H);
     if (g3d) g3dQuadro(H);
     if (agua) aguaQuadro(H);
+    if (terreno) terQuadro(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));

@@ -163,6 +163,62 @@
     </div>
   </section>
 
+  <!-- 4a. o terreno (09/12): levantamento planialtimetrico + potencialidades ambientais (pranchas da CABE), em 6 passos pela rolagem;
+       o desenho e vetorial, refeito a partir da prancha, sem escala; book.js escreve --t1..--t6 e o passo atual -->
+  <section class="terreno" id="terreno" aria-labelledby="titulo-terreno">
+    <div class="terreno-fixo">
+      <div class="terreno-txt">
+        <p class="rotulo">O terreno</p>
+        <h2 id="titulo-terreno" class="sr-only">O terreno e suas potencialidades ambientais</h2>
+        <ol class="terreno-passos">
+          <li class="agora"><h3>Levantamento planialtimétrico</h3><p>Um terreno de <b data-conta-t="9663.08">9.663,08</b> m², da rua até a Praia de Santiago.</p><small>Realizado em 2015, recebido em julho de 2026. Sem escala.</small></li>
+          <li><h3>Um curso d’água</h3><p>Um riacho atravessa o terreno de ponta a ponta, entre a mata.</p></li>
+          <li><h3>Área de Preservação Permanente</h3><p>30 m em cada margem do curso d’água: <b data-conta-t="3108.33">3.108,33</b> m², <b>32,17%</b> do terreno.</p></li>
+          <li><h3>Duas vilas, dois setores</h3><p>Fora da APP, os Setores I e II somam <b data-conta-t="6554.75">6.554,75</b> m², <b>67,83%</b> do terreno.</p></li>
+          <li><h3>Acesso exclusivo à praia</h3><p>O imóvel lindeiro à praia pertence ao mesmo proprietário, com previsão de servidão de passagem para acesso exclusivo dos condôminos.</p></li>
+          <li class="terreno-frase"><blockquote><p>“O urbanismo regenerativo transforma a APP em <u>patrimônio botânico do condomínio</u>, estruturando duas vilas com diferentes tipologias residenciais e ampliando o valor percebido do empreendimento.”</p></blockquote></li>
+        </ol>
+        <div class="terreno-marcas" aria-hidden="true"><i class="agora"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figure class="terreno-prancha">
+        <svg viewBox="0 150 840 260" role="img" aria-label="Planta do terreno, sem escala: lote longo entre a rua, à esquerda, e a Praia de Santiago, à direita; um curso d’água o atravessa e a faixa de preservação o acompanha.">
+          <defs>
+            <filter id="aquarela" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".6"/></filter>
+            <clipPath id="lote"><path d="M43 196L672 206 690 366 43 356Z"/></clipPath>
+            <mask id="app-cresce" maskUnits="userSpaceOnUse" x="0" y="150" width="840" height="260"><rect class="app-mascara" x="300" y="150" width="0" height="260" fill="#fff"/></mask>
+          </defs>
+          <!-- lote principal e lote da praia -->
+          <path class="t-lote-fundo" d="M43 196L672 206 690 366 43 356Z"/>
+          <g clip-path="url(#lote)">
+            <path class="t-setor s1" d="M43 196L205 194 215 358 43 356Z"/>
+            <path class="t-setor s2" d="M398 199L672 206 690 366 470 372 400 262Z"/>
+            <g class="t-app" mask="url(#app-cresce)"><path filter="url(#aquarela)" d="M205 194L398 199 400 262 470 372 215 358Z"/></g>
+            <g class="t-curvas"><path d="M120 196c10 50 0 110 20 160"/><path d="M160 196c-15 60 10 110 0 160"/><path d="M240 196c-20 50-10 100 30 160"/><path d="M420 200c60 30 80 90 30 165"/><path d="M520 203c-30 40 40 80 10 165"/></g>
+            <g class="t-arvores"><path d="M533 294v6m-3-3h6"/><path d="M439 249v6m-3-3h6"/><path d="M521 286v6m-3-3h6"/><path d="M557 273v6m-3-3h6"/><path d="M481 324v6m-3-3h6"/><path d="M574 226v6m-3-3h6"/><path d="M535 248v6m-3-3h6"/><path d="M578 237v6m-3-3h6"/><path d="M550 283v6m-3-3h6"/><path d="M454 222v6m-3-3h6"/><path d="M645 351v6m-3-3h6"/><path d="M440 277v6m-3-3h6"/><path d="M649 241v6m-3-3h6"/><path d="M515 292v6m-3-3h6"/><path d="M578 254v6m-3-3h6"/><path d="M521 248v6m-3-3h6"/><path d="M547 261v6m-3-3h6"/><path d="M448 323v6m-3-3h6"/><path d="M498 264v6m-3-3h6"/><path d="M470 339v6m-3-3h6"/><path d="M528 248v6m-3-3h6"/><path d="M561 271v6m-3-3h6"/><path d="M600 306v6m-3-3h6"/><path d="M444 246v6m-3-3h6"/><path d="M523 228v6m-3-3h6"/><path d="M422 273v6m-3-3h6"/><path d="M580 306v6m-3-3h6"/><path d="M649 260v6m-3-3h6"/><path d="M520 284v6m-3-3h6"/><path d="M520 332v6m-3-3h6"/><path d="M523 277v6m-3-3h6"/><path d="M476 248v6m-3-3h6"/><path d="M596 233v6m-3-3h6"/><path d="M478 322v6m-3-3h6"/><path d="M625 351v6m-3-3h6"/><path d="M642 335v6m-3-3h6"/><path d="M597 305v6m-3-3h6"/><path d="M549 218v6m-3-3h6"/><path d="M491 265v6m-3-3h6"/><path d="M464 270v6m-3-3h6"/><path d="M581 318v6m-3-3h6"/><path d="M477 349v6m-3-3h6"/><path d="M556 277v6m-3-3h6"/><path d="M524 337v6m-3-3h6"/><path d="M557 281v6m-3-3h6"/><path d="M634 252v6m-3-3h6"/><path d="M587 313v6m-3-3h6"/><path d="M575 337v6m-3-3h6"/><path d="M467 331v6m-3-3h6"/><path d="M452 220v6m-3-3h6"/><path d="M430 218v6m-3-3h6"/><path d="M544 331v6m-3-3h6"/><path d="M621 235v6m-3-3h6"/><path d="M534 222v6m-3-3h6"/><path d="M480 283v6m-3-3h6"/><path d="M426 265v6m-3-3h6"/><path d="M468 256v6m-3-3h6"/><path d="M608 234v6m-3-3h6"/><path d="M451 215v6m-3-3h6"/><path d="M566 227v6m-3-3h6"/><path d="M511 230v6m-3-3h6"/><path d="M530 273v6m-3-3h6"/></g>
+          </g>
+          <path class="t-praia-lote" d="M672 206L770 207 782 370 690 366Z"/>
+          <g class="t-arvores t-arvores-praia"><path d="M723 321v6m-3-3h6"/><path d="M714 348v6m-3-3h6"/><path d="M742 307v6m-3-3h6"/><path d="M709 268v6m-3-3h6"/><path d="M696 341v6m-3-3h6"/><path d="M696 228v6m-3-3h6"/><path d="M703 261v6m-3-3h6"/><path d="M692 302v6m-3-3h6"/><path d="M722 271v6m-3-3h6"/><path d="M729 345v6m-3-3h6"/><path d="M728 277v6m-3-3h6"/><path d="M699 344v6m-3-3h6"/><path d="M738 288v6m-3-3h6"/><path d="M755 313v6m-3-3h6"/><path d="M723 353v6m-3-3h6"/><path d="M754 276v6m-3-3h6"/><path d="M726 316v6m-3-3h6"/><path d="M747 346v6m-3-3h6"/><path d="M729 357v6m-3-3h6"/><path d="M736 334v6m-3-3h6"/><path d="M722 229v6m-3-3h6"/><path d="M760 296v6m-3-3h6"/><path d="M737 273v6m-3-3h6"/><path d="M744 328v6m-3-3h6"/><path d="M726 280v6m-3-3h6"/><path d="M754 319v6m-3-3h6"/></g>
+          <path class="t-contorno" pathLength="1" d="M43 196L672 206 690 366 43 356Z"/>
+          <path class="t-contorno t-contorno-praia" pathLength="1" d="M672 206L770 207 782 370 690 366"/>
+          <!-- curso d'agua -->
+          <path class="t-rio" pathLength="1" d="M298 202C300 235 303 262 306 282 311 305 320 330 333 360"/>
+          <path class="t-rio-brilho" pathLength="1" d="M298 202C300 235 303 262 306 282 311 305 320 330 333 360"/>
+          <!-- servidao ate a praia -->
+          <path class="t-caminho" pathLength="1" d="M600 330C640 322 668 318 700 312 735 305 760 300 800 296"/>
+          <circle class="t-andante" r="4.5" cx="0" cy="0"/>
+          <g class="t-brotos"><g transform="translate(250 250) rotate(-20)"><path class="broto" style="--d:0" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(282 315) rotate(15)"><path class="broto" style="--d:0.1" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(340 230) rotate(-8)"><path class="broto" style="--d:0.2" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(368 300) rotate(22)"><path class="broto" style="--d:0.3" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(228 335) rotate(-30)"><path class="broto" style="--d:0.15" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(318 262) rotate(5)"><path class="broto" style="--d:0.25" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(390 335) rotate(30)"><path class="broto" style="--d:0.35" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g><g transform="translate(262 222) rotate(-12)"><path class="broto" style="--d:0.05" d="M0 0c-5-8-4-16 3-22 5 7 5 15-3 22zM0 0c-1-6 0-11 3-16"/></g></g>
+          <!-- rotulos -->
+          <text class="t-rua" x="22" y="276" transform="rotate(-90 22 276)" text-anchor="middle">Rua</text>
+          <text class="t-mar" x="816" y="288" transform="rotate(90 816 288)" text-anchor="middle">Praia de Santiago</text>
+          <g class="t-rotulo r-app"><text x="300" y="180" text-anchor="middle">APP · 3.108,33 m²</text></g>
+          <g class="t-rotulo r-setores"><text x="124" y="180" text-anchor="middle">Setor I</text><text x="540" y="180" text-anchor="middle">Setor II</text></g>
+          <g class="t-rotulo r-praia"><text x="728" y="392" text-anchor="middle">acesso à praia</text></g>
+        </svg>
+        <figcaption>Desenho sobre o levantamento planialtimétrico, sem escala · desenvolvimento CABE Arquitetos</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- 4b. implantacao proposta (masterplan da CABE, 09/12): a pagina comeca coberta de galhos que se abrem; depois a camera
        passeia pelo masterplan parada por parada (as paradas, com ponto e zoom, ficam no book.js; o texto do cartao vem da lista); com movimento
        reduzido fica a imagem inteira e a lista -->
