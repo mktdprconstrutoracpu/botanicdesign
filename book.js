@@ -201,6 +201,73 @@
     g3d.addEventListener('pointermove', function (e) { g3dMundo.style.setProperty('--ry', ((e.clientX / window.innerWidth - 0.5) * 5).toFixed(2) + 'deg'); g3dMundo.style.setProperty('--rx', ((0.5 - e.clientY / window.innerHeight) * 3).toFixed(2) + 'deg'); });
   }
 
+  // (09/12) linha d'agua: WebGL desenha a foto em cima e o reflexo embaixo; ondas suaves o tempo todo + ondas circulares onde o
+  // mouse ou o dedo passa (e de vez em quando sozinhas); a rolagem troca a distancia que boia e aproxima a paisagem
+  var agua = calmo ? null : $('.agua'), aguaGl = null, aguaVis = false, aguaQ = 0;
+  var aguaOndas = [], aguaT0 = performance.now(), aguaUltOnda = 0, aguaDist = agua ? $$('.agua-dist li', agua) : [], aguaPassos = agua ? $$('.agua-passos i', agua) : [], aguaIdx = 0;
+  var AGUA_FS = [
+    'precision highp float;',
+    'uniform sampler2D uTex; uniform vec2 uRes; uniform float uT, uH, uS, uV1, uIw, uIh; uniform vec3 uR[10];',
+    'varying vec2 vUv;',
+    'vec3 foto(vec2 p) { float x = (p.x - uRes.x * 0.5) / (uIw * uS) + 0.5; float v = uV1 - (uH * uRes.y - p.y) / (uIh * uS); return texture2D(uTex, vec2(clamp(x, 0.001, 0.999), clamp(v, 0.001, 0.999))).rgb; }',
+    'void main() {',
+    '  vec2 p = vec2(vUv.x * uRes.x, (1.0 - vUv.y) * uRes.y); float hy = uH * uRes.y;',
+    '  if (p.y < hy) { gl_FragColor = vec4(foto(p), 1.0); return; }',
+    '  float dy = p.y - hy, prof = dy / max(1.0, uRes.y - hy); vec2 off = vec2(0.0);',
+    '  off.x += sin(p.y * 0.09 + uT * 1.6) * 1.6 * (0.3 + prof) + sin(p.y * 0.031 - uT * 0.9 + p.x * 0.004) * 3.0 * prof;',
+    '  off.y += sin(p.x * 0.02 + uT * 1.1) * 1.4 * prof;',
+    '  for (int i = 0; i < 10; i++) { vec3 r = uR[i]; float age = uT - r.z; if (age < 0.0 || age > 4.5) continue;',
+    '    vec2 d = p - r.xy; float dist = length(d) + 0.001; float o = sin(dist * 0.085 - age * 6.5) * exp(-age * 0.85) * exp(-dist * 0.0055) * 16.0; off += (d / dist) * o; }',
+    '  vec2 q = vec2(p.x + off.x, hy - dy + off.y); q.y = min(q.y, hy - 1.0);',
+    '  vec3 c = foto(q); c = mix(c, vec3(0.17, 0.66, 0.64), 0.16 + prof * 0.24) * 0.97;',
+    '  float brilho = pow(max(0.0, sin(p.y * 0.16 + sin(p.x * 0.006 + uT * 0.6) * 3.0 + off.x * 0.3 - uT * 1.1)), 60.0) * 0.07 * (1.0 - prof);',
+    '  c += brilho; c = mix(c, vec3(0.98, 0.96, 0.92), smoothstep(7.0, 0.0, dy) * 0.45);',
+    '  gl_FragColor = vec4(c, 1.0);',
+    '}'].join('\n');
+  function aguaIniciar() {
+    var tela = $('.agua-tela', agua), foto = $('.agua-foto', agua), gl = tela.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) return;
+    function sombr(tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+    var vs = sombr(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 vUv; void main(){ vUv = a * 0.5 + 0.5; gl_Position = vec4(a, 0.0, 1.0); }'), fsh = sombr(gl.FRAGMENT_SHADER, AGUA_FS);
+    if (!vs || !fsh) return;
+    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fsh); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    var u = {}; ['uTex', 'uRes', 'uT', 'uH', 'uS', 'uV1', 'uIw', 'uIh', 'uR'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+    function carregou() { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto); aguaGl.pronta = true; agua.classList.add('gl'); }
+    aguaGl = { gl: gl, u: u, tela: tela, foto: foto, pronta: false };
+    if (foto.complete && foto.naturalWidth) carregou(); else foto.addEventListener('load', carregou);
+    function onda(e) { var r = tela.getBoundingClientRect(), y = e.clientY - r.top; if (y < r.height * aguaH()) return; var t = (performance.now() - aguaT0) / 1000;
+      if (t - aguaUltOnda < 0.07) return; aguaUltOnda = t; aguaOndas.push([e.clientX - r.left, y, t]); if (aguaOndas.length > 10) aguaOndas.shift(); }
+    tela.addEventListener('pointermove', onda); tela.addEventListener('pointerdown', onda);
+    requestAnimationFrame(aguaDesenha);
+  }
+  function aguaH() { return (window.innerWidth < 900 ? 0.5 : 0.56) - aguaQ * 0.05; }
+  function aguaDesenha() {
+    requestAnimationFrame(aguaDesenha);
+    if (!aguaVis || !aguaGl || !aguaGl.pronta) return;
+    var g = aguaGl.gl, u = aguaGl.u, W = aguaGl.tela.clientWidth, H = aguaGl.tela.clientHeight, dpr = Math.min(1.5, window.devicePixelRatio || 1), t = (performance.now() - aguaT0) / 1000;
+    if (aguaGl.tela.width !== Math.round(W * dpr)) { aguaGl.tela.width = Math.round(W * dpr); aguaGl.tela.height = Math.round(H * dpr); }
+    g.viewport(0, 0, aguaGl.tela.width, aguaGl.tela.height);
+    if (t - aguaUltOnda > 2.2) { aguaUltOnda = t; aguaOndas.push([W * (0.2 + Math.random() * 0.6), H * (aguaH() + 0.12 + Math.random() * 0.3), t]); if (aguaOndas.length > 10) aguaOndas.shift(); }
+    var iw = aguaGl.foto.naturalWidth, ih = aguaGl.foto.naturalHeight, hz = aguaH(), v1 = 0.5, s = Math.max(W / iw, hz * H / (v1 * ih)) * (1 + aguaQ * 0.08);
+    g.uniform2f(u.uRes, W, H); g.uniform1f(u.uT, t); g.uniform1f(u.uH, hz); g.uniform1f(u.uS, s); g.uniform1f(u.uV1, v1); g.uniform1f(u.uIw, iw); g.uniform1f(u.uIh, ih);
+    var arr = new Float32Array(30); for (var i = 0; i < 10; i++) { var o = aguaOndas[i] || [0, 0, -99]; arr[i * 3] = o[0]; arr[i * 3 + 1] = o[1]; arr[i * 3 + 2] = o[2]; }
+    g.uniform3fv(u.uR, arr); g.uniform1i(u.uTex, 0);
+    g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+  }
+  function aguaQuadro(H) {
+    var r = agua.getBoundingClientRect(); aguaVis = r.top < H && r.bottom > 0; if (r.top < H * 2 && !aguaGl) aguaIniciar(); if (!aguaVis) return;
+    aguaQ = Math.max(0, Math.min(1, -r.top / Math.max(1, agua.offsetHeight - H)));
+    agua.style.setProperty('--hz', (aguaH() * 100).toFixed(2) + '%');
+    var idx = Math.min(aguaDist.length - 1, Math.floor(aguaQ * aguaDist.length * 0.999));
+    if (idx !== aguaIdx) { aguaIdx = idx; aguaDist.forEach(function (li, i) { li.classList.toggle('agora', i === idx); }); aguaPassos.forEach(function (p, i) { p.classList.toggle('agora', i === idx); }); }
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -242,6 +309,7 @@
     if (viagem) cenasViagem(H);
     if (voo) vooQuadro(H);
     if (g3d) g3dQuadro(H);
+    if (agua) aguaQuadro(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));
