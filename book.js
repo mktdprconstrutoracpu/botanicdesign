@@ -15,7 +15,7 @@
 
   // capa em video: 1920 no computador, 960 no celular; com movimento reduzido fica so a imagem parada (poster)
   // (09/12) a espuma da passagem tambem e video: mesma regra
-  $$('.capa-video, .capa-espuma').forEach(function (video) {
+  $$('.capa-video').forEach(function (video) {
     if (calmo) return;
     video.src = window.innerWidth < 900 ? video.getAttribute('data-cel') : video.getAttribute('data-pc');
     var toca = function () { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); };
@@ -90,7 +90,8 @@
   function camera(q) {
     var W = window.innerWidth, H = window.innerHeight, IW = 1719, IH = 915, cel = W < 900;
     var cobre = Math.max(W / IW, H / IH), cabe = Math.min(W / IW, H / IH) * (cel ? 1 : 0.94);
-    var esc = function (p) { return p.z ? cobre * p.z * (cel ? 0.62 : 1) : cabe; };
+    // (09/12) sem zoom, a pedido dela: a escala nao muda; no celular a imagem fica com metade da tela de altura e so desliza
+    var fixa = cel ? H * 0.5 / IH : cabe, esc = function () { return fixa; };
     // trajeto de .2 a .94; em cada trecho a camera fica parada 40% do tempo
     var k = Math.max(0, Math.min(1, (q - 0.2) / 0.74)) * (PARADAS.length - 1), i = Math.min(PARADAS.length - 2, Math.floor(k)), t = k - i;
     t = Math.max(0, Math.min(1, (t - 0.4) / 0.6)); t = t * t * (3 - 2 * t);
@@ -99,7 +100,7 @@
     var tx = W / 2 - x * IW * s, ty = H / 2 - y * IH * s;
     // sem sobrar borda: se a imagem cobre a tela, prende nas bordas; se nao cobre, centra
     tx = IW * s >= W ? Math.min(0, Math.max(W - IW * s, tx)) : (W - IW * s) / 2;
-    ty = IH * s >= H ? Math.min(0, Math.max(H - IH * s, ty)) : (H - IH * s) / 2;
+    ty = IH * s >= H ? Math.min(0, Math.max(H - IH * s, ty)) : (H - IH * s) / 2 - (cel ? H * 0.08 : 0);
     impl.style.setProperty('--cx', tx.toFixed(1) + 'px'); impl.style.setProperty('--cy', ty.toFixed(1) + 'px'); impl.style.setProperty('--cs', s.toFixed(4));
     var j = t < 0.5 ? i : i + 1; if (!PARADAS[j] || !PARADAS[j].t) j = -1;
     impl.style.setProperty('--co', j >= 0 ? 1 : 0); impl.style.setProperty('--ao', j >= 0 && t < 0.05 || j >= 0 && t > 0.95 ? 1 : 0);
@@ -136,10 +137,6 @@
       capa.style.setProperty('--m1', (suave(lim(pc * 1.45)) * 0.62).toFixed(4));
       capa.style.setProperty('--m2', (suave(lim(pc * 1.25 - 0.08)) * 0.56).toFixed(4));
       capa.style.setProperty('--m3', (suave(lim(pc * 1.1 - 0.1)) * 0.5).toFixed(4));
-      // passagem pela copa: os galhos fecham (.15 a .6), a foto aerea entra por tras (.45 a .65) e os galhos se abrem (.62 a .97)
-      capa.style.setProperty('--f', suave(lim((pc - 0.15) / 0.45)).toFixed(4));
-      capa.style.setProperty('--fo', suave(lim((pc - 0.5) / 0.12)).toFixed(4));
-      capa.style.setProperty('--a', suave(lim((pc - 0.62) / 0.35)).toFixed(4));
     }
     // implantacao: comeca fechada nos galhos; abrem de .03 a .18 (ficam na beira, balancando) e o veu e o titulo saem
     if (impl) {

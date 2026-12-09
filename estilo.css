@@ -515,3 +515,13 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 
 /* a propria imagem ja traz o titulo, 'sem escala' e a CABE: a nota so aparece com movimento reduzido */
 @media (prefers-reduced-motion: no-preference) { .implanta-nota { display: none; } }
+
+/* (09/12) ajustes: a capa ficou sem galhos (o video travava); a implantacao sem zoom; o titulo sobre as folhas com luz de areia por tras */
+.capa-copa { display: none; }
+.implanta { height: 560vh; height: 560svh; }
+.implanta-abre { isolation: isolate; }
+.implanta-abre::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(980px, 130vw); height: min(560px, 80vh); transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(251, 242, 220, .97), rgba(251, 242, 220, .9) 45%, rgba(251, 242, 220, .55) 72%, rgba(251, 242, 220, 0)); }
+.implanta-abre .titulo-grande { color: var(--tinta); }
+.implanta-abre .rotulo { font-weight: 500; }
+.implanta-sub { color: var(--tinta); font-weight: 400; }
