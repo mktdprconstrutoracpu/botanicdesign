@@ -1008,3 +1008,15 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .vp-texto p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .vp, .vp img, .vp-texto { transition: none; } }
+
+/* (10/12) O terreno mais enxuto: legendas em etiquetas curtas; nota da data embaixo da planta */
+.tv-comp-legs { align-items: end; }
+.tv-leg-col h3 { font-size: clamp(26px, 2.4vw, 36px); }
+.tv-chips { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; font: 300 14px/1.3 var(--texto); color: rgba(251, 246, 236, .9); }
+.tv-chips li { display: inline-flex; align-items: center; gap: 9px; }
+.tv-chips .tv-amostra { margin-top: 0; }
+.tv-chips .am-agua { margin-top: 0; }
+.tv-leg-col:last-child .tv-chips { justify-content: flex-end; }
+.tv-comp-nota { flex-basis: 100%; margin-bottom: 6px; font: italic 300 13px/1.4 var(--texto); letter-spacing: 0; text-transform: none; color: rgba(251, 246, 236, .7); }
+@media (max-width: 899px) { .tv-leg-col:last-child .tv-chips { justify-content: flex-start; } }
+.tv-comp-rot { display: none; }
