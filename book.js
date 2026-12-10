@@ -304,6 +304,18 @@
     r.addEventListener('input', aplica); aplica();
   });
 
+  // (10/12) valores: so um painel aberto por vez; abre ao passar o mouse (computador), ao focar pelo teclado ou ao tocar
+  $$('.valores-paineis').forEach(function (grupo) {
+    var pains = $$('.vp', grupo), fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function abre(alvo) { pains.forEach(function (p) { var sim = p === alvo; p.classList.toggle('aberto', sim); p.setAttribute('aria-expanded', String(sim)); }); }
+    pains.forEach(function (p) {
+      if (fino) p.addEventListener('mouseenter', function () { abre(p); });
+      p.addEventListener('click', function () { abre(p); });
+      p.addEventListener('focus', function () { abre(p); });
+      p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(p); } });
+    });
+  });
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
