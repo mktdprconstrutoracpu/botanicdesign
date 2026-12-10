@@ -876,3 +876,7 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 /* (09/12) o vidro na mesma cor das pranchas (opacas, fundo #F8F1E4) para os textos finos nao ganharem contorno */
 .tv-papel { background: rgba(248, 241, 228, .97); }
 .tv-papel { background: #F8F1E4; }
+
+/* (09/12) pranchas em traco claro, direto sobre a foto: sem painel; veu um pouco mais fundo para o traco ler */
+.tv-papel { background: none; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tv::after { background: linear-gradient(180deg, rgba(12, 58, 56, .62) 0%, rgba(12, 58, 56, .48) 30%, rgba(12, 58, 56, .5) 70%, rgba(12, 58, 56, .64) 100%); }
