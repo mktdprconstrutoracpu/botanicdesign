@@ -880,3 +880,24 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 /* (09/12) pranchas em traco claro, direto sobre a foto: sem painel; veu um pouco mais fundo para o traco ler */
 .tv-papel { background: none; border: 0; box-shadow: none; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .tv::after { background: linear-gradient(180deg, rgba(12, 58, 56, .62) 0%, rgba(12, 58, 56, .48) 30%, rgba(12, 58, 56, .5) 70%, rgba(12, 58, 56, .64) 100%); }
+
+/* ---------- (10/12) pranchas em alta: legenda em texto do site, acima de cada planta ---------- */
+.tv-prancha .tv-leg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px 48px; align-items: end; margin: 0 0 22px; padding: 0 0 18px; border: 0; border-bottom: 1px solid rgba(251, 246, 236, .3); font: inherit; color: #FBF6EC; text-transform: none; letter-spacing: normal; }
+.tv-leg-cab h3 { margin: 0; font: 400 clamp(30px, 3vw, 44px)/1.05 var(--serif); color: #FBF6EC; }
+.tv-leg-cab p { margin: 8px 0 0; font: italic 300 14px/1.4 var(--texto); color: rgba(251, 246, 236, .82); }
+.tv-itens { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.tv-itens li { display: flex; align-items: flex-start; gap: 12px; font: 300 14.5px/1.45 var(--texto); color: rgba(251, 246, 236, .92); }
+.tv-itens b { font-weight: 500; color: #FBF6EC; }
+.tv-amostra { flex: none; width: 22px; height: 14px; margin-top: 3px; border-radius: 2px; border: 1px solid rgba(251, 246, 236, .85); }
+.am-terreno { background: rgba(232, 214, 178, .42); }
+.am-app { background: rgba(150, 196, 160, .85); }
+.am-agua { background: #40E0D6; border-color: #40E0D6; height: 6px; margin-top: 7px; }
+.am-praia { background: transparent; border-style: dashed; }
+.tv-prancha .tv-papel img { width: 100%; height: auto; }
+.tv-abrir { display: none; margin: 10px 0 0; font: 400 11px/1 var(--rotulo); letter-spacing: .2em; text-transform: lowercase; color: #CDEFE8; }
+@media (max-width: 899px) {
+  .tv-prancha .tv-leg { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .tv-itens li { font-size: 13.5px; }
+  .tv-abrir { display: block; }
+}
+.tv-prancha .tv-itens b { font: 500 1em/1.45 var(--texto); color: #FBF6EC; }
