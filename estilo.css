@@ -1209,3 +1209,8 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 
 /* (10/12) celular: a planta enche a altura e desliza de lado conforme a rolagem (--px vem do book.js) */
 @media (max-width: 899px) { .pr-casa img { object-fit: cover; object-position: var(--px, 0%) 50%; transform: none !important; transition: object-position .2s linear; } }
+
+/* (10/12) a planta cabe inteira na moldura em qualquer tela (o link ocupa a moldura toda; a imagem nao passa da altura) */
+.pr-casa a { position: absolute; inset: 0; width: auto; height: auto; }
+.pr-casa img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pr-casa { background: #EFE4D7; }
