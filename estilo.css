@@ -1145,3 +1145,8 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .pr-abas button b { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .pr-painel:not([hidden]) { animation: none; } }
+
+/* (10/12) a prancha das plantas ocupa a largura inteira da tela (borda a borda) */
+.plantas-reais { overflow-x: clip; }
+.pr-prancha { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; box-shadow: none; }
+.pr-prancha img { width: 100vw; }
