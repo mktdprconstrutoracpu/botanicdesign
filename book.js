@@ -316,6 +316,24 @@
     });
   });
 
+  // (10/12) as casas: troca de imagem so pela pessoa (setas, miniaturas, setas do teclado e deslize do dedo)
+  $$('.casas').forEach(function (sec) {
+    var cvs = $$('.cv', sec), cms = $$('.cm', sec), vit = $('.casas-vitrine', sec), atual = 0;
+    function mostra(n) {
+      atual = (n + cvs.length) % cvs.length;
+      cvs.forEach(function (c, i) { c.classList.toggle('ativo', i === atual); c.setAttribute('aria-hidden', String(i !== atual)); });
+      cms.forEach(function (m, i) { m.classList.toggle('ativo', i === atual); m.setAttribute('aria-pressed', String(i === atual)); });
+    }
+    $('.cv-ant', sec).addEventListener('click', function () { mostra(atual - 1); });
+    $('.cv-prox', sec).addEventListener('click', function () { mostra(atual + 1); });
+    cms.forEach(function (m, i) { m.addEventListener('click', function () { mostra(i); }); });
+    vit.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostra(atual - 1); if (e.key === 'ArrowRight') mostra(atual + 1); });
+    var x0 = null, y0 = null;
+    vit.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    vit.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) mostra(atual + (dx < 0 ? 1 : -1)); }, { passive: true });
+  });
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {

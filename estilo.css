@@ -1020,3 +1020,42 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 .tv-comp-nota { flex-basis: 100%; margin-bottom: 6px; font: italic 300 13px/1.4 var(--texto); letter-spacing: 0; text-transform: none; color: rgba(251, 246, 236, .7); }
 @media (max-width: 899px) { .tv-leg-col:last-child .tv-chips { justify-content: flex-start; } }
 .tv-comp-rot { display: none; }
+
+/* (10/12) a linha do comparador fica so dentro da planta (nao passa acima nem abaixo) */
+.tv-comp-linha { top: 0; bottom: 0; }
+.tv-comp-linha { top: 14.5%; bottom: 18.5%; }
+
+/* ---------- (10/12) 4c. as casas: uma imagem grande por vez, legenda curta, miniaturas ---------- */
+.casas { padding: clamp(90px, 11vw, 150px) 0 clamp(70px, 9vw, 120px); background: #D3D4BC; color: var(--tinta); overflow-x: clip; }
+.casas-cab { text-align: center; }
+.casas-cab .titulo-grande em { color: #4E6B52; }
+.casas-vitrine { position: relative; margin-top: clamp(40px, 5vw, 64px); touch-action: pan-y; }
+.cv { margin: 0; display: none; }
+.cv.ativo { display: block; animation: cvEntra .7s var(--mole); }
+@keyframes cvEntra { from { opacity: 0; } to { opacity: 1; } }
+.cv-foto { overflow: hidden; border-radius: 4px; box-shadow: 0 40px 80px -40px rgba(30, 42, 40, .45); }
+.cv-foto img { display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 1750 / 900; object-fit: cover; }
+.cv figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 22px; padding: 0; text-transform: none; letter-spacing: normal; font: inherit; color: var(--tinta); }
+.cv-num { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; color: rgba(30, 42, 40, .6); }
+.cv figcaption b { font: 400 clamp(26px, 2.6vw, 38px)/1.1 var(--serif); color: var(--tinta); }
+.cv-sub { flex-basis: 100%; font: 300 15px/1.4 var(--texto); color: rgba(30, 42, 40, .78); }
+.cv-seta { position: absolute; top: calc(50% - 60px); width: 52px; height: 52px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(251, 246, 236, .92); box-shadow: 0 10px 30px rgba(30, 42, 40, .25); transition: background .3s, transform .3s; }
+.cv-seta:hover { background: #fff; transform: scale(1.05); }
+.cv-seta:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.cv-seta svg { width: 22px; height: 22px; fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cv-ant { left: 18px; } .cv-prox { right: 18px; }
+.casas-mini { display: flex; gap: 12px; margin-top: 26px; }
+.cm { width: 108px; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 3px; overflow: hidden; cursor: pointer; opacity: .55; outline: 1px solid transparent; outline-offset: 3px; transition: opacity .3s, outline-color .3s; background: none; }
+.cm img { display: block; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.cm:hover { opacity: .85; }
+.cm.ativo { opacity: 1; outline-color: var(--tinta); }
+.cm:focus-visible { outline: 2px solid var(--tinta); }
+.casas-nota { margin: 22px 0 0; font: 400 11px/1 var(--rotulo); letter-spacing: .26em; text-transform: lowercase; color: rgba(30, 42, 40, .62); text-align: right; }
+@media (max-width: 899px) {
+  .cv-seta { width: 42px; height: 42px; top: calc(50% - 70px); }
+  .cv-ant { left: 10px; } .cv-prox { right: 10px; }
+  .cm { width: 30%; }
+  .cv-sub { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cv.ativo { animation: none; } }
