@@ -901,3 +901,47 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .tv-abrir { display: block; }
 }
 .tv-prancha .tv-itens b { font: 500 1em/1.45 var(--texto); color: #FBF6EC; }
+
+/* ---------- (10/12) O terreno: comparador arrastavel levantamento x APP ---------- */
+.tv-comp { margin-top: clamp(44px, 6vw, 80px); }
+.tv-comp-legs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; padding-bottom: 22px; border-bottom: 1px solid rgba(251, 246, 236, .3); }
+.tv-leg-col:last-child { text-align: right; }
+.tv-leg-col:last-child .tv-itens li { flex-direction: row-reverse; }
+.tv-comp-lado { margin: 0 0 8px; font: 400 11px/1 var(--rotulo); letter-spacing: .26em; text-transform: lowercase; color: #CDEFE8; }
+.tv-leg-col h3 { margin: 0; font: 400 clamp(28px, 2.8vw, 42px)/1.05 var(--serif); color: #FBF6EC; }
+.tv-comp-sub { margin: 8px 0 16px; font: italic 300 14px/1.4 var(--texto); color: rgba(251, 246, 236, .82); }
+.tv-comp .tv-itens b { font: 500 1em/1.45 var(--texto); color: #FBF6EC; }
+.tv-comp-area { position: relative; margin-top: 30px; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.tv-comp-a img, .tv-comp-b img { display: block; width: 100%; height: auto; max-width: none; pointer-events: none; }
+.tv-comp-b { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); -webkit-clip-path: inset(0 0 0 var(--pos)); }
+.tv-comp-linha { position: absolute; top: -14px; bottom: -14px; left: var(--pos); width: 0; pointer-events: none; }
+.tv-comp-linha::before { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 2px; background: linear-gradient(#FBF6EC, #FBF6EC) center / 2px 100% no-repeat; box-shadow: 0 0 18px rgba(6, 34, 33, .35); }
+.tv-comp-alca { position: absolute; left: -26px; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(251, 246, 236, .95); box-shadow: 0 10px 30px rgba(6, 34, 33, .35); }
+.tv-comp-alca i { width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.tv-comp-alca i:first-child { border-right: 8px solid var(--mar-fundo); }
+.tv-comp-alca i:last-child { border-left: 8px solid var(--mar-fundo); }
+.tv-comp-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y; }
+.tv-comp-range::-webkit-slider-thumb { -webkit-appearance: none; width: 64px; height: 400px; cursor: ew-resize; }
+.tv-comp-range::-moz-range-thumb { width: 64px; height: 400px; border: 0; cursor: ew-resize; }
+.tv-comp-range:focus-visible + * , .tv-comp-area:focus-within .tv-comp-alca { outline: 2px solid #CDEFE8; outline-offset: 3px; }
+.tv-comp-rot { position: absolute; top: -40px; font: 400 11px/1 var(--rotulo); letter-spacing: .26em; text-transform: lowercase; color: #CDEFE8; }
+.rot-a { left: 0; } .rot-b { right: 0; }
+/* etiquetas fixas sobre a planta */
+.tv-pinos { position: absolute; left: 0; right: 0; bottom: -46px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.tv-pinos li { position: absolute; left: var(--x); transform: translateX(-50%); padding-top: 14px; font: 400 11px/1 var(--rotulo); letter-spacing: .2em; text-transform: lowercase; color: #FBF6EC; white-space: nowrap; }
+.tv-pinos li::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 10px; background: rgba(251, 246, 236, .7); }
+.tv-pinos .pino-app { color: #BFEBC8; }
+.tv-comp-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 78px 0 0; font: 400 12px/1 var(--rotulo); letter-spacing: .16em; text-transform: lowercase; color: rgba(251, 246, 236, .6); }
+.tv-comp-links a { color: #CDEFE8; text-decoration: none; border-bottom: 1px solid rgba(205, 239, 232, .4); padding-bottom: 3px; }
+@media (max-width: 899px) {
+  .tv-comp-legs { grid-template-columns: minmax(0, 1fr); }
+  .tv-leg-col:last-child { text-align: left; }
+  .tv-leg-col:last-child .tv-itens li { flex-direction: row; }
+  .tv-comp-alca { width: 42px; height: 42px; left: -21px; margin-top: -21px; gap: 6px; }
+  .tv-pinos li { font-size: 9px; letter-spacing: .12em; }
+  .tv-pinos li:nth-child(odd) { bottom: auto; }
+}
+
+/* (10/12) as plantas sao transparentes: a da esquerda tambem e cortada na linha, para nao aparecer por baixo da APP */
+.tv-comp-a { clip-path: inset(0 calc(100% - var(--pos)) 0 0); -webkit-clip-path: inset(0 calc(100% - var(--pos)) 0 0); }

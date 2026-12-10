@@ -297,6 +297,13 @@
     }
   }
 
+  // (10/12) comparador do terreno: o range invisivel move a divisao (so quando a pessoa arrasta; nada anda sozinho)
+  $$('.tv-comp').forEach(function (cmp) {
+    var r = $('.tv-comp-range', cmp); if (!r) return;
+    function aplica() { cmp.style.setProperty('--pos', r.value + '%'); }
+    r.addEventListener('input', aplica); aplica();
+  });
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
