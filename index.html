@@ -380,27 +380,30 @@
       </div>
     </div>
     <div class="cont">
-      <div class="abas pr-abas" role="tablist" aria-label="Casas">
-        <button role="tab" aria-selected="true" aria-controls="pl-manaca" id="tab-manaca"><b>Casa Manacá</b><small>lotes 01 e 02</small></button>
-        <button role="tab" aria-selected="false" aria-controls="pl-cambuci" id="tab-cambuci" tabindex="-1"><b>Casa Cambucí</b><small>lotes 03, 04 e 05</small></button>
-        <button role="tab" aria-selected="false" aria-controls="pl-araca" id="tab-araca" tabindex="-1"><b>Casa Araçá</b><small>lotes 06 e 07</small></button>
+    </div>
+    <!-- (10/12) palco das plantas: presa na tela; a casa seguinte entra numa abertura circular pela rolagem; book.js -->
+    <div class="pr-palco">
+      <div class="pr-fixo">
+        <figure class="pr-casa ativo" data-i="0">
+          <a href="/fotos/planta-manaca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Manacá: abrir a planta em tamanho grande"><img src="/fotos/planta-manaca-900.webp?v=2" srcset="/fotos/planta-manaca-900.webp?v=2 900w, /fotos/planta-manaca.webp?v=2 1789w" sizes="100vw" width="1789" height="879" alt="Planta da Casa Manacá, lotes 01 e 02, sem escala: casa modelo com 346,48 m², 4 suítes e 3 a 6 vagas; pavimento superior com as suítes e térreo com piscina, deck, salas, cozinha e garagem." loading="lazy"></a>
+        </figure>
+        <figure class="pr-casa" data-i="1">
+          <a href="/fotos/planta-cambuci.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Cambucí: abrir a planta em tamanho grande"><img src="/fotos/planta-cambuci-900.webp?v=2" srcset="/fotos/planta-cambuci-900.webp?v=2 900w, /fotos/planta-cambuci.webp?v=2 1697w" sizes="100vw" width="1697" height="927" alt="Planta da Casa Cambucí, lotes 03, 04 e 05, sem escala: casa modelo com 281,36 m², 3 suítes e 3 a 4 vagas; pavimento superior com as suítes e terraço, e térreo com salas, cozinha, deck e piscina." loading="lazy"></a>
+        </figure>
+        <figure class="pr-casa" data-i="2">
+          <a href="/fotos/planta-araca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Araçá: abrir a planta em tamanho grande"><img src="/fotos/planta-araca-900.webp?v=2" srcset="/fotos/planta-araca-900.webp?v=2 900w, /fotos/planta-araca.webp?v=2 1710w" sizes="100vw" width="1710" height="920" alt="Planta da Casa Araçá, lotes 06 e 07, sem escala: casa de 293,50 m² e 320,60 m², 4 suítes e 3 a 4 vagas; térreo com piscina, deck, salas, cozinha e garagem, e pavimento superior com as suítes." loading="lazy"></a>
+        </figure>
+        <span class="pr-lupa" aria-hidden="true"></span>
+        <ol class="pr-indice">
+          <li><button type="button" data-i="0" aria-current="true"><span>01</span><b>Casa Manacá</b><small>lotes 01 e 02</small></button></li>
+          <li><button type="button" data-i="1"><span>02</span><b>Casa Cambucí</b><small>lotes 03, 04 e 05</small></button></li>
+          <li><button type="button" data-i="2"><span>03</span><b>Casa Araçá</b><small>lotes 06 e 07</small></button></li>
+        </ol>
+        <p class="pr-dica" aria-hidden="true">passe o mouse para ver de perto</p>
       </div>
-      <div class="pr-painel" id="pl-manaca" role="tabpanel" aria-labelledby="tab-manaca">
-        <a class="pr-prancha" href="/fotos/planta-manaca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Manacá: abrir a planta em tamanho grande">
-          <img src="/fotos/planta-manaca-900.webp?v=2" srcset="/fotos/planta-manaca-900.webp?v=2 900w, /fotos/planta-manaca.webp?v=2 1789w" sizes="(max-width: 899px) 96vw, 1180px" width="1789" height="879" alt="Planta da Casa Manacá, lotes 01 e 02, sem escala: casa modelo com 346,48 m², 4 suítes e 3 a 6 vagas; pavimento superior com as suítes e térreo com piscina, deck, salas, cozinha e garagem." loading="lazy">
-        </a>
-      </div>
-      <div class="pr-painel" id="pl-cambuci" role="tabpanel" aria-labelledby="tab-cambuci" hidden>
-        <a class="pr-prancha" href="/fotos/planta-cambuci.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Cambucí: abrir a planta em tamanho grande">
-          <img src="/fotos/planta-cambuci-900.webp?v=2" srcset="/fotos/planta-cambuci-900.webp?v=2 900w, /fotos/planta-cambuci.webp?v=2 1697w" sizes="(max-width: 899px) 96vw, 1180px" width="1697" height="927" alt="Planta da Casa Cambucí, lotes 03, 04 e 05, sem escala: casa modelo com 281,36 m², 3 suítes e 3 a 4 vagas; pavimento superior com as suítes e terraço, e térreo com salas, cozinha, deck e piscina." loading="lazy">
-        </a>
-      </div>
-      <div class="pr-painel" id="pl-araca" role="tabpanel" aria-labelledby="tab-araca" hidden>
-        <a class="pr-prancha" href="/fotos/planta-araca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Araçá: abrir a planta em tamanho grande">
-          <img src="/fotos/planta-araca-900.webp?v=2" srcset="/fotos/planta-araca-900.webp?v=2 900w, /fotos/planta-araca.webp?v=2 1710w" sizes="(max-width: 899px) 96vw, 1180px" width="1710" height="920" alt="Planta da Casa Araçá, lotes 06 e 07, sem escala: casa de 293,50 m² e 320,60 m², 4 suítes e 3 a 4 vagas; térreo com piscina, deck, salas, cozinha e garagem, e pavimento superior com as suítes." loading="lazy">
-        </a>
-      </div>
-      <p class="pr-nota">Plantas esquemáticas, sem escala · toque na planta para ampliar</p>
+    </div>
+    <div class="cont">
+      <p class="pr-nota">Plantas esquemáticas, sem escala</p>
     </div>
   </section>
 

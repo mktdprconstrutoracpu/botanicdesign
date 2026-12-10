@@ -1150,3 +1150,62 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 .plantas-reais { overflow-x: clip; }
 .pr-prancha { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; box-shadow: none; }
 .pr-prancha img { width: 100vw; }
+
+/* ---------- (10/12) plantas em palco imersivo ---------- */
+.pr-palco { position: relative; height: 360vh; height: 360svh; margin-top: clamp(30px, 4vw, 50px); }
+.pr-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #EFE4D7; }
+.pr-casa { position: absolute; inset: 64px 0 116px; margin: 0; display: grid; place-items: center; clip-path: circle(0% at 50% 50%); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1); }
+.pr-casa.visivel { clip-path: circle(120% at 50% 50%); }
+.pr-casa:nth-of-type(1) { z-index: 1; } .pr-casa:nth-of-type(2) { z-index: 2; } .pr-casa:nth-of-type(3) { z-index: 3; }
+.pr-casa a { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.pr-casa img { width: 100%; height: 100%; max-width: none; object-fit: contain; transform: scale(1.06); transition: transform 1.6s var(--mole); }
+.pr-casa.ativo img { transform: scale(1); }
+/* lupa (so no mouse) */
+.pr-lupa { position: absolute; z-index: 5; width: 230px; height: 230px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.7);
+  border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 20px 50px rgba(30, 42, 40, .35), inset 0 0 0 1px rgba(30, 42, 40, .15);
+  background-repeat: no-repeat; background-color: #EFE4D7; transition: opacity .25s, transform .3s var(--mole); }
+.pr-lupa.on { opacity: 1; transform: scale(1); }
+/* indice */
+.pr-indice { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 116px; margin: 0; padding: 0 clamp(16px, 4vw, 56px); list-style: none;
+  display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 48px); background: linear-gradient(0deg, #EFE4D7 70%, rgba(239, 228, 215, 0)); }
+.pr-indice button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: baseline; padding: 10px 6px; border: 0; background: none; cursor: pointer; text-align: left; color: var(--tinta); opacity: .42; transition: opacity .4s; }
+.pr-indice button:hover { opacity: .75; }
+.pr-indice button[aria-current="true"] { opacity: 1; }
+.pr-indice span { grid-row: 1 / 3; font: italic 400 clamp(26px, 2.6vw, 38px)/1 var(--serif); }
+.pr-indice b { font: 400 clamp(18px, 1.6vw, 24px)/1.1 var(--serif); }
+.pr-indice small { font: 400 10px/1.4 var(--rotulo); letter-spacing: .2em; color: var(--tinta-2); }
+.pr-indice button[aria-current="true"] b { border-bottom: 1px solid var(--tinta); }
+.pr-indice button:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
+.pr-dica { position: absolute; z-index: 6; top: 76px; right: clamp(16px, 4vw, 56px); margin: 0; font: 400 10px/1 var(--rotulo); letter-spacing: .26em; color: var(--tinta-2); opacity: .8; }
+.pr-nota { margin: 16px 0 0; }
+@media (hover: none), (pointer: coarse) { .pr-dica { display: none; } .pr-lupa { display: none; } }
+@media (max-width: 899px) {
+  .pr-casa { inset: 70px 0 150px; }
+  .pr-indice { height: 150px; flex-direction: column; justify-content: center; gap: 2px; }
+  .pr-indice button { grid-template-columns: 34px 1fr; padding: 4px 6px; width: 250px; }
+  .pr-indice span { font-size: 24px; }
+  .pr-indice b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-palco { height: auto; }
+  .pr-fixo { position: relative; height: auto; display: grid; gap: 30px; padding: 30px 0; }
+  .pr-casa { position: relative; inset: auto; clip-path: none !important; }
+  .pr-casa img { height: auto; transform: none; }
+  .pr-indice { position: static; height: auto; background: none; }
+}
+
+/* (10/12) a planta de baixo nao aparece fora da moldura; celular com indice compacto e planta maior */
+.pr-casa { overflow: hidden; }
+@media (max-width: 899px) {
+  .pr-casa { inset: 64px 0 96px; }
+  .pr-casa img { object-fit: contain; }
+  .pr-indice { height: 96px; flex-direction: row; justify-content: center; gap: 6px; padding: 0 10px; }
+  .pr-indice button { width: auto; grid-template-columns: auto; grid-template-rows: auto; padding: 8px 10px; justify-items: center; }
+  .pr-indice span { grid-row: auto; font-size: 26px; }
+  .pr-indice b, .pr-indice small { display: none; }
+  .pr-indice button[aria-current="true"] b { display: block; font-size: 13px; margin-top: 4px; white-space: nowrap; }
+  .pr-casa a::after { content: "toque para ampliar"; position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font: 400 10px/1 var(--rotulo); letter-spacing: .22em; color: var(--tinta-2); white-space: nowrap; }
+}
+
+/* (10/12) celular: a planta enche a altura e desliza de lado conforme a rolagem (--px vem do book.js) */
+@media (max-width: 899px) { .pr-casa img { object-fit: cover; object-position: var(--px, 0%) 50%; transform: none !important; transition: object-position .2s linear; } }

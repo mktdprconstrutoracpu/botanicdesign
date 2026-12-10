@@ -355,6 +355,47 @@
     if (abas.length) escolhe('a');
   });
 
+  // (10/12) palco das plantas: a rolagem escolhe a casa; a de cima entra numa abertura circular; indice pula; lupa no mouse
+  var prPalco = $('.pr-palco'), prAtual = -1;
+  if (prPalco) {
+    var prCasas = $$('.pr-casa', prPalco), prBotoes = $$('.pr-indice button', prPalco), prLupa = $('.pr-lupa', prPalco), prFixo = $('.pr-fixo', prPalco);
+    var prMostra = function (n) {
+      if (n === prAtual) return; prAtual = n;
+      prCasas.forEach(function (c, i) { c.classList.toggle('visivel', i <= n); c.classList.toggle('ativo', i === n); c.setAttribute('aria-hidden', String(i !== n)); });
+      prBotoes.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    var prQuadro = function () {
+      var r = prPalco.getBoundingClientRect(), H = window.innerHeight; if (r.bottom < 0 || r.top > H) return;
+      var q = Math.max(0, Math.min(0.9999, -r.top / Math.max(1, prPalco.offsetHeight - H)));
+      prMostra(calmo ? 0 : Math.floor(q * prCasas.length));
+      // no celular a planta desliza de lado dentro do trecho de cada casa
+      var seg = q * prCasas.length, local = seg - Math.floor(seg), t2 = Math.max(0, Math.min(1, (local - 0.12) / 0.76));
+      if (prCasas[prAtual]) prCasas[prAtual].style.setProperty('--px', (t2 * 100).toFixed(1) + '%');
+    };
+    if (calmo) prCasas.forEach(function (c) { c.classList.add('visivel'); });
+    window.addEventListener('scroll', prQuadro, { passive: true }); window.addEventListener('resize', prQuadro); prQuadro();
+    prBotoes.forEach(function (b, i) { b.addEventListener('click', function () {
+      var topo = prPalco.getBoundingClientRect().top + window.scrollY, curso = prPalco.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: topo + curso * (i + 0.5) / prCasas.length, behavior: calmo ? 'auto' : 'smooth' });
+    }); });
+    // lupa: so com mouse; mostra a planta ativa ampliada 2,4x no ponto do cursor
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      prFixo.addEventListener('mousemove', function (e) {
+        var c = prCasas[prAtual], img = c && $('img', c); if (!img || !img.naturalWidth) return;
+        var ri = img.getBoundingClientRect(), esc = Math.min(ri.width / img.naturalWidth, ri.height / img.naturalHeight);
+        var w = img.naturalWidth * esc, hh = img.naturalHeight * esc, ox = ri.left + (ri.width - w) / 2, oy = ri.top + (ri.height - hh) / 2;
+        var x = e.clientX - ox, y = e.clientY - oy, dentro = x >= 0 && y >= 0 && x <= w && y <= hh;
+        prLupa.classList.toggle('on', dentro); if (!dentro) return;
+        var rf = prFixo.getBoundingClientRect(), Z = 2.4, L = 230;
+        prLupa.style.left = (e.clientX - rf.left - L / 2) + 'px'; prLupa.style.top = (e.clientY - rf.top - L / 2) + 'px';
+        prLupa.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
+        prLupa.style.backgroundSize = (w * Z) + 'px ' + (hh * Z) + 'px';
+        prLupa.style.backgroundPosition = (-(x * Z - L / 2)) + 'px ' + (-(y * Z - L / 2)) + 'px';
+      });
+      prFixo.addEventListener('mouseleave', function () { prLupa.classList.remove('on'); });
+    }
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
