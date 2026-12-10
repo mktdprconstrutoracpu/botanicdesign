@@ -316,22 +316,43 @@
     });
   });
 
-  // (10/12) as casas: troca de imagem so pela pessoa (setas, miniaturas, setas do teclado e deslize do dedo)
+  // (10/12) as casas: carrossel em tela larga; troca so pela pessoa (setas, toque na imagem que espia, teclado, deslize)
   $$('.casas').forEach(function (sec) {
-    var cvs = $$('.cv', sec), cms = $$('.cm', sec), vit = $('.casas-vitrine', sec), atual = 0;
+    var ccs = $$('.cc', sec), barras = $$('.cc-barra i', sec), cont = $('.cc-cont b', sec), trilho = $('.cc-trilho', sec), quadro = $('.cc-quadro', sec), atual = 0;
+    if (!trilho) return;
     function mostra(n) {
-      atual = (n + cvs.length) % cvs.length;
-      cvs.forEach(function (c, i) { c.classList.toggle('ativo', i === atual); c.setAttribute('aria-hidden', String(i !== atual)); });
-      cms.forEach(function (m, i) { m.classList.toggle('ativo', i === atual); m.setAttribute('aria-pressed', String(i === atual)); });
+      atual = Math.max(0, Math.min(ccs.length - 1, n));
+      trilho.style.setProperty('--tx', (-ccs[atual].offsetLeft) + 'px');
+      ccs.forEach(function (c, i) { c.classList.toggle('ativo', i === atual); c.setAttribute('aria-hidden', String(i !== atual)); });
+      barras.forEach(function (x, i) { x.classList.toggle('ativo', i <= atual); });
+      cont.textContent = String(atual + 1).padStart(2, '0');
+      $('.cc-ant', sec).disabled = atual === 0; $('.cc-prox', sec).disabled = atual === ccs.length - 1;
     }
-    $('.cv-ant', sec).addEventListener('click', function () { mostra(atual - 1); });
-    $('.cv-prox', sec).addEventListener('click', function () { mostra(atual + 1); });
-    cms.forEach(function (m, i) { m.addEventListener('click', function () { mostra(i); }); });
-    vit.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostra(atual - 1); if (e.key === 'ArrowRight') mostra(atual + 1); });
+    $('.cc-ant', sec).addEventListener('click', function () { mostra(atual - 1); });
+    $('.cc-prox', sec).addEventListener('click', function () { mostra(atual + 1); });
+    ccs.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== atual) mostra(i); }); });
+    quadro.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostra(atual - 1); if (e.key === 'ArrowRight') mostra(atual + 1); });
     var x0 = null, y0 = null;
-    vit.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    vit.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    quadro.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    quadro.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) mostra(atual + (dx < 0 ? 1 : -1)); }, { passive: true });
+    window.addEventListener('resize', function () { mostra(atual); });
+    mostra(0);
+  });
+
+  // (10/12) O terreno: os titulos das legendas trocam a planta (sem linha arrastavel)
+  $$('.tv-comp').forEach(function (cmp) {
+    var abas = $$('.tv-leg-col[data-lado]', cmp), b = $('.tv-comp-b', cmp), a = $('.tv-comp-a', cmp);
+    function escolhe(lado) {
+      cmp.setAttribute('data-lado', lado);
+      abas.forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-lado') === lado)); });
+      if (b) b.setAttribute('aria-hidden', String(lado !== 'b')); if (a) a.setAttribute('aria-hidden', String(lado !== 'a'));
+    }
+    abas.forEach(function (t) {
+      t.addEventListener('click', function () { escolhe(t.getAttribute('data-lado')); });
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(t.getAttribute('data-lado')); } });
+    });
+    if (abas.length) escolhe('a');
   });
 
   // topo, progresso e galeria lateral

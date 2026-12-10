@@ -1059,3 +1059,61 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .cv-sub { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .cv.ativo { animation: none; } }
+
+/* (10/12) O terreno sem a linha arrastavel: os titulos sao abas; a planta troca inteira com fusao */
+.tv-comp-a, .tv-comp-b { clip-path: none !important; -webkit-clip-path: none !important; transition: opacity .7s ease; }
+.tv-comp[data-lado="a"] .tv-comp-b { opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+.tv-comp[data-lado="b"] .tv-comp-a { opacity: 0; }
+.tv-leg-col { cursor: pointer; opacity: .42; transition: opacity .4s; outline: none; }
+.tv-leg-col:hover { opacity: .75; }
+.tv-leg-col[aria-selected="true"] { opacity: 1; cursor: default; }
+.tv-leg-col h3 { display: inline-block; padding-bottom: 6px; border-bottom: 1px solid transparent; transition: border-color .4s; }
+.tv-leg-col[aria-selected="true"] h3 { border-bottom-color: rgba(251, 246, 236, .7); }
+.tv-leg-col:focus-visible h3 { outline: 2px solid #CDEFE8; outline-offset: 4px; }
+.tv-comp-area { touch-action: auto; }
+
+/* ---------- (10/12) casas: carrossel em tela larga com a proxima espiando ---------- */
+.cc-quadro { position: relative; margin-top: clamp(40px, 5vw, 64px); margin-right: calc(50% - 50vw); overflow: hidden; touch-action: pan-y; }
+.cc-trilho { display: flex; gap: clamp(14px, 2vw, 28px); transform: translateX(var(--tx, 0px)); transition: transform .9s var(--mole); }
+.cc { position: relative; flex: none; width: min(78vw, 1100px); margin: 0; border-radius: 6px; overflow: hidden; cursor: pointer;
+  opacity: .5; transform: scale(.94); transform-origin: left center; transition: opacity .8s, transform .9s var(--mole); box-shadow: 0 40px 80px -42px rgba(30, 42, 40, .5); }
+.cc.ativo { opacity: 1; transform: none; cursor: default; }
+.cc img { display: block; width: 100%; height: auto; aspect-ratio: 1750 / 900; object-fit: cover; max-width: none; transform: scale(1.04); transition: transform 1.4s var(--mole); }
+.cc.ativo img { transform: scale(1); }
+.cc-veu { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 40, 34, .62) 0%, rgba(10, 40, 34, .18) 32%, rgba(10, 40, 34, 0) 52%); pointer-events: none; }
+.cc figcaption { position: absolute; left: clamp(20px, 3vw, 44px); right: 20px; bottom: clamp(18px, 3vw, 40px); display: grid; gap: 6px; padding: 0; text-transform: none; letter-spacing: normal; font: inherit; color: #FBF6EC;
+  opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .8s var(--mole); }
+.cc.ativo figcaption { opacity: 1; transform: none; transition-delay: .3s; }
+.cc figcaption b { font: 400 clamp(30px, 3.6vw, 56px)/1.02 var(--serif); color: #FBF6EC; text-shadow: 0 2px 24px rgba(10, 40, 34, .35); }
+.cc figcaption span { font: 300 clamp(14px, 1.2vw, 17px)/1.4 var(--texto); color: rgba(251, 246, 236, .92); }
+.cc-controle { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); margin-top: 26px; }
+.cc-cont { margin: 0; display: flex; align-items: baseline; gap: 8px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cc-cont b { font: italic 400 clamp(34px, 3vw, 46px)/1 var(--serif); }
+.cc-cont span { font: 400 12px/1 var(--rotulo); letter-spacing: .2em; color: rgba(30, 42, 40, .6); }
+.cc-barra { flex: 1; display: flex; gap: 6px; }
+.cc-barra i { flex: 1; height: 2px; background: rgba(30, 42, 40, .18); transition: background .5s; }
+.cc-barra i.ativo { background: var(--tinta); }
+.cc-setas { display: flex; gap: 10px; }
+.cc-seta { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(30, 42, 40, .35); background: transparent; display: grid; place-items: center; cursor: pointer; transition: background .3s, border-color .3s; }
+.cc-seta:hover { background: var(--tinta); border-color: var(--tinta); }
+.cc-seta:hover svg { stroke: #FBF6EC; }
+.cc-seta:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.cc-seta svg { width: 20px; height: 20px; fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+@media (max-width: 899px) {
+  .cc { width: 86vw; }
+  .cc-seta { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .cc-trilho, .cc, .cc img, .cc figcaption { transition: none; } }
+.cc-seta:disabled { opacity: .3; cursor: default; }
+.cc-seta:disabled:hover { background: transparent; border-color: rgba(30, 42, 40, .35); }
+.cc-seta:disabled:hover svg { stroke: var(--tinta); }
+
+/* (10/12) celular: imagem mais alta e o titulo logo abaixo dela (sobre a imagem ficava grande demais) */
+@media (max-width: 899px) {
+  .cc { overflow: visible; box-shadow: none; border-radius: 0; }
+  .cc img { aspect-ratio: 4 / 3; border-radius: 6px; box-shadow: 0 30px 60px -36px rgba(30, 42, 40, .5); }
+  .cc-veu { display: none; }
+  .cc figcaption { position: static; margin-top: 16px; color: var(--tinta); }
+  .cc figcaption b { font-size: 28px; color: var(--tinta); text-shadow: none; }
+  .cc figcaption span { font-size: 14px; color: rgba(30, 42, 40, .78); }
+}
