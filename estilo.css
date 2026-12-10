@@ -1117,3 +1117,31 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .cc figcaption b { font-size: 28px; color: var(--tinta); text-shadow: none; }
   .cc figcaption span { font-size: 14px; color: rgba(30, 42, 40, .78); }
 }
+
+/* ---------- (10/12) 7. plantas reais: abertura com o passeio do parque, abas por casa, prancha grande ---------- */
+.plantas-reais { padding: 0 0 clamp(70px, 9vw, 120px); background: #F1E8DC; }
+.pr-abertura { position: relative; height: clamp(420px, 70vh, 720px); overflow: hidden; display: flex; align-items: flex-end; }
+.pr-abertura img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.pr-veu { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 40, 34, .62) 0%, rgba(10, 40, 34, .2) 40%, rgba(10, 40, 34, 0) 65%); }
+.pr-titulo { position: relative; padding-bottom: clamp(36px, 6vw, 72px); color: #FBF6EC; }
+.pr-titulo .rotulo { color: #CDEFE8; }
+.pr-titulo .titulo-grande { color: #FBF6EC; max-width: 16ch; }
+.pr-titulo .titulo-grande em { color: #DDF5EF; }
+.pr-abas { margin-top: clamp(36px, 5vw, 56px); gap: 12px; }
+.pr-abas button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 24px; border-radius: 6px; text-align: left; }
+.pr-abas button b { font: 400 22px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+.pr-abas button small { font: 400 11px/1 var(--rotulo); letter-spacing: .18em; opacity: .75; }
+.pr-painel { margin-top: 28px; }
+.pr-painel[hidden] { display: none; }
+.pr-painel:not([hidden]) { animation: prEntra .6s var(--mole); }
+@keyframes prEntra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pr-prancha { display: block; border-radius: 6px; overflow: hidden; cursor: zoom-in; box-shadow: 0 40px 80px -46px rgba(30, 42, 40, .5); }
+.pr-prancha img { display: block; width: 100%; height: auto; max-width: none; }
+.pr-prancha:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
+.pr-nota { margin: 18px 0 0; font: italic 300 13px/1.4 var(--texto); color: var(--tinta-2); }
+@media (max-width: 899px) {
+  .pr-abas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pr-abas button { flex: none; padding: 12px 18px; }
+  .pr-abas button b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .pr-painel:not([hidden]) { animation: none; } }
