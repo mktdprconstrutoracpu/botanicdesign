@@ -420,6 +420,24 @@
     };
   }
 
+  // (14/12) por perto: os pontos da Rio-Santos sao abas (setas do teclado tambem)
+  var pertoAbas = $$('.perto-ponto');
+  function pertoEscolhe(aba, foco) {
+    pertoAbas.forEach(function (x) {
+      var sim = x === aba; x.setAttribute('aria-selected', String(sim)); x.tabIndex = sim ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !sim;
+    });
+    if (foco) aba.focus();
+  }
+  pertoAbas.forEach(function (x, i) {
+    x.addEventListener('click', function () { pertoEscolhe(x); });
+    x.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault(); var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      pertoEscolhe(pertoAbas[(i + d + pertoAbas.length) % pertoAbas.length], true);
+    });
+  });
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
