@@ -385,6 +385,7 @@
       if (n === prAtual) return; prAtual = n;
       prCasas.forEach(function (c, i) { c.classList.toggle('visivel', i <= n); c.classList.toggle('ativo', i === n); c.setAttribute('aria-hidden', String(i !== n)); });
       prBotoes.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      $$('.pr-info', prPalco).forEach(function (p, i) { p.classList.toggle('ativo', i === n); });
     };
     var prQuadro = function () {
       var r = prPalco.getBoundingClientRect(), H = window.innerHeight; if (r.bottom < 0 || r.top > H) return;

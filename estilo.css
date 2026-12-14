@@ -1439,3 +1439,12 @@ body.menu-aberto { overflow: hidden; }
   .pr-casa img { inset: auto !important; left: 50% !important; top: 50% !important; width: calc(100cqh - 16px) !important; height: calc(100cqw - 20px) !important;
     object-fit: contain !important; object-position: 50% 50% !important; transform: translate(-50%, -50%) rotate(90deg) !important; transition: none !important; }
 }
+
+/* ---------- (14/12) celular: a planta usa a imagem propria (ja girada, sem texto gravado); dados da casa em texto ---------- */
+.pr-info { display: none; }
+@media (max-width: 899px) {
+  .pr-casa { inset: 112px 0 96px; }
+  .pr-casa img { inset: 0 !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; object-position: 50% 50% !important; object-fit: contain !important; }
+  .pr-info { position: absolute; z-index: 6; left: 16px; right: 16px; top: 70px; margin: 0; text-align: center; text-wrap: balance; font: 400 11px/1.45 var(--rotulo); letter-spacing: .1em; color: var(--tinta-2); opacity: 0; transition: opacity .5s; }
+  .pr-info.ativo { display: block; opacity: 1; }
+}
