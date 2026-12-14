@@ -438,6 +438,37 @@
     });
   });
 
+  // (14/12) menu do topo: o destaque turquesa vai para o capitulo em que a pessoa esta; no celular, menu em tela cheia
+  var navLinks = $$('.topo-nav a'), luz = $('.topo-luz'), cheioLinks = $$('.menu-cheio a'), capAtual = '';
+  var caps = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function capitulo() {
+    var linha = window.innerHeight * 0.4, id = '';
+    caps.forEach(function (s) { if (s && s.getBoundingClientRect().top <= linha) id = s.id; });
+    if (id === capAtual) return; capAtual = id;
+    navLinks.concat(cheioLinks).forEach(function (a) { var sim = a.getAttribute('href') === '#' + id; a.classList.toggle('ativo', sim); if (sim) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var ativo = navLinks.filter(function (a) { return a.classList.contains('ativo'); })[0];
+    if (!luz) return;
+    if (!ativo) { luz.style.setProperty('--lo', 0); return; }
+    luz.style.setProperty('--lx', ativo.offsetLeft + 'px'); luz.style.setProperty('--lw', ativo.offsetWidth + 'px'); luz.style.setProperty('--lo', 1);
+  }
+  window.addEventListener('scroll', capitulo, { passive: true });
+  window.addEventListener('resize', function () { capAtual = '#'; capitulo(); });
+  capitulo();
+  var cheio = $('.menu-cheio'), abre = $('.topo-abre');
+  if (cheio && abre) {
+    $$('li', cheio).forEach(function (li, i) { li.style.setProperty('--n', i); });
+    var menuAbre = function (sim) {
+      if (sim) { cheio.hidden = false; requestAnimationFrame(function () { cheio.classList.add('aberto'); }); }
+      else { cheio.classList.remove('aberto'); setTimeout(function () { if (!cheio.classList.contains('aberto')) cheio.hidden = true; }, 460); }
+      document.body.classList.toggle('menu-aberto', sim); abre.setAttribute('aria-expanded', String(sim));
+      if (sim) setTimeout(function () { $('.menu-fecha', cheio).focus(); }, 60); else abre.focus();
+    };
+    abre.addEventListener('click', function () { menuAbre(true); });
+    $('.menu-fecha', cheio).addEventListener('click', function () { menuAbre(false); });
+    cheioLinks.forEach(function (a) { a.addEventListener('click', function () { menuAbre(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cheio.classList.contains('aberto')) menuAbre(false); });
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {

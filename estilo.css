@@ -1301,3 +1301,39 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
   .perto-painel ul { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .perto-painel { animation: none; } }
+
+/* ---------- (14/12) menu do topo: pilula clara com o capitulo ativo ---------- */
+.topo-nav { position: relative; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(251, 242, 220, .68); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+  box-shadow: 0 0 0 1px rgba(30, 42, 40, .08), 0 14px 34px -22px rgba(30, 42, 40, .45); }
+.topo-nav a { z-index: 1; padding: 11px 17px; border-radius: 999px; color: var(--tinta); transition: color .4s; }
+.topo-nav a::after { display: none; }
+.topo-nav a:hover { color: var(--mar-fundo); }
+.topo-nav a.ativo { color: var(--tinta); }
+.topo-luz { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: var(--lw, 0px); border-radius: 999px; background: var(--mar-claro);
+  transform: translateX(var(--lx, 0px)); opacity: var(--lo, 0); transition: transform .7s var(--mole), width .7s var(--mole), opacity .4s; }
+.topo-abre { display: none; align-items: center; gap: 12px; padding: 12px 18px; border: 0; border-radius: 999px; cursor: pointer; color: var(--tinta);
+  background: rgba(251, 242, 220, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(30, 42, 40, .08);
+  font: 400 12px/1 var(--rotulo); letter-spacing: .24em; text-transform: lowercase; }
+.topo-abre i { position: relative; width: 18px; height: 7px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.topo-abre:focus-visible, .menu-fecha:focus-visible, .menu-cheio a:focus-visible { outline: 2px solid var(--mar-fundo); outline-offset: 3px; }
+/* tela cheia */
+.menu-cheio { position: fixed; z-index: 40; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: 22px clamp(20px, 6vw, 72px) 30px; background: var(--areia); color: var(--tinta);
+  opacity: 0; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
+.menu-cheio[hidden] { display: grid; }
+.menu-cheio.aberto { opacity: 1; visibility: visible; transition: opacity .45s; }
+.menu-fecha { justify-self: end; padding: 12px 18px; border: 1px solid rgba(30, 42, 40, .2); border-radius: 999px; background: none; cursor: pointer; color: var(--tinta); font: 400 12px/1 var(--rotulo); letter-spacing: .24em; }
+.menu-cheio ol { align-self: center; margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(4px, 1.4vh, 14px); }
+.menu-cheio li { transform: translateY(14px); opacity: 0; transition: transform .7s var(--mole), opacity .6s; transition-delay: calc(var(--n, 0) * 50ms); }
+.menu-cheio.aberto li { transform: none; opacity: 1; }
+.menu-cheio a { display: flex; align-items: baseline; gap: 16px; padding: 6px 0; text-decoration: none; font: italic 400 clamp(36px, 8.4vw, 64px)/1.05 var(--serif); }
+.menu-cheio a small { min-width: 2.2em; font: 400 11px/1 var(--rotulo); font-style: normal; letter-spacing: .2em; color: var(--tinta-2); }
+.menu-cheio a.ativo { color: var(--mar-fundo); }
+.menu-pe { margin: 0; font: 400 11px/1.5 var(--rotulo); letter-spacing: .2em; text-transform: lowercase; color: var(--tinta-2); }
+body.menu-aberto { overflow: hidden; }
+@media (max-width: 1279px) { .topo-aviso { display: none; } }
+@media (max-width: 1099px) {
+  .topo-nav { display: none; }
+  .topo-abre { display: inline-flex; }
+}
+@media (max-width: 899px) { .topo-aviso { display: none; } }
+@media (prefers-reduced-motion: reduce) { .topo-luz, .menu-cheio, .menu-cheio li { transition: none; } }

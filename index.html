@@ -27,10 +27,26 @@
 <header class="topo">
   <a class="topo-marca" href="#capa" aria-label="Botanic Design Collection, voltar ao início"></a>
   <nav class="topo-nav" aria-label="Capítulos">
+    <span class="topo-luz" aria-hidden="true"></span>
     <a href="#exclusividade">A praia</a><a href="#costa">Costa Sul</a><a href="#projeto">O projeto</a><a href="#implantacao">Implantação</a><a href="#plantas">Plantas</a><a href="#perto">Por perto</a><a href="#ficha">Ficha</a>
   </nav>
   <span class="topo-aviso">Pré-lançamento · ilustrativo</span>
+  <button type="button" class="topo-abre" aria-expanded="false" aria-controls="menuCheio"><span>menu</span><i aria-hidden="true"></i></button>
 </header>
+<!-- (14/12) menu em tela cheia (celular e telas estreitas); fora do .topo, que tem backdrop-filter -->
+<nav class="menu-cheio" id="menuCheio" aria-label="Capítulos" hidden>
+  <button type="button" class="menu-fecha">fechar</button>
+  <ol>
+    <li><a href="#exclusividade"><small>01</small>A praia</a></li>
+    <li><a href="#costa"><small>02</small>Costa Sul</a></li>
+    <li><a href="#projeto"><small>03</small>O projeto</a></li>
+    <li><a href="#implantacao"><small>04</small>Implantação</a></li>
+    <li><a href="#plantas"><small>05</small>Plantas</a></li>
+    <li><a href="#perto"><small>06</small>Por perto</a></li>
+    <li><a href="#ficha"><small>07</small>Ficha</a></li>
+  </ol>
+  <p class="menu-pe">Botanic Design Collection · Praia de Santiago</p>
+</nav>
 <div class="progresso" aria-hidden="true"><span></span></div>
 
 <main>
