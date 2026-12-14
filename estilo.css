@@ -293,6 +293,8 @@ figcaption { font: 400 11px/1 var(--rotulo); letter-spacing: .24em; text-transfo
 /* veu caqui do lado do texto (no celular, de baixo) */
 .exclu-veu { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(214, 211, 184, 0) 0%, rgba(214, 211, 184, 0) 44%, rgba(214, 211, 184, .72) 62%, rgba(214, 211, 184, .9) 100%); opacity: calc(.35 + var(--q, 0) * 4); }
 .exclu-txt { position: relative; z-index: 2; display: grid; justify-items: start; padding-left: 52%; }
+/* (14/12) em tela larga os 52% (da largura da tela) empurravam o titulo para fora da borda: limite para caber sempre */
+@media (min-width: 900px) { .exclu-txt { padding-left: min(52%, calc(50% - 20px)); } }
 .exclu-rot { opacity: calc(var(--q, 0) * 10); }
 .exclu-titulo { margin: 14px 0 0; font: italic 400 clamp(60px, 7.6vw, 116px)/1 var(--serif); letter-spacing: -.01em; color: var(--tinta);
   opacity: calc(var(--q, 0) * 8); transform: translateY(calc((1 - min(1, var(--q, 0) * 8)) * 40px)); }
