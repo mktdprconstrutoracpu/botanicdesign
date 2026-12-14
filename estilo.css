@@ -1378,3 +1378,38 @@ body.menu-aberto { overflow: hidden; }
   .amb-leg b { font: italic 400 26px/1 var(--serif); }
   .amb-leg small, .amb-leg span { font: 400 11px/1.4 var(--rotulo); letter-spacing: .2em; color: var(--tinta-2); }
 }
+
+/* ---------- (14/12) 8. interiores em editorial de hotel (substitui as portas de vidro) ---------- */
+.hotel { background: var(--areia); }
+.hotel-abertura { padding: clamp(80px, 10vw, 140px) 0 clamp(36px, 5vw, 60px); }
+.hotel-palco { position: relative; height: calc(var(--n) * 75vh + 100vh); height: calc(var(--n) * 75svh + 100svh); }
+.hotel-fixa { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); background: var(--areia); }
+.hotel-txt { position: relative; }
+.ht { position: absolute; left: clamp(20px, 6vw, 88px); right: clamp(20px, 4vw, 56px); top: 50%; transform: translateY(calc(-50% + 16px)); opacity: 0; transition: opacity .6s, transform .9s var(--mole); }
+.ht.agora { opacity: 1; transform: translateY(-50%); transition-delay: .15s; }
+.ht small { display: block; font: 400 12px/1 var(--rotulo); letter-spacing: .24em; color: var(--mar-fundo); }
+.ht small span { color: var(--tinta-2); }
+.ht h3 { margin: 26px 0 0; font: 400 clamp(44px, 4.6vw, 72px)/1 var(--serif); letter-spacing: -.01em; color: var(--tinta); }
+.ht p { max-width: 30ch; margin: 22px 0 0; font: italic 400 clamp(19px, 1.6vw, 23px)/1.45 var(--serif); color: var(--tinta-2); }
+.hotel-fotos { position: relative; overflow: hidden; }
+.hf { position: absolute; inset: 0; margin: 0; overflow: hidden; clip-path: inset(var(--c, 100%) 0 0 0); }
+.hf[data-i="0"] { --c: 0%; }
+.hf img { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(var(--z, 1.1)); will-change: transform; }
+.hotel-nota { margin: 18px auto 0; padding-bottom: clamp(40px, 6vw, 80px); font: italic 300 13px/1.4 var(--texto); color: var(--tinta-2); }
+@media (max-width: 899px) {
+  .hotel-palco { height: calc(var(--n) * 65vh + 100vh); height: calc(var(--n) * 65svh + 100svh); }
+  .hotel-fixa { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .hotel-fotos { grid-row: 1; }
+  .hotel-txt { grid-row: 2; height: 200px; }
+  .ht { left: 16px; right: 16px; }
+  .ht h3 { margin-top: 14px; font-size: 38px; }
+  .ht p { margin-top: 12px; font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotel-palco { height: auto; }
+  .hotel-fixa { position: relative; height: auto; display: block; }
+  .hotel-txt { display: none; }
+  .hotel-fotos { display: grid; gap: 16px; }
+  .hf { position: relative; height: 70svh; clip-path: none; }
+  .hf img { transform: none; }
+}

@@ -491,6 +491,26 @@
     };
   }
 
+  // (14/12) interiores em editorial de hotel: a proxima foto sobe por cima (recorte de baixo para cima) e o texto troca junto
+  var hotel = calmo ? null : $('.hotel-palco'), hAtual = 0;
+  if (hotel) {
+    var hfs = $$('.hf', hotel), hts = $$('.ht', hotel);
+    var lh = function (v) { return Math.max(0, Math.min(1, v)); }, sh = function (x) { return x * x * (3 - 2 * x); };
+    var hotelQuadro = function (H) {
+      var r = hotel.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+      var q = lh(-r.top / Math.max(1, hotel.offsetHeight - H)), s = q * (hfs.length - 1) * 1.06, atual = 0;
+      hfs.forEach(function (f, i) {
+        if (i === 0) { f.style.setProperty('--z', (1.1 - 0.1 * sh(lh(s))).toFixed(4)); return; }
+        var sub = sh(lh((s - (i - 1) - 0.12) / 0.76));
+        f.style.setProperty('--c', ((1 - sub) * 100).toFixed(2) + '%');
+        f.style.setProperty('--z', (1.1 - 0.1 * sub).toFixed(4));
+        if (sub > 0.5) atual = i;
+      });
+      if (atual === hAtual) return; hAtual = atual;
+      hts.forEach(function (t, i) { t.classList.toggle('agora', i === atual); });
+    };
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -535,6 +555,7 @@
     if (agua) aguaQuadro(H);
     if (terreno) terQuadro(H);
     if (portas) portasQuadro(H);
+    if (hotel) hotelQuadro(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));
