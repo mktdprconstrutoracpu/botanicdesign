@@ -458,19 +458,29 @@
   </section>
 
 
-  <!-- 8. interiores: mosaico -->
-  <section class="interiores" id="interiores" aria-labelledby="titulo-interiores">
-    <div class="cont">
+  <!-- 8. (14/12) interiores em portas de vidro: as imagens das casas, uma por vez em tela cheia; cada ambiente chega atras
+       de duas folhas de vidro fosco que correm para os lados com a rolagem (book.js); substitui o mosaico antigo -->
+  <section class="portas" id="interiores" aria-labelledby="titulo-interiores">
+    <div class="cont portas-abertura">
       <p class="rotulo" data-mare>Interiores</p>
-      <h2 id="titulo-interiores" class="titulo-grande" data-mare>Linho, madeira e <em>luz de praia</em>.</h2>
-      <div class="mosaico">
-        <figure class="m-a" data-mare><img src="/fotos/living-amplo-900.webp" srcset="/fotos/living-amplo-900.webp 900w, /fotos/living-amplo.webp 1920w" sizes="(max-width: 899px) 92vw, 58vw" alt="Living amplo aberto para a varanda" loading="lazy"><figcaption>Living integrado</figcaption></figure>
-        <figure class="m-b" data-mare><img src="/fotos/suite-chapeu-900.webp" alt="Cama com chapéu de palha e almofadas" loading="lazy"><figcaption>Suíte</figcaption></figure>
-        <figure class="m-c" data-mare><img src="/fotos/jantar-900.webp" alt="Mesa de jantar clara" loading="lazy"><figcaption>Jantar</figcaption></figure>
-        <figure class="m-d" data-mare><img src="/fotos/living-mar-900.webp" srcset="/fotos/living-mar-900.webp 900w, /fotos/living-mar.webp 1920w" sizes="(max-width: 899px) 92vw, 40vw" alt="Sala com vista para o mar" loading="lazy"><figcaption>Vista para o mar</figcaption></figure>
-        <figure class="m-e" data-mare><img src="/fotos/suite-boutique-900.webp" alt="Suíte com cabeceira de palhinha" loading="lazy"><figcaption>Suíte principal</figcaption></figure>
+      <h2 id="titulo-interiores" class="titulo-grande" data-mare>A casa por dentro, <em>aberta para o jardim</em>.</h2>
+    </div>
+    <div class="portas-palco" style="--n: 10">
+      <div class="portas-fixa">
+        <figure class="amb" data-i="0"><img class="amb-img" src="/fotos/casa-chegada-900.webp" srcset="/fotos/casa-chegada-900.webp 900w, /fotos/casa-chegada.webp 1920w" sizes="100vw" alt="Casa térrea com portas de vidro abertas para o deck, a piscina e o gramado, ao entardecer" style="object-position: 50% 50%"><figcaption class="amb-leg"><small>01 / 10</small><b>A chegada</b><span>Casa térrea com piscina e jardim</span></figcaption></figure>
+        <figure class="amb" data-i="1"><img class="amb-img" src="/fotos/casa-living-piscina-900.webp" srcset="/fotos/casa-living-piscina-900.webp 900w, /fotos/casa-living-piscina.webp 1920w" sizes="100vw" alt="Living com sofá claro e mesa de jantar ao lado das portas de vidro abertas para a piscina" style="object-position: 50% 50%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>02 / 10</small><b>Living e jantar</b><span>Integrados à piscina pelas portas de correr</span></figcaption></figure>
+        <figure class="amb" data-i="2"><img class="amb-img" src="/fotos/casa-sala-900.webp" srcset="/fotos/casa-sala-900.webp 900w, /fotos/casa-sala.webp 1920w" sizes="100vw" alt="Sala de estar com painéis ripados de madeira, sofá em linho e a sala de jantar aberta para o jardim" style="object-position: 50% 50%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>03 / 10</small><b>Sala de estar</b><span>Madeira, linho e o jardim ao fundo</span></figcaption></figure>
+        <figure class="amb" data-i="3"><img class="amb-img" src="/fotos/casa-jantar-cozinha-900.webp" srcset="/fotos/casa-jantar-cozinha-900.webp 900w, /fotos/casa-jantar-cozinha.webp 1920w" sizes="100vw" alt="Sala de jantar com pendentes dourados e cozinha com ilha em pedra ao fundo" style="object-position: 50% 62%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>04 / 10</small><b>Jantar e cozinha</b><span>Ilha em pedra e pendentes dourados</span></figcaption></figure>
+        <figure class="amb" data-i="4"><img class="amb-img" src="/fotos/casa-cozinha-900.webp" srcset="/fotos/casa-cozinha-900.webp 900w, /fotos/casa-cozinha.webp 1920w" sizes="100vw" alt="Cozinha em L com marcenaria clara, bancada em pedra e cristaleira iluminada" style="object-position: 50% 55%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>05 / 10</small><b>Cozinha</b><span>Marcenaria em tons de areia</span></figcaption></figure>
+        <figure class="amb" data-i="5"><img class="amb-img" src="/fotos/casa-suite-jardim-900.webp" srcset="/fotos/casa-suite-jardim-900.webp 900w, /fotos/casa-suite-jardim.webp 1920w" sizes="100vw" alt="Suíte com cabeceira estofada, painéis de madeira e janela para o jardim" style="object-position: 50% 58%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>06 / 10</small><b>Suíte</b><span>Janela inteira para o jardim</span></figcaption></figure>
+        <figure class="amb" data-i="6"><img class="amb-img" src="/fotos/casa-suite-900.webp" srcset="/fotos/casa-suite-900.webp 900w, /fotos/casa-suite.webp 1920w" sizes="100vw" alt="Suíte com roupa de cama clara, quadros em tons de areia e cortinas de linho" style="object-position: 50% 50%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>07 / 10</small><b>Suíte</b><span>Luz indireta e cortinas de linho</span></figcaption></figure>
+        <figure class="amb" data-i="7"><img class="amb-img" src="/fotos/casa-deck-900.webp" srcset="/fotos/casa-deck-900.webp 900w, /fotos/casa-deck.webp 1920w" sizes="100vw" alt="Deck de madeira com espreguiçadeiras ao lado da piscina e do jardim iluminado" style="object-position: 50% 55%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>08 / 10</small><b>Deck e piscina</b><span>Espreguiçadeiras e jardim iluminado</span></figcaption></figure>
+        <figure class="amb" data-i="8"><img class="amb-img" src="/fotos/casa-piscina-900.webp" srcset="/fotos/casa-piscina-900.webp 900w, /fotos/casa-piscina.webp 1920w" sizes="100vw" alt="Piscina de pastilhas verde-água com deck de madeira, espreguiçadeiras e palmeiras" style="object-position: 50% 60%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>09 / 10</small><b>Piscina</b><span>Pastilhas verde-água entre as palmeiras</span></figcaption></figure>
+        <figure class="amb" data-i="9"><img class="amb-img" src="/fotos/casa-entardecer-900.webp" srcset="/fotos/casa-entardecer-900.webp 900w, /fotos/casa-entardecer.webp 1920w" sizes="100vw" alt="Casa de dois pavimentos com fachada em madeira, piscina e deck iluminados ao entardecer" style="object-position: 50% 50%" loading="lazy"><span class="folha fe" aria-hidden="true"></span><span class="folha fd" aria-hidden="true"></span><figcaption class="amb-leg"><small>10 / 10</small><b>Ao entardecer</b><span>A casa de dois pavimentos</span></figcaption></figure>
+        <p class="portas-leg" aria-hidden="true"><small>01 / 10</small><b>A chegada</b><span>Casa térrea com piscina e jardim</span></p>
       </div>
     </div>
+    <p class="cont portas-nota">Imagens ilustrativas.</p>
   </section>
 
   <!-- 9. ficha tecnica e contato -->

@@ -469,6 +469,28 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cheio.classList.contains('aberto')) menuAbre(false); });
   }
 
+  // (14/12) interiores em portas de vidro: cada ambiente aparece fosco atras das folhas (a) e as folhas abrem (o)
+  var portas = calmo ? null : $('.portas-palco'), pAtual = 0, pTroca = 0;
+  if (portas) {
+    var ambs = $$('.amb', portas), pLeg = $('.portas-leg', portas);
+    var lp = function (v) { return Math.max(0, Math.min(1, v)); }, sp = function (x) { return x * x * (3 - 2 * x); };
+    var portasQuadro = function (H) {
+      var r = portas.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+      var q = lp(-r.top / Math.max(1, portas.offsetHeight - H)), s = q * (ambs.length - 1) * 1.06, atual = 0;
+      ambs.forEach(function (am, i) {
+        if (i === 0) { am.style.setProperty('--z', (1.07 - 0.07 * sp(lp(s))).toFixed(4)); return; }
+        var t = lp(s - (i - 1)), al = sp(lp(t / 0.28)), o = sp(lp((t - 0.32) / 0.58));
+        am.style.setProperty('--a', al.toFixed(3)); am.style.setProperty('--v', al > 0 ? 'visible' : 'hidden');
+        am.style.setProperty('--o', o.toFixed(4)); am.style.setProperty('--z', (1.07 - 0.07 * o).toFixed(4));
+        if (o > 0.5) atual = i;
+      });
+      if (atual === pAtual) return; pAtual = atual;
+      var cap = $('.amb-leg', ambs[atual]);
+      clearTimeout(pTroca); pLeg.classList.add('troca');
+      pTroca = setTimeout(function () { pLeg.innerHTML = cap.innerHTML; pLeg.classList.remove('troca'); }, 260);
+    };
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -512,6 +534,7 @@
     if (g3d) g3dQuadro(H);
     if (agua) aguaQuadro(H);
     if (terreno) terQuadro(H);
+    if (portas) portasQuadro(H);
     if (gal && trilho && !calmo) {
       var r = gal.getBoundingClientRect(), curso = gal.offsetHeight - H;
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));
