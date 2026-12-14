@@ -396,6 +396,30 @@
     }
   }
 
+  // (14/12) a vida aqui em filme panoramico: a foto anda mais devagar que o quadro; legenda e contador do quadro do meio
+  var filme = $('.galeria.filme'), filmeAtual = -1;
+  if (filme) {
+    var fqs = $$('.fq', filme), fLeg = $('.filme-leg', filme), fCont = $('.filme-cont b', filme), fLinha = $('.filme-linha', filme), fTroca = 0;
+    var filmeQuadro = function (p) {
+      var W = window.innerWidth, meio = W / 2, melhor = 0, dist = 1e9;
+      fqs.forEach(function (f, i) {
+        var rf = f.getBoundingClientRect(), c = rf.left + rf.width / 2;
+        // de -8% a +8% da largura da foto, ao contrario do movimento: a foto parece mais longe que o quadro
+        var d = Math.max(-1, Math.min(1, (c - meio) / W));
+        f.firstElementChild.style.setProperty('--px', (d * 8).toFixed(2) + '%');
+        if (Math.abs(c - meio) < dist) { dist = Math.abs(c - meio); melhor = i; }
+      });
+      fLinha.style.setProperty('--fp', p.toFixed(4));
+      if (melhor === filmeAtual) return;
+      filmeAtual = melhor;
+      fqs.forEach(function (f, i) { f.classList.toggle('agora', i === melhor); });
+      fCont.textContent = String(melhor + 1).padStart(2, '0');
+      var cap = $('figcaption', fqs[melhor]);
+      clearTimeout(fTroca); fLeg.classList.add('troca');
+      fTroca = setTimeout(function () { fLeg.innerHTML = cap.innerHTML; fLeg.classList.remove('troca'); }, 260);
+    };
+  }
+
   // topo, progresso e galeria lateral
   var capa = calmo ? null : $('.capa'), topo = $('.topo'), barra = $('.progresso'), gal = $('.galeria'), trilho = $('.galeria-trilho'), ultimoY = 0, pedido = false;
   function quadro() {
@@ -444,6 +468,7 @@
       var p = Math.max(0, Math.min(1, -r.top / Math.max(1, curso)));
       var falta = trilho.scrollWidth - window.innerWidth;
       trilho.style.setProperty('--gx', (-p * Math.max(0, falta)).toFixed(1) + 'px');
+      if (filme) filmeQuadro(p);
     }
   }
   window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });

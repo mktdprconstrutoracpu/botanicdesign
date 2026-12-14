@@ -407,17 +407,23 @@
     </div>
   </section>
 
-  <!-- 5. galeria horizontal: rola de lado com a rolagem -->
-  <section class="galeria" id="galeria" aria-label="Galeria">
+  <!-- 5. (14/12) galeria em filme panoramico: quadros da altura da tela correm de lado com a rolagem; a foto anda mais
+       devagar que o quadro (profundidade); faixa clara embaixo com uma legenda por vez, contador e linha de progresso -->
+  <section class="galeria filme" id="galeria" aria-label="A vida aqui">
     <div class="galeria-fixa">
-      <p class="rotulo galeria-rot">A vida aqui</p>
       <div class="galeria-trilho">
-        <figure><img src="/fotos/piscina-infinita-900.webp" srcset="/fotos/piscina-infinita-900.webp 900w, /fotos/piscina-infinita.webp 1920w" sizes="70vw" alt="Piscina de borda infinita sobre o mar" loading="lazy"><figcaption><b>Piscina de borda infinita</b><span>Deck com vista para a enseada</span></figcaption></figure>
-        <figure><img src="/fotos/praia-areia-900.webp" srcset="/fotos/praia-areia-900.webp 900w, /fotos/praia-areia.webp 1920w" sizes="70vw" alt="Areia clara e mar verde-água vistos de cima" loading="lazy"><figcaption><b>A areia a 80 metros</b><span>Praia de Santiago</span></figcaption></figure>
-        <figure><img src="/fotos/piscina-folhas-900.webp" srcset="/fotos/piscina-folhas-900.webp 900w, /fotos/piscina-folhas.webp 1920w" sizes="70vw" alt="Piscina emoldurada por folhagens" loading="lazy"><figcaption><b>Jardim e água</b><span>Paisagismo tropical</span></figcaption></figure>
-        <figure><img src="/fotos/fachada-praia-900.webp" srcset="/fotos/fachada-praia-900.webp 900w, /fotos/fachada-praia.webp 1920w" sizes="70vw" alt="Residências brancas entre coqueiros" loading="lazy"><figcaption><b>Arquitetura leve</b><span>Varandas abertas para o mar</span></figcaption></figure>
-        <figure><img src="/fotos/piscina-por-do-sol-900.webp" srcset="/fotos/piscina-por-do-sol-900.webp 900w, /fotos/piscina-por-do-sol.webp 1920w" sizes="70vw" alt="Piscina ao pôr do sol" loading="lazy"><figcaption><b>Fim de tarde</b><span>Lounge com fire pit</span></figcaption></figure>
-        <figure><img src="/fotos/praia-ondas-900.webp" srcset="/fotos/praia-ondas-900.webp 900w, /fotos/praia-ondas.webp 1920w" sizes="70vw" alt="Ondas sobre a areia vistas de cima" loading="lazy"><figcaption><b>O mar como trilha</b><span>Litoral Norte de São Paulo</span></figcaption></figure>
+        <figure class="fq" data-i="0"><div class="fq-img"><img src="/fotos/piscina-infinita-900.webp" srcset="/fotos/piscina-infinita-900.webp 900w, /fotos/piscina-infinita.webp 1920w" sizes="(max-width: 899px) 100vw, 80vw" alt="Piscina de borda infinita sobre o mar" loading="lazy"></div><figcaption><b>Piscina de borda infinita</b><span>Deck com vista para a enseada</span></figcaption></figure>
+        <figure class="fq" data-i="1"><div class="fq-img"><img src="/fotos/praia-areia-900.webp" srcset="/fotos/praia-areia-900.webp 900w, /fotos/praia-areia.webp 1920w" sizes="(max-width: 899px) 100vw, 80vw" alt="Areia clara e mar verde-água vistos de cima" loading="lazy"></div><figcaption><b>A areia a 80 metros</b><span>Praia de Santiago</span></figcaption></figure>
+        <figure class="fq" data-i="2"><div class="fq-img"><img src="/fotos/piscina-folhas-900.webp" srcset="/fotos/piscina-folhas-900.webp 900w, /fotos/piscina-folhas.webp 1920w" sizes="(max-width: 899px) 100vw, 80vw" alt="Piscina emoldurada por folhagens" loading="lazy"></div><figcaption><b>Jardim e água</b><span>Paisagismo tropical</span></figcaption></figure>
+        <figure class="fq" data-i="3"><div class="fq-img"><img src="/fotos/fachada-praia-900.webp" srcset="/fotos/fachada-praia-900.webp 900w, /fotos/fachada-praia.webp 1920w" sizes="(max-width: 899px) 100vw, 80vw" alt="Residências brancas entre coqueiros" loading="lazy"></div><figcaption><b>Arquitetura leve</b><span>Varandas abertas para o mar</span></figcaption></figure>
+        <figure class="fq" data-i="4"><div class="fq-img"><img src="/fotos/piscina-por-do-sol-900.webp" srcset="/fotos/piscina-por-do-sol-900.webp 900w, /fotos/piscina-por-do-sol.webp 1920w" sizes="(max-width: 899px) 100vw, 80vw" alt="Piscina ao pôr do sol" loading="lazy"></div><figcaption><b>Fim de tarde</b><span>Lounge com fire pit</span></figcaption></figure>
+        <figure class="fq" data-i="5"><div class="fq-img"><img src="/fotos/praia-ondas-900.webp" srcset="/fotos/praia-ondas-900.webp 900w, /fotos/praia-ondas.webp 1920w" sizes="(max-width: 899px) 100vw, 80vw" alt="Ondas sobre a areia vistas de cima" loading="lazy"></div><figcaption><b>O mar como trilha</b><span>Litoral Norte de São Paulo</span></figcaption></figure>
+      </div>
+      <div class="filme-pe">
+        <p class="rotulo filme-rot">A vida aqui</p>
+        <div class="filme-leg" aria-live="polite"><b>Piscina de borda infinita</b><span>Deck com vista para a enseada</span></div>
+        <p class="filme-cont" aria-hidden="true"><b>01</b><span>/ 06</span></p>
+        <span class="filme-linha" aria-hidden="true"><i></i></span>
       </div>
     </div>
   </section>
