@@ -262,10 +262,32 @@
   }
   function aguaQuadro(H) {
     var r = agua.getBoundingClientRect(); aguaVis = r.top < H && r.bottom > 0; if (r.top < H * 2 && !aguaGl) aguaIniciar(); if (!aguaVis) return;
-    aguaQ = Math.max(0, Math.min(1, -r.top / Math.max(1, agua.offsetHeight - H)));
+    // (14/12) a secao nao prende mais a rolagem: aguaQ so acompanha a passagem pela tela (paisagem aproxima de leve);
+    // a distancia troca pelo dedo de lado ou pelas setas (aguaMostra)
+    aguaQ = Math.max(0, Math.min(1, (H - r.top) / Math.max(1, H + agua.offsetHeight)));
     agua.style.setProperty('--hz', (aguaH() * 100).toFixed(2) + '%');
-    var idx = Math.min(aguaDist.length - 1, Math.floor(aguaQ * aguaDist.length * 0.999));
-    if (idx !== aguaIdx) { aguaIdx = idx; aguaDist.forEach(function (li, i) { li.classList.toggle('agora', i === idx); }); aguaPassos.forEach(function (p, i) { p.classList.toggle('agora', i === idx); }); }
+  }
+  function aguaMostra(idx) {
+    idx = Math.max(0, Math.min(aguaDist.length - 1, idx)); aguaIdx = idx;
+    aguaDist.forEach(function (li, i) { li.classList.toggle('agora', i === idx); });
+    aguaPassos.forEach(function (p, i) { p.classList.toggle('agora', i === idx); });
+    if (aguaAnt) { aguaAnt.disabled = idx === 0; aguaProx.disabled = idx === aguaDist.length - 1; }
+  }
+  var aguaAnt = agua && $('.agua-ant', agua), aguaProx = agua && $('.agua-prox', agua);
+  if (agua) {
+    aguaAnt.addEventListener('click', function () { aguaMostra(aguaIdx - 1); });
+    aguaProx.addEventListener('click', function () { aguaMostra(aguaIdx + 1); });
+    var aguaFixo = $('.agua-fixo', agua), ax0 = null, ay0 = null;
+    aguaFixo.addEventListener('touchstart', function (e) { ax0 = e.touches[0].clientX; ay0 = e.touches[0].clientY; }, { passive: true });
+    aguaFixo.addEventListener('touchend', function (e) {
+      if (ax0 === null) return; var dx = e.changedTouches[0].clientX - ax0, dy = e.changedTouches[0].clientY - ay0; ax0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) aguaMostra(aguaIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    // arrastar com o mouse tambem passa
+    var mx0 = null;
+    aguaFixo.addEventListener('mousedown', function (e) { mx0 = e.clientX; });
+    window.addEventListener('mouseup', function (e) { if (mx0 === null) return; var dx = e.clientX - mx0; mx0 = null; if (Math.abs(dx) > 60) aguaMostra(aguaIdx + (dx < 0 ? 1 : -1)); });
+    aguaMostra(0);
   }
 
   // (09/12) o terreno: 6 passos pela rolagem; cada passo tem a sua faixa de progresso (--t1..--t6) e o texto troca no passo

@@ -1413,3 +1413,29 @@ body.menu-aberto { overflow: hidden; }
   .hf { position: relative; height: 70svh; clip-path: none; }
   .hf img { transform: none; }
 }
+
+/* ---------- (14/12) linha d'agua: sem prender a rolagem; as distancias passam de lado ---------- */
+.agua { height: auto; }
+.agua-fixo { position: relative; height: 100vh; height: 100svh; touch-action: pan-y; }
+.agua-dica { display: none; }
+.agua-passos { gap: 8px; }
+.agua-passos i { width: 22px; height: 2px; border-radius: 0; transform: none; }
+.agua-passos i.agora { transform: none; }
+.agua-seta { position: absolute; z-index: 3; top: calc(var(--hz) + (100% - var(--hz)) * .34); width: 52px; height: 52px; margin-top: -26px; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(251, 246, 236, .55); border-radius: 50%; background: rgba(251, 246, 236, .08); cursor: pointer; transition: background .3s, opacity .3s; }
+.agua-seta:hover { background: rgba(251, 246, 236, .22); }
+.agua-seta:disabled { opacity: .3; cursor: default; }
+.agua-seta:focus-visible { outline: 2px solid #FBF6EC; outline-offset: 3px; }
+.agua-seta svg { width: 20px; height: 20px; fill: none; stroke: #FBF6EC; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.agua-ant { left: clamp(14px, 5vw, 72px); }
+.agua-prox { right: clamp(14px, 5vw, 72px); }
+@media (max-width: 899px) { .agua-seta { width: 42px; height: 42px; margin-top: -21px; } }
+@media (prefers-reduced-motion: reduce) { .agua-seta { display: none; } }
+
+/* ---------- (14/12) celular: planta girada, em pe, inteira (a moldura e um container para medir em cqw/cqh) ---------- */
+@media (max-width: 899px) {
+  .pr-casa { container-type: size; }
+  .pr-casa a::after { display: none; }
+  .pr-casa img { inset: auto !important; left: 50% !important; top: 50% !important; width: calc(100cqh - 16px) !important; height: calc(100cqw - 20px) !important;
+    object-fit: contain !important; object-position: 50% 50% !important; transform: translate(-50%, -50%) rotate(90deg) !important; transition: none !important; }
+}

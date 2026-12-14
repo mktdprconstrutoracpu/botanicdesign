@@ -134,14 +134,15 @@
           <img class="agua-espelho" src="/fotos/praia-vista.webp" srcset="/fotos/praia-vista-900.webp 900w, /fotos/praia-vista.webp 1920w" sizes="100vw" alt="">
         </div>
         <canvas class="agua-tela" aria-hidden="true"></canvas>
-        <ul class="agua-dist">
+        <ul class="agua-dist" aria-live="polite">
           <li class="agora"><b>3 min</b><span>a pé até a areia</span></li>
           <li><b>15 min</b><span>de Maresias</span></li>
           <li><b>25 min</b><span>do centro de São Sebastião</span></li>
           <li><b>2h30</b><span>da capital paulista</span></li>
         </ul>
         <div class="agua-passos" aria-hidden="true"><i class="agora"></i><i></i><i></i><i></i></div>
-        <p class="agua-dica" aria-hidden="true">passe o mouse na água</p>
+        <button type="button" class="agua-seta agua-ant" aria-label="Distância anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="agua-seta agua-prox" aria-label="Próxima distância"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <p class="agua-nota">Imagem ilustrativa da região. Distâncias e tempos aproximados, a confirmar.</p>
       </div>
     </div>
@@ -401,13 +402,13 @@
     <div class="pr-palco">
       <div class="pr-fixo">
         <figure class="pr-casa ativo" data-i="0">
-          <a href="/fotos/planta-manaca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Manacá: abrir a planta em tamanho grande"><img src="/fotos/planta-manaca-900.webp?v=2" srcset="/fotos/planta-manaca-900.webp?v=2 900w, /fotos/planta-manaca.webp?v=2 1789w" sizes="100vw" width="1789" height="879" alt="Planta da Casa Manacá, lotes 01 e 02, sem escala: casa modelo com 346,48 m², 4 suítes e 3 a 6 vagas; pavimento superior com as suítes e térreo com piscina, deck, salas, cozinha e garagem." loading="lazy"></a>
+          <a href="/fotos/planta-manaca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Manacá: abrir a planta em tamanho grande"><img src="/fotos/planta-manaca-900.webp?v=2" srcset="/fotos/planta-manaca-900.webp?v=2 900w, /fotos/planta-manaca.webp?v=2 1789w" sizes="(max-width: 899px) 190vw, 100vw" width="1789" height="879" alt="Planta da Casa Manacá, lotes 01 e 02, sem escala: casa modelo com 346,48 m², 4 suítes e 3 a 6 vagas; pavimento superior com as suítes e térreo com piscina, deck, salas, cozinha e garagem." loading="lazy"></a>
         </figure>
         <figure class="pr-casa" data-i="1">
-          <a href="/fotos/planta-cambuci.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Cambucí: abrir a planta em tamanho grande"><img src="/fotos/planta-cambuci-900.webp?v=2" srcset="/fotos/planta-cambuci-900.webp?v=2 900w, /fotos/planta-cambuci.webp?v=2 1697w" sizes="100vw" width="1697" height="927" alt="Planta da Casa Cambucí, lotes 03, 04 e 05, sem escala: casa modelo com 281,36 m², 3 suítes e 3 a 4 vagas; pavimento superior com as suítes e terraço, e térreo com salas, cozinha, deck e piscina." loading="lazy"></a>
+          <a href="/fotos/planta-cambuci.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Cambucí: abrir a planta em tamanho grande"><img src="/fotos/planta-cambuci-900.webp?v=2" srcset="/fotos/planta-cambuci-900.webp?v=2 900w, /fotos/planta-cambuci.webp?v=2 1697w" sizes="(max-width: 899px) 190vw, 100vw" width="1697" height="927" alt="Planta da Casa Cambucí, lotes 03, 04 e 05, sem escala: casa modelo com 281,36 m², 3 suítes e 3 a 4 vagas; pavimento superior com as suítes e terraço, e térreo com salas, cozinha, deck e piscina." loading="lazy"></a>
         </figure>
         <figure class="pr-casa" data-i="2">
-          <a href="/fotos/planta-araca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Araçá: abrir a planta em tamanho grande"><img src="/fotos/planta-araca-900.webp?v=2" srcset="/fotos/planta-araca-900.webp?v=2 900w, /fotos/planta-araca.webp?v=2 1710w" sizes="100vw" width="1710" height="920" alt="Planta da Casa Araçá, lotes 06 e 07, sem escala: casa de 293,50 m² e 320,60 m², 4 suítes e 3 a 4 vagas; térreo com piscina, deck, salas, cozinha e garagem, e pavimento superior com as suítes." loading="lazy"></a>
+          <a href="/fotos/planta-araca.webp?v=2" target="_blank" rel="noopener" aria-label="Casa Araçá: abrir a planta em tamanho grande"><img src="/fotos/planta-araca-900.webp?v=2" srcset="/fotos/planta-araca-900.webp?v=2 900w, /fotos/planta-araca.webp?v=2 1710w" sizes="(max-width: 899px) 190vw, 100vw" width="1710" height="920" alt="Planta da Casa Araçá, lotes 06 e 07, sem escala: casa de 293,50 m² e 320,60 m², 4 suítes e 3 a 4 vagas; térreo com piscina, deck, salas, cozinha e garagem, e pavimento superior com as suítes." loading="lazy"></a>
         </figure>
         <span class="pr-lupa" aria-hidden="true"></span>
         <ol class="pr-indice">
